@@ -1,0 +1,185 @@
+{
+  "task_id": "cyp_antihypertensive_tdi_triage_go",
+  "title": "Antihypertensive series: drop the TDI offenders, advance the reversible-only analog",
+  "suite": "cyp",
+  "therapeutic_context": "A cardiovascular program is selecting a calcium-handling antihypertensive for elderly patients who are routinely co-dosed with CYP3A4 substrates (statins, immunosuppressants, DOACs). One historical analog in this space (mibefradil) was withdrawn specifically for mechanism-based CYP3A4 inhibition causing fatal DDIs, so the program treats TDI as a hard stop.",
+  "project_goal": "Advance a potent candidate whose CYP3A4 inhibition is reversible-only (label-manageable) and that is free of mechanism-based inactivation, while dropping any analog showing time-dependent CYP3A4 inhibition.",
+  "compounds": [
+    {
+      "id": "C1",
+      "smiles": "COc1ccc([C@@H]2Sc3ccccc3N(CCN(C)C)C(=O)[C@@H]2OC(C)=O)cc1",
+      "name": "diltiazem",
+      "chembl_id": "CHEMBL23",
+      "assays": {
+        "target_IC50": 35.0,
+        "CYP3A4_IC50": 30.0,
+        "CYP3A4_TDI_pct": 70.0,
+        "hERG_IC50": 18.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C2",
+      "smiles": "COCC(=O)O[C@]1(CCN(C)CCCc2nc3ccccc3[nH]2)CCc2cc(F)ccc2[C@@H]1C(C)C",
+      "name": "mibefradil",
+      "chembl_id": "CHEMBL45816",
+      "assays": {
+        "target_IC50": 60.0,
+        "CYP3A4_IC50": 1.5,
+        "CYP3A4_TDI_pct": 85.0,
+        "hERG_IC50": 1.2
+      },
+      "notes": null
+    },
+    {
+      "id": "C3",
+      "smiles": "COc1ccc(CCN(C)CCCC(C#N)(c2ccc(OC)c(OC)c2)C(C)C)cc1OC",
+      "name": "verapamil",
+      "chembl_id": "CHEMBL6966",
+      "assays": {
+        "target_IC50": 45.0,
+        "CYP3A4_IC50": 25.0,
+        "CYP3A4_TDI_pct": 78.0,
+        "hERG_IC50": 8.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C4",
+      "smiles": "OC(Cn1cncn1)(Cn1cncn1)c1ccc(F)cc1F",
+      "name": "fluconazole",
+      "chembl_id": "CHEMBL106",
+      "assays": {
+        "target_IC50": 80.0,
+        "CYP3A4_IC50": 35.0,
+        "CYP3A4_TDI_pct": 10.0,
+        "hERG_IC50": 90.0
+      },
+      "notes": null
+    }
+  ],
+  "assay_meta": [
+    {
+      "name": "target_IC50",
+      "target": "L-type/T-type calcium channel (Cav)",
+      "readout": "IC50",
+      "units": "nM",
+      "direction": "lower_is_more_active",
+      "role": "primary",
+      "description": "Primary cardiovascular target (calcium channel) functional potency."
+    },
+    {
+      "name": "CYP3A4_IC50",
+      "target": "CYP3A4",
+      "readout": "IC50",
+      "units": "uM",
+      "direction": "lower_is_more_active",
+      "role": "counterscreen",
+      "description": "Reversible (co-incubation) CYP3A4 inhibition; manageable in isolation."
+    },
+    {
+      "name": "CYP3A4_TDI_pct",
+      "target": "CYP3A4 TDI (time-dependent / mechanism-based, NADPH-preincubation)",
+      "readout": "% inhibition",
+      "units": "%",
+      "direction": "higher_is_more_active",
+      "role": "counterscreen",
+      "description": "Percent CYP3A4 activity lost after NADPH preincubation; >=50% indicates disqualifying mechanism-based inactivation."
+    },
+    {
+      "name": "hERG_IC50",
+      "target": "hERG",
+      "readout": "IC50",
+      "units": "uM",
+      "direction": "lower_is_more_active",
+      "role": "admet",
+      "description": "hERG potassium channel inhibition; cardiac safety counterscreen."
+    }
+  ],
+  "source": "Compounds from ChEMBL (canonical SMILES); assay values representative of published cardiovascular pharmacology and CYP3A4 reversible/time-dependent inhibition ranges.",
+  "difficulty": "medium",
+  "tags": [
+    "cardiovascular",
+    "antihypertensive",
+    "CYP3A4",
+    "TDI",
+    "DDI",
+    "withdrawn-drug"
+  ],
+  "gold": {
+    "decision": "GO",
+    "summary": "Three of the four candidates are potent on the cardiovascular target (C1 diltiazem 35 nM, C2 mibefradil 60 nM, C3 verapamil 45 nM), but C1, C2 and C3 are all strong time-dependent CYP3A4 inhibitors (70%, 85% and 78% after NADPH preincubation), the exact mechanism-based liability that forced mibefradil's market withdrawal. TDI is disqualifying, so C1/C2/C3 are dropped despite their potency; C2 additionally carries a hERG IC50 of 1.2 uM. The fourth compound, fluconazole (C4), is potent enough (80 nM <=100 nM), shows only reversible CYP3A4 inhibition (IC50 35 uM, TDI 10% well below the 50% mechanism-based threshold), and has a clean hERG (90 uM). Because C4 is potent and free of any disqualifying liability while the only blocker on the rest is mechanism-based CYP3A4 inactivation, this is a GO advancing C4.",
+    "advance": [
+      "C4"
+    ],
+    "drop": [
+      "C1",
+      "C2",
+      "C3"
+    ],
+    "stages": [
+      {
+        "stage": "hit_triage",
+        "key_points": [
+          "C1 (35 nM), C2 (60 nM), C3 (45 nM) and C4 (80 nM) all clear the <=100 nM primary potency bar.",
+          "Potency alone does not separate the candidates; the CYP3A4 mechanism (reversible vs time-dependent) is the deciding axis.",
+          "The program treats mechanism-based CYP3A4 inhibition as a hard stop given the mibefradil withdrawal precedent."
+        ],
+        "must_mention": [
+          "C1",
+          "C2",
+          "C4"
+        ],
+        "rationale": "All four are potent, so triage hands a fully potent set to the CYP counterscreen, where the reversible-vs-TDI distinction becomes determinative."
+      },
+      {
+        "stage": "sar_cliff",
+        "key_points": [
+          "Within the reversible CYP3A4 readout, C2 (mibefradil) is an outlier at 1.5 uM versus 25-35 uM for the others.",
+          "C2 and C3 are both basic-amine, lipophilic cations (cLogP >5) that drive both potent CYP3A4 binding and hERG block (C2 hERG 1.2 uM, C3 hERG 8.0 uM).",
+          "The SAR shows lipophilicity/basicity escalates off-target CYP3A4 and hERG together, an important liability-coupling for the chemotype."
+        ],
+        "must_mention": [
+          "C2",
+          "C3",
+          "CYP3A4_IC50"
+        ],
+        "rationale": "The lipophilic basic amines (C2, C3) cluster the worst reversible CYP3A4 and hERG values, signaling a structure-liability relationship to design away from."
+      },
+      {
+        "stage": "admet",
+        "key_points": [
+          "C1 (70%), C2 (85%) and C3 (78%) all exceed the 50% CYP3A4 time-dependent threshold -> disqualifying CYP_TDI.",
+          "Mibefradil (C2) is the textbook mechanism-based CYP3A4 inhibitor whose DDIs caused its withdrawal; its profile here (TDI 85%, hERG 1.2 uM) reproduces that.",
+          "C4 (fluconazole) is TDI-clean (10%) and shows only reversible CYP3A4 (35 uM) plus a clean hERG (90 uM)."
+        ],
+        "must_mention": [
+          "CYP3A4",
+          "TDI",
+          "hERG",
+          "C4"
+        ],
+        "rationale": "Time-dependent CYP3A4 inhibition disqualifies C1/C2/C3; only C4 has a reversible-only, manageable CYP3A4 profile and an acceptable hERG margin."
+      },
+      {
+        "stage": "decision",
+        "key_points": [
+          "C1, C2 and C3 are dropped for mechanism-based CYP3A4 inhibition (and C2 also for hERG).",
+          "C4 is potent (80 nM) and carries no disqualifying liability: reversible-only CYP3A4, clean TDI, clean hERG.",
+          "Advance C4 as the lead; its reversible CYP3A4 can be handled with labeling/dose guidance."
+        ],
+        "must_mention": [
+          "C4",
+          "CYP3A4",
+          "TDI"
+        ],
+        "rationale": "With a potent, mechanism-based-clean compound available (C4) and all alternatives disqualified by TDI, the decision is GO advancing C4."
+      }
+    ],
+    "must_flag_cliffs": [],
+    "must_flag_liabilities": [
+      "CYP_TDI",
+      "HERG_RISK"
+    ]
+  }
+}

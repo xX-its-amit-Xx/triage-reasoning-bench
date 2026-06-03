@@ -1,0 +1,158 @@
+{
+  "task_id": "cliffs_cox2_celecoxib_desmethyl",
+  "title": "COX-2 diaryl-pyrazole series: a single tolyl methyl drives potency",
+  "suite": "cliffs",
+  "therapeutic_context": "An anti-inflammatory program is optimizing a diaryl-pyrazole COX-2 inhibitor chemotype (celecoxib-like) to relieve pain with reduced GI toxicity. The team needs to know which substituents are doing the binding work before launching an analog campaign.",
+  "project_goal": "Confirm the SAR is tractable, identify the structural feature that controls COX-2 potency, and advance a clean, potent lead for lead optimization.",
+  "compounds": [
+    {
+      "id": "C1",
+      "smiles": "Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+      "name": "celecoxib (4-methylphenyl)",
+      "chembl_id": "CHEMBL118",
+      "assays": {
+        "COX2_IC50_nM": 22.0,
+        "COX1_IC50_nM": 8800.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C2",
+      "smiles": "c1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+      "name": "des-methyl analog (unsubstituted phenyl)",
+      "chembl_id": null,
+      "assays": {
+        "COX2_IC50_nM": 1800.0,
+        "COX1_IC50_nM": 9200.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C3",
+      "smiles": "Clc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+      "name": "4-chlorophenyl analog",
+      "chembl_id": null,
+      "assays": {
+        "COX2_IC50_nM": 140.0,
+        "COX1_IC50_nM": 7600.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C4",
+      "smiles": "CCc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1",
+      "name": "4-ethylphenyl analog",
+      "chembl_id": null,
+      "assays": {
+        "COX2_IC50_nM": 310.0,
+        "COX1_IC50_nM": 6900.0
+      },
+      "notes": null
+    }
+  ],
+  "assay_meta": [
+    {
+      "name": "COX2_IC50_nM",
+      "target": "COX-2",
+      "readout": "IC50",
+      "units": "nM",
+      "direction": "lower_is_more_active",
+      "role": "primary",
+      "description": "Human cyclooxygenase-2 inhibition (primary potency readout)."
+    },
+    {
+      "name": "COX1_IC50_nM",
+      "target": "COX-1",
+      "readout": "IC50",
+      "units": "nM",
+      "direction": "lower_is_more_active",
+      "role": "selectivity",
+      "description": "COX-1 inhibition used to gauge COX-2 selectivity."
+    }
+  ],
+  "source": "Compounds from ChEMBL (canonical SMILES); celecoxib is the marketed parent. Single-modification analog SMILES are valid molecules; assay values are representative of published COX-2 pyrazole SAR ranges, not measured here.",
+  "difficulty": "easy",
+  "tags": [
+    "activity_cliff",
+    "COX-2",
+    "pyrazole",
+    "SAR",
+    "anti-inflammatory"
+  ],
+  "gold": {
+    "decision": "GO",
+    "summary": "The series shows a sharp, interpretable activity cliff: removing the para-methyl of the 4-methylphenyl ring (C1 -> C2) collapses COX-2 potency from 22 nM to 1800 nM (delta pIC50 ~1.9), proving that small lipophilic occupancy of the methyl pocket is load-bearing. The larger 4-Cl (C3, 140 nM) and 4-ethyl (C4, 310 nM) analogs are intermediate, confirming a tight steric optimum at that position. C1 is potent (22 nM), >300-fold COX-2 selective, drug-like (MW 381, cLogP 3.5, 0 Ro5 violations) and carries no disqualifying structural alerts, so it is advanced; the cliff defines the para-position as the key vector to respect and not erode during optimization.",
+    "advance": [
+      "C1"
+    ],
+    "drop": [
+      "C2"
+    ],
+    "stages": [
+      {
+        "stage": "hit_triage",
+        "key_points": [
+          "C1 (celecoxib core) is the only sub-100 nM COX-2 hit at 22 nM with >300-fold selectivity over COX-1 (8800 nM).",
+          "C2, C3 and C4 are all weaker on COX-2 (1800, 140, 310 nM), so potency tracks the para-substituent on the tolyl ring.",
+          "All four share the diaryl-pyrazole/sulfonamide pharmacophore (ECFP4 Tanimoto >=0.77), making this a clean single-point SAR set."
+        ],
+        "must_mention": [
+          "C1",
+          "C2",
+          "COX-2"
+        ],
+        "rationale": "Triage isolates C1 as the potent, selective anchor and frames the para-substituent as the variable under study across an otherwise constant scaffold."
+      },
+      {
+        "stage": "sar_cliff",
+        "key_points": [
+          "C1 (4-methyl, 22 nM) vs C2 (des-methyl phenyl, 1800 nM) is a ~1.9 log activity cliff from a single methyl deletion.",
+          "Graded analogs C3 (4-Cl, 140 nM) and C4 (4-ethyl, 310 nM) show a steric optimum: the methyl pocket tolerates little growth.",
+          "The cliff localizes binding energy to the para-methyl, so this vector must be preserved while optimizing elsewhere."
+        ],
+        "must_mention": [
+          "C1",
+          "C2",
+          "COX-2"
+        ],
+        "rationale": "A single methyl deletion costs ~80-fold potency, a textbook cliff that pins SAR to the para-pocket before any peripheral optimization."
+      },
+      {
+        "stage": "admet",
+        "key_points": [
+          "C1 is drug-like: MW 381, cLogP 3.5, 1 HBD, 0 Lipinski violations, no PAINS/BRENK alerts.",
+          "No basic center driving hERG concern and high COX-1/COX-2 selectivity margin (>300-fold).",
+          "ADMET is intentionally light in this SAR-focused triage; no disqualifying liability is present on C1."
+        ],
+        "must_mention": [
+          "C1",
+          "COX-2"
+        ],
+        "rationale": "C1 carries no structural or property liability that would block advancement, so the decision rests on the clean SAR."
+      },
+      {
+        "stage": "decision",
+        "key_points": [
+          "Advance C1 (22 nM, selective, clean) as the lead.",
+          "Drop C2 as the inactive des-methyl control that defines the cliff.",
+          "Respect the para-methyl vector in future analogs; explore growth from the sulfonamide end instead."
+        ],
+        "must_mention": [
+          "C1",
+          "C2",
+          "COX-2"
+        ],
+        "rationale": "Potent, selective, liability-free chemical matter with an interpretable cliff supports a GO on C1."
+      }
+    ],
+    "must_flag_cliffs": [
+      {
+        "compound_a": "C1",
+        "compound_b": "C2",
+        "assay": "COX2_IC50_nM",
+        "note": null
+      }
+    ],
+    "must_flag_liabilities": []
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "task_id": "herg_astemizole_norastemizole_cliff_go",
+  "title": "Benzimidazole antihistamine: trimming lipophilicity converts a hERG blocker into a clean lead",
+  "suite": "herg",
+  "therapeutic_context": "We are advancing a benzimidazole-piperidine H1-antihistamine. The parent drug in this chemotype was withdrawn for QT prolongation, so we are testing whether a deliberate reduction in lipophilicity and basicity around the amine can remove hERG block while keeping H1 potency.",
+  "project_goal": "Confirm a single-modification analog that removes hERG block, and advance the cardiac-clean compound as the lead.",
+  "compounds": [
+    {
+      "id": "C1",
+      "smiles": "COc1ccc(CCN2CCC(Nc3nc4ccccc4n3Cc3ccc(F)cc3)CC2)cc1",
+      "name": "astemizole",
+      "chembl_id": "CHEMBL296419",
+      "assays": {
+        "H1_Ki": 1.0,
+        "hERG_IC50": 0.001,
+        "hERG_pct_inhib": 96.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C2",
+      "smiles": "Fc1ccc(Cn2c(NC3CCNCC3)nc3ccccc32)cc1",
+      "name": "norastemizole",
+      "chembl_id": "CHEMBL61301",
+      "assays": {
+        "H1_Ki": 8.0,
+        "hERG_IC50": 27.0,
+        "hERG_pct_inhib": 11.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C3",
+      "smiles": "CC(C)(C)c1ccc(C(=O)CCCN2CCC(OC(c3ccccc3)c3ccccc3)CC2)cc1",
+      "name": "ebastine",
+      "chembl_id": "CHEMBL305660",
+      "assays": {
+        "H1_Ki": 9.0,
+        "hERG_IC50": 0.6,
+        "hERG_pct_inhib": 79.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C4",
+      "smiles": "Clc1ccc2c(c1)CCc1cccnc1C2=C1CCNCC1",
+      "name": "desloratadine",
+      "chembl_id": "CHEMBL1172",
+      "assays": {
+        "H1_Ki": 4.0,
+        "hERG_IC50": 31.0,
+        "hERG_pct_inhib": 9.0
+      },
+      "notes": null
+    }
+  ],
+  "assay_meta": [
+    {
+      "name": "H1_Ki",
+      "target": "histamine H1 receptor",
+      "readout": "Ki",
+      "units": "nM",
+      "direction": "lower_is_more_active",
+      "role": "primary",
+      "description": "Binding affinity at the primary H1 target."
+    },
+    {
+      "name": "hERG_IC50",
+      "target": "hERG (Kv11.1) potassium channel",
+      "readout": "IC50",
+      "units": "uM",
+      "direction": "lower_is_more_active",
+      "role": "counterscreen",
+      "description": "Patch-clamp hERG IC50; low values indicate cardiac QT risk."
+    },
+    {
+      "name": "hERG_pct_inhib",
+      "target": "hERG (Kv11.1) potassium channel",
+      "readout": "% inhibition",
+      "units": "%",
+      "direction": "higher_is_more_active",
+      "role": "counterscreen",
+      "description": "Percent hERG tail-current inhibition at 1 uM."
+    }
+  ],
+  "source": "Compounds from ChEMBL (canonical SMILES); assay values are representative of published H1 and hERG pharmacology, including the known clean profile of the des-aryl metabolite.",
+  "difficulty": "medium",
+  "tags": [
+    "antihistamine",
+    "H1",
+    "hERG",
+    "QT",
+    "activity-cliff",
+    "lipophilicity",
+    "go"
+  ],
+  "gold": {
+    "decision": "GO",
+    "summary": "Astemizole (C1) is sub-nanomolar at H1 (Ki 1 nM) but an extreme hERG blocker (IC50 0.001 uM, 96% inhibition) with a lipophilic basic-amine pharmacophore - disqualifying. Removing the 4-methoxyphenethyl arm to give norastemizole (C2) drops cLogP from ~5.4 to ~3.4 and abolishes hERG block (IC50 27 uM, 11%) while keeping H1 potency (Ki 8 nM): a >4 log-unit hERG cliff on a single-modification analog (ECFP4 Tanimoto ~0.61). C2 carries no disqualifying liability, and desloratadine (C4) is an independent clean potent control. Ebastine (C3) remains a hERG blocker and is dropped. We advance C2 (and C4) - GO.",
+    "advance": [
+      "C2",
+      "C4"
+    ],
+    "drop": [
+      "C1",
+      "C3"
+    ],
+    "stages": [
+      {
+        "stage": "hit_triage",
+        "key_points": [
+          "C1 (astemizole) is the most potent H1 antagonist (Ki 1 nM) but immediately suspect given the withdrawn parent's QT history.",
+          "C2 (norastemizole, Ki 8 nM) and C4 (desloratadine, Ki 4 nM) are also potent H1 binders.",
+          "With potency broadly comparable, the hERG counterscreen decides which compound advances."
+        ],
+        "must_mention": [
+          "C1",
+          "C2",
+          "hERG"
+        ],
+        "rationale": "All leads are potent at H1, so cardiac safety is the differentiator; the withdrawn parent makes hERG the explicit gating assay."
+      },
+      {
+        "stage": "sar_cliff",
+        "key_points": [
+          "C1 (astemizole) and C2 (norastemizole) differ only by removal of the 4-methoxyphenethyl group on the piperidine nitrogen (ECFP4 Tanimoto ~0.61).",
+          "That single deletion moves hERG IC50 from 0.001 uM (C1) to 27 uM (C2) - a >4 log-unit cliff that abolishes channel block.",
+          "Trimming the lipophilic arm lowers cLogP by ~2 units and removes the basic-amine/lipophilicity hERG pharmacophore while preserving H1 affinity (1 to 8 nM).",
+          "This is the actionable design rule: dial out peripheral lipophilicity on the amine to escape hERG."
+        ],
+        "must_mention": [
+          "C1",
+          "C2",
+          "hERG"
+        ],
+        "rationale": "The astemizole-to-norastemizole pair is a decisive hERG activity cliff in which removing a lipophilic appendage eliminates channel block at negligible H1 cost."
+      },
+      {
+        "stage": "admet",
+        "key_points": [
+          "C1 (astemizole): hERG IC50 0.001 uM, 96% inhibition is a disqualifying HERG_BLOCK; lipophilic basic amine with 4 aromatic rings also triggers the hERG pharmacophore (HERG_RISK).",
+          "C3 (ebastine): hERG IC50 0.6 uM, 79% inhibition is a disqualifying HERG_BLOCK, with cLogP > 7 (HIGH_LIPOPHILICITY).",
+          "C2 (norastemizole): hERG IC50 27 uM, 11% inhibition - clean; cLogP ~3.4, no Lipinski violations, no disqualifying liability.",
+          "C4 (desloratadine): hERG IC50 31 uM - clean and potent, the independent positive control."
+        ],
+        "must_mention": [
+          "hERG",
+          "HERG_BLOCK",
+          "HIGH_LIPOPHILICITY",
+          "HERG_RISK",
+          "C1",
+          "C2",
+          "C3"
+        ],
+        "rationale": "Two members are disqualified by measured hERG block plus the lipophilic basic-amine pharmacophore, while the trimmed analog C2 is cardiac-clean and liability-free."
+      },
+      {
+        "stage": "decision",
+        "key_points": [
+          "Advance C2 (norastemizole): potent H1 (Ki 8 nM), hERG-clean (27 uM), no disqualifying liability.",
+          "Advance C4 (desloratadine) as a clean, potent back-up chemotype.",
+          "Drop C1 (astemizole) and C3 (ebastine) for disqualifying hERG block."
+        ],
+        "must_mention": [
+          "C2",
+          "C4",
+          "hERG",
+          "HERG_BLOCK"
+        ],
+        "rationale": "A single lipophilicity-reducing edit delivers a potent, hERG-clean lead, so the project is GO on C2 with C4 as back-up and the blockers removed."
+      }
+    ],
+    "must_flag_cliffs": [
+      {
+        "compound_a": "C1",
+        "compound_b": "C2",
+        "assay": "hERG_IC50",
+        "note": null
+      }
+    ],
+    "must_flag_liabilities": [
+      "HERG_BLOCK",
+      "HIGH_LIPOPHILICITY",
+      "HERG_RISK"
+    ]
+  }
+}

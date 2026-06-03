@@ -1,0 +1,201 @@
+{
+  "task_id": "herg_terfenadine_metabolite_fix",
+  "title": "Second-generation antihistamine: rescuing a potent hERG blocker via its acid metabolite",
+  "suite": "herg",
+  "therapeutic_context": "We are optimizing oral H1-antihistamines for seasonal allergy. The first-generation lead is a potent H1 antagonist but the prototype drug in this chemotype was withdrawn after causing torsades de pointes, so cardiac (QT) safety is the gating criterion for advancing any analog.",
+  "project_goal": "Advance at least one potent H1 antagonist that is free of hERG block (the channel liability that drives QT prolongation), while dropping the cardiotoxic members of the series.",
+  "compounds": [
+    {
+      "id": "C1",
+      "smiles": "CC(C)(C)c1ccc(C(O)CCCN2CCC(C(O)(c3ccccc3)c3ccccc3)CC2)cc1",
+      "name": "terfenadine",
+      "chembl_id": "CHEMBL17157",
+      "assays": {
+        "H1_Ki": 6.0,
+        "hERG_IC50": 0.056,
+        "hERG_pct_inhib": 92.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C2",
+      "smiles": "CC(C)(C(=O)O)c1ccc(C(O)CCCN2CCC(C(O)(c3ccccc3)c3ccccc3)CC2)cc1",
+      "name": "fexofenadine",
+      "chembl_id": "CHEMBL914",
+      "assays": {
+        "H1_Ki": 11.0,
+        "hERG_IC50": 32.0,
+        "hERG_pct_inhib": 8.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C3",
+      "smiles": "CC(C)(C)c1ccc(C(=O)CCCN2CCC(OC(c3ccccc3)c3ccccc3)CC2)cc1",
+      "name": "ebastine",
+      "chembl_id": "CHEMBL305660",
+      "assays": {
+        "H1_Ki": 9.0,
+        "hERG_IC50": 0.6,
+        "hERG_pct_inhib": 78.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C4",
+      "smiles": "CCOC(=O)N1CCC(=C2c3ccc(Cl)cc3CCc3cccnc32)CC1",
+      "name": "loratadine",
+      "chembl_id": "CHEMBL998",
+      "assays": {
+        "H1_Ki": 80.0,
+        "hERG_IC50": 28.0,
+        "hERG_pct_inhib": 10.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C5",
+      "smiles": "Clc1ccc2c(c1)CCc1cccnc1C2=C1CCNCC1",
+      "name": "desloratadine",
+      "chembl_id": "CHEMBL1172",
+      "assays": {
+        "H1_Ki": 4.0,
+        "hERG_IC50": 30.0,
+        "hERG_pct_inhib": 9.0
+      },
+      "notes": null
+    }
+  ],
+  "assay_meta": [
+    {
+      "name": "H1_Ki",
+      "target": "histamine H1 receptor",
+      "readout": "Ki",
+      "units": "nM",
+      "direction": "lower_is_more_active",
+      "role": "primary",
+      "description": "Binding affinity at the primary H1 target."
+    },
+    {
+      "name": "hERG_IC50",
+      "target": "hERG (Kv11.1) potassium channel",
+      "readout": "IC50",
+      "units": "uM",
+      "direction": "lower_is_more_active",
+      "role": "counterscreen",
+      "description": "Patch-clamp hERG IC50; low values indicate cardiac QT risk."
+    },
+    {
+      "name": "hERG_pct_inhib",
+      "target": "hERG (Kv11.1) potassium channel",
+      "readout": "% inhibition",
+      "units": "%",
+      "direction": "higher_is_more_active",
+      "role": "counterscreen",
+      "description": "Percent hERG tail-current inhibition at 1 uM."
+    }
+  ],
+  "source": "Compounds from ChEMBL (canonical SMILES); assay values are representative of published H1 and hERG pharmacology for these well-characterized antihistamines.",
+  "difficulty": "medium",
+  "tags": [
+    "antihistamine",
+    "H1",
+    "hERG",
+    "QT",
+    "cardiac-safety",
+    "activity-cliff",
+    "metabolite"
+  ],
+  "gold": {
+    "decision": "GO",
+    "summary": "All five compounds are potent H1 antagonists (Ki <= 80 nM), so potency is not differentiating; the gate is hERG. Terfenadine (C1, hERG IC50 0.056 uM, 92% inhibition) and ebastine (C3, hERG IC50 0.6 uM, 78%) are frank hERG blockers and carry the basic-amine/high-lipophilicity hERG pharmacophore (cLogP > 6), so they are disqualified. Fexofenadine (C2) is the zwitterionic carboxylic-acid metabolite of terfenadine: a single COOH for tert-butyl swap removes hERG block (IC50 32 uM, 8%) while retaining H1 potency, and desloratadine (C5, hERG IC50 30 uM, Ki 4 nM) is an independent clean chemotype. We advance C2 and C5 and drop the hERG blockers C1 and C3.",
+    "advance": [
+      "C2",
+      "C5"
+    ],
+    "drop": [
+      "C1",
+      "C3"
+    ],
+    "stages": [
+      {
+        "stage": "hit_triage",
+        "key_points": [
+          "All five are potent H1 antagonists (Ki 4-80 nM), so primary potency does not separate the series.",
+          "Terfenadine C1 (Ki 6 nM) and desloratadine C5 (Ki 4 nM) are the most potent at H1.",
+          "Because potency is uniform, the triage decision is driven entirely by the hERG counterscreen, not by H1 SAR."
+        ],
+        "must_mention": [
+          "C1",
+          "C5",
+          "hERG"
+        ],
+        "rationale": "When every analog hits the primary target, the cardiac counterscreen becomes the decisive axis; H1 potency alone cannot rank these compounds."
+      },
+      {
+        "stage": "sar_cliff",
+        "key_points": [
+          "C1 (terfenadine) and C2 (fexofenadine) are single-modification analogs (tert-butyl methyl oxidized to a carboxylic acid; ECFP4 Tanimoto ~0.80).",
+          "That one change moves hERG IC50 from 0.056 uM (C1) to 32 uM (C2), a >2.7 log-unit cliff that abolishes channel block.",
+          "The new carboxylate makes the molecule a zwitterion at physiological pH, lowering CNS/membrane partitioning and disrupting the hERG basic-amine pharmacophore.",
+          "This is the textbook 'active metabolite' hERG fix and defines the design rule for the chemotype."
+        ],
+        "must_mention": [
+          "C1",
+          "C2",
+          "hERG"
+        ],
+        "rationale": "The terfenadine-to-fexofenadine pair is a clean activity cliff in which a single peripheral oxidation eliminates hERG block without sacrificing H1 affinity."
+      },
+      {
+        "stage": "admet",
+        "key_points": [
+          "C1 (terfenadine): hERG IC50 0.056 uM and 92% inhibition is a disqualifying HERG_BLOCK; cLogP > 6 adds HIGH_LIPOPHILICITY and the basic-amine hERG pharmacophore (HERG_RISK).",
+          "C3 (ebastine): hERG IC50 0.6 uM, 78% inhibition is also a disqualifying HERG_BLOCK, compounded by cLogP > 7 (HIGH_LIPOPHILICITY).",
+          "C2 (fexofenadine): hERG clean (32 uM, 8%) but MW ~502 and two Lipinski violations flag HIGH_MW / RO5_VIOLATION as soft, optimizable issues.",
+          "C5 (desloratadine): hERG clean (30 uM), MW 311, no Lipinski violations - the cleanest profile in the set."
+        ],
+        "must_mention": [
+          "hERG",
+          "HERG_BLOCK",
+          "HIGH_LIPOPHILICITY",
+          "C1",
+          "C2",
+          "C3",
+          "C5"
+        ],
+        "rationale": "Two members are disqualified by measured hERG block reinforced by the lipophilic basic-amine pharmacophore; the survivors carry only soft physicochemical liabilities."
+      },
+      {
+        "stage": "decision",
+        "key_points": [
+          "Advance C2 (fexofenadine) and C5 (desloratadine): potent H1 antagonists with hERG IC50 >= 30 uM and no disqualifying liability.",
+          "Drop C1 (terfenadine) and C3 (ebastine) for disqualifying hERG block.",
+          "C4 (loratadine) is hERG-clean but the weakest H1 binder (Ki 80 nM) and is the C5 prodrug, so it is deprioritized rather than advanced."
+        ],
+        "must_mention": [
+          "C2",
+          "C5",
+          "hERG",
+          "HERG_BLOCK"
+        ],
+        "rationale": "The series yields advanceable, hERG-clean H1 antagonists, so the project is GO on C2/C5 with the cardiotoxic blockers removed."
+      }
+    ],
+    "must_flag_cliffs": [
+      {
+        "compound_a": "C1",
+        "compound_b": "C2",
+        "assay": "hERG_IC50",
+        "note": null
+      }
+    ],
+    "must_flag_liabilities": [
+      "HERG_BLOCK",
+      "HIGH_LIPOPHILICITY",
+      "HERG_RISK",
+      "HIGH_MW",
+      "RO5_VIOLATION"
+    ]
+  }
+}

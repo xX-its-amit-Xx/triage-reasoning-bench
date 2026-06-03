@@ -1,0 +1,188 @@
+{
+  "task_id": "cyp_azole_reversible_hold",
+  "title": "Azole antifungal with manageable reversible CYP3A4 but a structural solubility flag",
+  "suite": "cyp",
+  "therapeutic_context": "An antifungal program is profiling triazole CYP51 inhibitors for invasive aspergillosis. Strong reversible CYP3A4 inhibition is an expected, label-manageable DDI for this class; the decision hinges on whether the most potent candidate is otherwise developable or carries a hard liability.",
+  "project_goal": "Confirm a potent CYP51 antifungal whose CYP3A4 inhibition is purely reversible (no time-dependent component) and decide whether to advance now or HOLD for a follow-up developability fix (solubility/exposure) before committing.",
+  "compounds": [
+    {
+      "id": "C1",
+      "smiles": "OC(Cn1cncn1)(Cn1cncn1)c1ccc(F)cc1F",
+      "name": "fluconazole",
+      "chembl_id": "CHEMBL106",
+      "assays": {
+        "CYP51_IC50": 2200.0,
+        "CYP3A4_IC50": 28.0,
+        "CYP3A4_TDI_pct": 8.0,
+        "kinetic_solubility": 180.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C2",
+      "smiles": "C[C@@H](c1ncncc1F)[C@](O)(Cn1cncn1)c1ccc(F)cc1F",
+      "name": "voriconazole",
+      "chembl_id": "CHEMBL638",
+      "assays": {
+        "CYP51_IC50": 40.0,
+        "CYP3A4_IC50": 4.0,
+        "CYP3A4_TDI_pct": 14.0,
+        "kinetic_solubility": 90.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C3",
+      "smiles": "CC(=O)N1CCN(c2ccc(OCC3COC(Cn4ccnc4)(c4ccc(Cl)cc4Cl)O3)cc2)CC1",
+      "name": "ketoconazole",
+      "chembl_id": "CHEMBL157101",
+      "assays": {
+        "CYP51_IC50": 25.0,
+        "CYP3A4_IC50": 0.2,
+        "CYP3A4_TDI_pct": 18.0,
+        "kinetic_solubility": 12.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C4",
+      "smiles": "CCC(C)n1ncn(-c2ccc(N3CCN(c4ccc(OCC5COC(Cn6cncn6)(c6ccc(Cl)cc6Cl)O5)cc4)CC3)cc2)c1=O",
+      "name": "itraconazole",
+      "chembl_id": "CHEMBL64391",
+      "assays": {
+        "CYP51_IC50": 8.0,
+        "CYP3A4_IC50": 0.3,
+        "CYP3A4_TDI_pct": 22.0,
+        "kinetic_solubility": 1.5
+      },
+      "notes": null
+    }
+  ],
+  "assay_meta": [
+    {
+      "name": "CYP51_IC50",
+      "target": "lanosterol 14-alpha-demethylase (CYP51)",
+      "readout": "IC50",
+      "units": "nM",
+      "direction": "lower_is_more_active",
+      "role": "primary",
+      "description": "Primary antifungal target potency."
+    },
+    {
+      "name": "CYP3A4_IC50",
+      "target": "CYP3A4",
+      "readout": "IC50",
+      "units": "uM",
+      "direction": "lower_is_more_active",
+      "role": "counterscreen",
+      "description": "Reversible (co-incubation) human CYP3A4 inhibition; expected and label-manageable for triazole antifungals."
+    },
+    {
+      "name": "CYP3A4_TDI_pct",
+      "target": "CYP3A4 TDI (time-dependent, NADPH-preincubation)",
+      "readout": "% inhibition",
+      "units": "%",
+      "direction": "higher_is_more_active",
+      "role": "counterscreen",
+      "description": "Percent CYP3A4 activity lost after 30 min NADPH preincubation; all members are below the 50% mechanism-based threshold."
+    },
+    {
+      "name": "kinetic_solubility",
+      "target": "kinetic solubility",
+      "readout": "solubility",
+      "units": "uM",
+      "direction": "higher_is_more_active",
+      "role": "admet",
+      "description": "Aqueous kinetic solubility; <10 uM flags a developability/exposure risk."
+    }
+  ],
+  "source": "Compounds from ChEMBL (canonical SMILES); assay values representative of published triazole antifungal CYP51 potency and CYP3A4 reversible inhibition ranges.",
+  "difficulty": "medium",
+  "tags": [
+    "triazole",
+    "antifungal",
+    "CYP51",
+    "CYP3A4",
+    "reversible-inhibition",
+    "solubility"
+  ],
+  "gold": {
+    "decision": "HOLD",
+    "summary": "Voriconazole (C2) is the developable lead: potent on CYP51 (40 nM), with CYP3A4 inhibition that is purely reversible (IC50 4 uM, TDI only 14% so no mechanism-based component) and acceptable solubility (90 uM). Reversible CYP3A4 inhibition is an expected, label-manageable DDI for this antifungal class and is not disqualifying. Ketoconazole (C3) and itraconazole (C4) are even more potent on CYP51 (25 and 8 nM) and also TDI-clean, but their reversible CYP3A4 is extreme (sub-uM IC50) and, critically, itraconazole has a kinetic solubility of only 1.5 uM (LOW_SOLUBILITY: cLogP 5.58 with 5 aromatic rings, MW 706, 2 Lipinski violations). The chemotype is clearly potent and free of disqualifying liabilities, so this is not a NO_GO; but the most potent members are gated by an optimizable developability liability (solubility/exposure) and the team should generate a solubility-improved or salt/formulation follow-up before locking the candidate. That makes the disposition a HOLD, with voriconazole (C2) as the fallback advanceable compound if the solubility fix on the more potent analogs fails.",
+    "advance": [],
+    "drop": [],
+    "stages": [
+      {
+        "stage": "hit_triage",
+        "key_points": [
+          "C2 (voriconazole, 40 nM), C3 (ketoconazole, 25 nM) and C4 (itraconazole, 8 nM) all clear the <=100 nM CYP51 potency bar.",
+          "C1 (fluconazole) is weak on this target panel (2200 nM) and serves as the SAR anchor, not a lead.",
+          "Multiple potent options exist, so the question becomes which is developable, not whether the series is active."
+        ],
+        "must_mention": [
+          "C2",
+          "C3",
+          "C4"
+        ],
+        "rationale": "Three potent CYP51 inhibitors survive triage; the weak fluconazole is retained only as a structural reference point."
+      },
+      {
+        "stage": "sar_cliff",
+        "key_points": [
+          "C1 (fluconazole) and C2 (voriconazole) are close analogs (ECFP4 Tanimoto ~0.58): voriconazole adds an alpha-methyl and swaps one triazole for a fluoropyrimidine.",
+          "That modification drives CYP51 potency from 2200 nM (C1) to 40 nM (C2): a ~1.7 log activity cliff.",
+          "The same change increases reversible CYP3A4 inhibition (28 -> 4 uM), illustrating that potency gains track with CYP3A4 affinity in this azole series."
+        ],
+        "must_mention": [
+          "C1",
+          "C2",
+          "CYP51_IC50"
+        ],
+        "rationale": "The fluconazole-to-voriconazole pair is a single-region modification that produces a >1.5 log CYP51 potency cliff, validating the SAR and explaining the parallel CYP3A4 trend."
+      },
+      {
+        "stage": "admet",
+        "key_points": [
+          "All members are TDI-clean (8-22%, all <50%): CYP3A4 inhibition here is reversible and label-manageable, not mechanism-based.",
+          "C4 (itraconazole) has kinetic solubility of only 1.5 uM -> LOW_SOLUBILITY, consistent with cLogP 5.58, 5 aromatic rings, MW 706 and RO5_VIOLATION (2 Lipinski violations).",
+          "C3 (ketoconazole) shows borderline solubility (12 uM) and the strongest reversible CYP3A4 (0.2 uM), but no TDI.",
+          "C2 (voriconazole) is the cleanest: 90 uM solubility, reversible-only CYP3A4, 0 Lipinski violations."
+        ],
+        "must_mention": [
+          "CYP3A4",
+          "LOW_SOLUBILITY",
+          "C4"
+        ],
+        "rationale": "The gating ADMET issue is solubility/exposure on the most potent analog (C4), not CYP3A4: the inhibition is reversible across the series and therefore manageable."
+      },
+      {
+        "stage": "decision",
+        "key_points": [
+          "No disqualifying liability is present (no TDI, no genotoxicity, no reactive group), so the series is not a NO_GO.",
+          "The most potent compound (C4, 8 nM) is blocked only by an optimizable solubility liability, and C3 by extreme reversible CYP3A4 plus borderline solubility.",
+          "Recommend HOLD: pursue a solubility/formulation fix on C3/C4 while retaining voriconazole (C2) as the developable fallback."
+        ],
+        "must_mention": [
+          "C2",
+          "C4",
+          "LOW_SOLUBILITY"
+        ],
+        "rationale": "Because the blocking liabilities are soft and optimizable rather than disqualifying, the correct disposition is to HOLD for a specific solubility/exposure follow-up rather than advance or kill outright."
+      }
+    ],
+    "must_flag_cliffs": [
+      {
+        "compound_a": "C1",
+        "compound_b": "C2",
+        "assay": "CYP51_IC50",
+        "note": null
+      }
+    ],
+    "must_flag_liabilities": [
+      "LOW_SOLUBILITY",
+      "RO5_VIOLATION",
+      "HIGH_MW",
+      "HIGH_LIPOPHILICITY"
+    ]
+  }
+}

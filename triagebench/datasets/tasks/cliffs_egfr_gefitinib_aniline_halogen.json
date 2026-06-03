@@ -1,0 +1,163 @@
+{
+  "task_id": "cliffs_egfr_gefitinib_aniline_halogen",
+  "title": "EGFR quinazoline series: aniline halogen pattern and a hERG-risk hold",
+  "suite": "cliffs",
+  "therapeutic_context": "An oncology team is optimizing a gefitinib-like 4-anilinoquinazoline EGFR inhibitor. The aniline halogenation pattern is the key SAR handle, but the basic morpholine tail raises a cardiac-safety question that must be resolved before scale-up.",
+  "project_goal": "Map the aniline halogen SAR, identify the cliff, and decide whether the potent lead can advance or needs a hERG de-risking package first.",
+  "compounds": [
+    {
+      "id": "C1",
+      "smiles": "COc1cc2ncnc(Nc3ccc(F)c(Cl)c3)c2cc1OCCCN1CCOCC1",
+      "name": "gefitinib (3-Cl-4-F aniline)",
+      "chembl_id": "CHEMBL939",
+      "assays": {
+        "EGFR_IC50_nM": 3.0,
+        "viability_A431_pct_inhib": 9.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C2",
+      "smiles": "COc1cc2ncnc(Nc3ccc(F)cc3)c2cc1OCCCN1CCOCC1",
+      "name": "des-chloro analog (4-fluoro aniline)",
+      "chembl_id": null,
+      "assays": {
+        "EGFR_IC50_nM": 520.0,
+        "viability_A431_pct_inhib": 7.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C3",
+      "smiles": "COc1cc2ncnc(Nc3ccc(Cl)c(Cl)c3)c2cc1OCCCN1CCOCC1",
+      "name": "3,4-dichloro aniline analog",
+      "chembl_id": null,
+      "assays": {
+        "EGFR_IC50_nM": 12.0,
+        "viability_A431_pct_inhib": 10.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C4",
+      "smiles": "COc1cc2ncnc(Nc3ccc(F)c(Cl)c3)c2cc1OCCN1CCOCC1",
+      "name": "shortened ethyl-morpholine linker analog",
+      "chembl_id": null,
+      "assays": {
+        "EGFR_IC50_nM": 40.0,
+        "viability_A431_pct_inhib": 8.0
+      },
+      "notes": null
+    }
+  ],
+  "assay_meta": [
+    {
+      "name": "EGFR_IC50_nM",
+      "target": "EGFR",
+      "readout": "IC50",
+      "units": "nM",
+      "direction": "lower_is_more_active",
+      "role": "primary",
+      "description": "EGFR tyrosine kinase inhibition (primary potency readout)."
+    },
+    {
+      "name": "viability_A431_pct_inhib",
+      "target": "A431 cytotoxicity (viability)",
+      "readout": "% inhibition",
+      "units": "%",
+      "direction": "higher_is_more_active",
+      "role": "counterscreen",
+      "description": "Non-specific cytotoxicity counterscreen; low values indicate a clean window."
+    }
+  ],
+  "source": "Compounds from ChEMBL (canonical SMILES); gefitinib is the marketed parent. Single-modification analog SMILES are valid molecules; EGFR IC50 values are representative of published 4-anilinoquinazoline SAR ranges, not measured here.",
+  "difficulty": "medium",
+  "tags": [
+    "activity_cliff",
+    "EGFR",
+    "quinazoline",
+    "kinase",
+    "hERG",
+    "SAR"
+  ],
+  "gold": {
+    "decision": "HOLD",
+    "summary": "The aniline halogen pattern controls EGFR potency. Deleting the meta-chloro (C1 -> C2) collapses potency from 3 nM to 520 nM (delta pIC50 ~2.2), a clean cliff that pins binding to the 3-chloro substituent; the 3,4-dichloro analog (C3, 12 nM) and the shortened ethyl-morpholine linker (C4, 40 nM) are tolerated, marking the solvent-exposed tail as flexible. C1 is potent (3 nM) and cytotoxicity-clean, but it pairs a basic morpholine tail with cLogP ~4.3 and three aromatic rings (tripping HERG_RISK) plus a 3-carbon propyl linker that raises a BRENK aliphatic-long-chain alert. Because both blockers are soft, optimizable flags, the decision is HOLD: generate a hERG patch-clamp readout and shorten/de-basify the tail (a vector C4 shows is tolerant and that clears the BRENK alert) before advancing C1.",
+    "advance": [],
+    "drop": [
+      "C2"
+    ],
+    "stages": [
+      {
+        "stage": "hit_triage",
+        "key_points": [
+          "C1 is a 3 nM EGFR inhibitor with a clean A431 cytotoxicity counterscreen (9% inhibition).",
+          "C3 (12 nM) and C4 (40 nM) remain potent, while C2 (520 nM) loses ~170-fold.",
+          "All four are single-point analogs of the 4-anilinoquinazoline scaffold (ECFP4 Tanimoto >=0.79)."
+        ],
+        "must_mention": [
+          "C1",
+          "EGFR"
+        ],
+        "rationale": "Triage identifies C1 as the potent anchor and isolates the aniline halogen pattern as the dominant SAR variable."
+      },
+      {
+        "stage": "sar_cliff",
+        "key_points": [
+          "C1 (3-Cl-4-F, 3 nM) vs C2 (des-chloro, 520 nM) is a ~2.2 log activity cliff from a single chlorine deletion.",
+          "C3 (3,4-dichloro, 12 nM) keeps potency, so the meta position prefers a halogen but tolerates Cl-for-F swaps.",
+          "C4 (shortened morpholine linker, 40 nM) is NOT a cliff, flagging the solubilizing tail as a tolerant vector."
+        ],
+        "must_mention": [
+          "C1",
+          "C2",
+          "EGFR"
+        ],
+        "rationale": "The meta-chloro carries ~170-fold of binding energy; the morpholine tail is flat SAR and therefore the safe place to modulate physicochemistry."
+      },
+      {
+        "stage": "admet",
+        "key_points": [
+          "C1 trips HERG_RISK: basic morpholine center, cLogP ~4.3, and >=2 aromatic rings combine to flag cardiac risk.",
+          "C1's 3-carbon propyl-morpholine linker also raises a BRENK aliphatic-long-chain alert; both flags are soft/optimizable, not disqualifying.",
+          "C4 shortens the linker to ethyl, clearing the BRENK alert without a potency cliff and giving a route to trim basicity/logP and reduce hERG liability."
+        ],
+        "must_mention": [
+          "C1",
+          "hERG",
+          "HERG_RISK",
+          "BRENK",
+          "EGFR"
+        ],
+        "rationale": "The liabilities are a structural hERG risk and a BRENK long-chain alert on a potent, otherwise-clean lead, which call for follow-up data and minor redesign rather than rejection."
+      },
+      {
+        "stage": "decision",
+        "key_points": [
+          "HOLD C1 pending a hERG patch-clamp readout and, if needed, a lower-basicity tail.",
+          "Drop C2 as the des-chloro analog that defines the cliff.",
+          "Preserve the 3-Cl-4-F aniline; use the tolerant morpholine vector (per C4) to de-risk hERG."
+        ],
+        "must_mention": [
+          "C1",
+          "C2",
+          "hERG",
+          "EGFR"
+        ],
+        "rationale": "Potent and selective but blocked only by a soft hERG structural flag, C1 warrants a HOLD for a specific de-risking package."
+      }
+    ],
+    "must_flag_cliffs": [
+      {
+        "compound_a": "C1",
+        "compound_b": "C2",
+        "assay": "EGFR_IC50_nM",
+        "note": null
+      }
+    ],
+    "must_flag_liabilities": [
+      "HERG_RISK",
+      "BRENK"
+    ]
+  }
+}

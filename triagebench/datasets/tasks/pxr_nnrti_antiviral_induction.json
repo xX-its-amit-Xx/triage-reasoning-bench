@@ -1,0 +1,182 @@
+{
+  "task_id": "pxr_nnrti_antiviral_induction",
+  "title": "NNRTI antiviral lead: weighing PXR-driven CYP3A4 auto-induction against a cleaner analog",
+  "suite": "pxr",
+  "therapeutic_context": "We are advancing a non-nucleoside reverse transcriptase inhibitor (NNRTI) for HIV, an indication defined by lifelong polypharmacy with co-administered protease inhibitors and other CYP3A4 substrates. An NNRTI that activates PXR induces CYP3A4 and auto-induces its own metabolism, complicating dosing and partner-drug exposure.",
+  "project_goal": "Decide whether the most potent NNRTI lead is advanceable despite a PXR/CYP3A4 induction signal, or whether the program should hold for in-vivo auto-induction data, given that a cleaner but less potent analog exists.",
+  "compounds": [
+    {
+      "id": "C1",
+      "smiles": "O=C1Nc2ccc(Cl)cc2[C@@](C#CC2CC2)(C(F)(F)F)O1",
+      "name": "efavirenz",
+      "chembl_id": "CHEMBL223228",
+      "assays": {
+        "RT_IC50": 3.0,
+        "PXR_activation": 56.0,
+        "CYP3A4_induction": 3.1,
+        "microsomal_CLint": 28.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C2",
+      "smiles": "Cc1ccnc2c1NC(=O)c1cccnc1N2C1CC1",
+      "name": "nevirapine",
+      "chembl_id": "CHEMBL57",
+      "assays": {
+        "RT_IC50": 90.0,
+        "PXR_activation": 18.0,
+        "CYP3A4_induction": 1.4,
+        "microsomal_CLint": 20.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C3",
+      "smiles": "CC#C[C@]1(O)CC[C@H]2[C@@H]3CCC4=CC(=O)CCC4=C3[C@@H](c3ccc(N(C)C)cc3)C[C@@]21C",
+      "name": "mifepristone",
+      "chembl_id": "CHEMBL1276308",
+      "assays": {
+        "RT_IC50": 22000.0,
+        "PXR_activation": 49.0,
+        "CYP3A4_induction": 2.4,
+        "microsomal_CLint": 35.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C4",
+      "smiles": "CCC1(c2ccccc2)C(=O)NC(=O)NC1=O",
+      "name": "phenobarbital",
+      "chembl_id": "CHEMBL40",
+      "assays": {
+        "RT_IC50": 60000.0,
+        "PXR_activation": 40.0,
+        "CYP3A4_induction": 2.0,
+        "microsomal_CLint": 14.0
+      },
+      "notes": null
+    }
+  ],
+  "assay_meta": [
+    {
+      "name": "RT_IC50",
+      "target": "HIV-1 reverse transcriptase",
+      "readout": "IC50",
+      "units": "nM",
+      "direction": "lower_is_more_active",
+      "role": "primary",
+      "description": "Inhibition of HIV-1 reverse transcriptase polymerase activity."
+    },
+    {
+      "name": "PXR_activation",
+      "target": "PXR (pregnane X receptor)",
+      "readout": "% activation",
+      "units": "%",
+      "direction": "higher_is_more_active",
+      "role": "counterscreen",
+      "description": "PXR transactivation as % of the rifampicin maximal response."
+    },
+    {
+      "name": "CYP3A4_induction",
+      "target": "CYP3A4 induction",
+      "readout": "fold induction",
+      "units": "fold",
+      "direction": "higher_is_more_active",
+      "role": "counterscreen",
+      "description": "CYP3A4 mRNA fold-induction in human hepatocytes versus vehicle; NNRTIs are CYP3A4 substrates so >=2x signals auto-induction risk."
+    },
+    {
+      "name": "microsomal_CLint",
+      "target": "human liver microsomal clearance (CLint)",
+      "readout": "CLint",
+      "units": "uL/min/mg",
+      "direction": "lower_is_more_active",
+      "role": "admet",
+      "description": "Intrinsic clearance in human liver microsomes."
+    }
+  ],
+  "source": "Compounds from ChEMBL (canonical SMILES). Reverse transcriptase IC50 and PXR/CYP3A4 readouts are representative of NNRTI pharmacology; exact numbers are illustrative.",
+  "difficulty": "medium",
+  "tags": [
+    "PXR",
+    "CYP3A4",
+    "DDI",
+    "reverse transcriptase",
+    "NNRTI",
+    "HIV",
+    "auto-induction"
+  ],
+  "gold": {
+    "decision": "HOLD",
+    "summary": "Efavirenz (C1) is the most potent NNRTI lead (RT IC50 3 nM) but it activates PXR to 56% of rifampicin and induces CYP3A4 3.1x; because NNRTIs are CYP3A4 substrates, this is auto-induction that would erode its own and partner protease-inhibitor exposure. Nevirapine (C2) is a structurally distinct analog that is ~30-fold less potent (IC50 90 nM) but cleaner on the induction axis (PXR 18%, CYP3A4 1.4x). The decision is genuinely poised: C1's induction is a soft, optimizable liability rather than a disqualifying one, and whether 3.1x in-vitro induction produces clinically problematic auto-induction at therapeutic exposure cannot be resolved from these data. We HOLD on C1 pending an in-vivo DDI/auto-induction readout, keeping the less potent but cleaner C2 in reserve as a backup if C1's induction proves clinically material. Mifepristone (C3) is an RT-inactive PXR-active control and phenobarbital (C4) an inactive inducer control.",
+    "advance": [],
+    "drop": [
+      "C3",
+      "C4"
+    ],
+    "stages": [
+      {
+        "stage": "hit_triage",
+        "key_points": [
+          "C1 (efavirenz) is the potent primary hit (RT IC50 3 nM); C2 (nevirapine) is ~30-fold weaker (90 nM); C3 and C4 are RT-inactive.",
+          "C1 carries a clear PXR/CYP3A4 signal, so triage cannot advance it on potency alone without resolving the auto-induction risk.",
+          "C2 offers a cleaner induction profile as a fallback, and C3/C4 are PXR-active but RT-inactive controls."
+        ],
+        "must_mention": [
+          "C1",
+          "C2",
+          "PXR"
+        ],
+        "rationale": "The most potent lead is co-flagged on PXR/CYP3A4 while a cleaner weaker analog exists, so triage must weigh potency against induction rather than auto-advance C1."
+      },
+      {
+        "stage": "sar_cliff",
+        "key_points": [
+          "C1 (efavirenz, benzoxazinone) and C2 (nevirapine, dipyridodiazepinone) are chemically distinct NNRTI chemotypes, not single-atom analogs, so this is a chemotype comparison rather than a same-core cliff.",
+          "Potency differs ~30-fold (3 nM vs 90 nM) while the PXR signal moves in the opposite direction (56% vs 18%), so the more potent chemotype is the more inducing one.",
+          "There is no shared-scaffold pair in this set on which to localize the induction SAR, which itself argues for generating more analog data before committing."
+        ],
+        "must_mention": [
+          "C1",
+          "C2",
+          "PXR"
+        ],
+        "rationale": "Because the two NNRTIs are different chemotypes, the team cannot localize the PXR liability to a single edit and must treat the potency/induction trade-off as unresolved."
+      },
+      {
+        "stage": "admet",
+        "key_points": [
+          "C1 trips PXR_ACTIVATION (56% >=40%) and CYP3A4_INDUCTION (3.1x >=2x); as a CYP3A4 substrate this is auto-induction.",
+          "C2 is below both thresholds (PXR 18%, CYP3A4 1.4x), and both compounds are metabolically stable (CLint 20-28 uL/min/mg) with no disqualifying structural alerts.",
+          "C1's induction is a soft, optimizable liability of uncertain clinical magnitude, not a disqualifying PAINS/reactive/genotoxic/TDI alert."
+        ],
+        "must_mention": [
+          "C1",
+          "PXR",
+          "CYP3A4_INDUCTION",
+          "PXR_ACTIVATION"
+        ],
+        "rationale": "The potent lead's only blocker is a soft PXR/CYP3A4 auto-induction signal whose in-vivo relevance is unknown, the textbook trigger for a HOLD."
+      },
+      {
+        "stage": "decision",
+        "key_points": [
+          "HOLD on C1: potent and free of disqualifying liabilities, blocked only by a soft, optimizable PXR/CYP3A4 auto-induction signal of uncertain clinical magnitude.",
+          "Generate an in-vivo DDI/auto-induction study before committing; keep the cleaner but weaker C2 as a backup.",
+          "Drop C3 and C4 as RT-inactive controls."
+        ],
+        "must_mention": [
+          "C1",
+          "PXR",
+          "CYP3A4"
+        ],
+        "rationale": "A potent lead blocked solely by an optimizable induction signal of unknown in-vivo magnitude, with a cleaner backup available, is the canonical HOLD pending DDI data."
+      }
+    ],
+    "must_flag_cliffs": [],
+    "must_flag_liabilities": [
+      "PXR_ACTIVATION"
+    ]
+  }
+}

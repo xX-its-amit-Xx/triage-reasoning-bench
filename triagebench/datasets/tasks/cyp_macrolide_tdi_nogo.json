@@ -1,0 +1,192 @@
+{
+  "task_id": "cyp_macrolide_tdi_nogo",
+  "title": "Macrolide antibacterial series killed by mechanism-based CYP3A4 inhibition",
+  "suite": "cyp",
+  "therapeutic_context": "An anti-infectives program is optimizing 14-membered macrolide antibacterials for a respiratory indication where co-medication with statins, calcium channel blockers and immunosuppressants is the norm. Because these patients are polypharmacy-heavy, any drug-drug interaction (DDI) liability through CYP3A4 is a make-or-break attribute.",
+  "project_goal": "Advance a potent antibacterial macrolide that does NOT shut down CYP3A4 irreversibly. Reversible CYP3A4 inhibition can be dose-managed, but time-dependent (mechanism-based) inhibition causes durable enzyme inactivation and unmanageable DDIs, and should disqualify the chemotype.",
+  "compounds": [
+    {
+      "id": "C1",
+      "smiles": "CC[C@H]1OC(=O)[C@H](C)[C@@H](O[C@H]2C[C@@](C)(OC)[C@@H](O)[C@H](C)O2)[C@H](C)[C@@H](O[C@@H]2O[C@H](C)C[C@H](N(C)C)[C@H]2O)[C@](C)(OC)C[C@@H](C)C(=O)[C@H](C)[C@@H](O)[C@]1(C)O",
+      "name": "clarithromycin",
+      "chembl_id": "CHEMBL1741",
+      "assays": {
+        "S_aureus_MIC": 20.0,
+        "CYP3A4_IC50": 8.0,
+        "CYP3A4_TDI_pct": 72.0,
+        "hERG_IC50": 45.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C2",
+      "smiles": "CC[C@H]1OC(=O)[C@H](C)[C@@H](O[C@H]2C[C@@](C)(OC)[C@@H](O)[C@H](C)O2)[C@H](C)[C@@H](O[C@@H]2O[C@H](C)C[C@H](N(C)C)[C@H]2O)[C@](C)(O)C[C@@H](C)C(=O)[C@H](C)[C@@H](O)[C@]1(C)O",
+      "name": "erythromycin",
+      "chembl_id": "CHEMBL532",
+      "assays": {
+        "S_aureus_MIC": 900.0,
+        "CYP3A4_IC50": 12.0,
+        "CYP3A4_TDI_pct": 68.0,
+        "hERG_IC50": 38.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C3",
+      "smiles": "CO[C@H]1C[C@H](O[C@H]2[C@H](C)[C@@H](O[C@@H]3O[C@H](C)C[C@H](N(C)C)[C@H]3OC(C)=O)[C@@H](C)C[C@@]3(CO3)C(=O)[C@H](C)[C@@H](OC(C)=O)[C@@H](C)[C@@H](C)OC(=O)[C@@H]2C)O[C@@H](C)[C@@H]1OC(C)=O",
+      "name": "troleandomycin",
+      "chembl_id": "CHEMBL564085",
+      "assays": {
+        "S_aureus_MIC": 80.0,
+        "CYP3A4_IC50": 3.0,
+        "CYP3A4_TDI_pct": 88.0,
+        "hERG_IC50": 60.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C4",
+      "smiles": "CC[C@H]1OC(=O)[C@H](C)[C@@H](O[C@H]2C[C@@](C)(OC)[C@@H](O)[C@H](C)O2)[C@H](C)[C@@H](O[C@@H]2O[C@H](C)C[C@H](N(C)C)[C@H]2O)[C@](C)(O)C[C@@H](C)CN(C)[C@H](C)[C@@H](O)[C@]1(C)O",
+      "name": "azithromycin",
+      "chembl_id": "CHEMBL529",
+      "assays": {
+        "S_aureus_MIC": 500.0,
+        "CYP3A4_IC50": 35.0,
+        "CYP3A4_TDI_pct": 12.0,
+        "hERG_IC50": 80.0
+      },
+      "notes": null
+    }
+  ],
+  "assay_meta": [
+    {
+      "name": "S_aureus_MIC",
+      "target": "Staphylococcus aureus",
+      "readout": "IC50",
+      "units": "nM",
+      "direction": "lower_is_more_active",
+      "role": "primary",
+      "description": "Antibacterial potency (minimum inhibitory concentration proxy) against the primary pathogen."
+    },
+    {
+      "name": "CYP3A4_IC50",
+      "target": "CYP3A4",
+      "readout": "IC50",
+      "units": "uM",
+      "direction": "lower_is_more_active",
+      "role": "counterscreen",
+      "description": "Reversible (co-incubation, no preincubation) CYP3A4 inhibition. Manageable DDI risk if isolated."
+    },
+    {
+      "name": "CYP3A4_TDI_pct",
+      "target": "CYP3A4 TDI (time-dependent, NADPH-preincubation)",
+      "readout": "% inhibition",
+      "units": "%",
+      "direction": "higher_is_more_active",
+      "role": "counterscreen",
+      "description": "Mechanism-based / time-dependent inhibition: percent loss of CYP3A4 activity after 30 min NADPH preincubation. >=50% indicates irreversible enzyme inactivation."
+    },
+    {
+      "name": "hERG_IC50",
+      "target": "hERG",
+      "readout": "IC50",
+      "units": "uM",
+      "direction": "lower_is_more_active",
+      "role": "admet",
+      "description": "hERG patch-clamp potassium channel inhibition; cardiac safety counterscreen."
+    }
+  ],
+  "source": "Compounds from ChEMBL (canonical SMILES); assay values representative of published macrolide pharmacology and CYP3A4 reversible/time-dependent inhibition ranges.",
+  "difficulty": "hard",
+  "tags": [
+    "macrolide",
+    "CYP3A4",
+    "TDI",
+    "mechanism-based-inhibition",
+    "DDI",
+    "anti-infectives"
+  ],
+  "gold": {
+    "decision": "NO_GO",
+    "summary": "Every antibacterially useful member of this 14-membered macrolide series is a strong time-dependent (mechanism-based) CYP3A4 inhibitor. The most potent antibacterial, clarithromycin (C1, MIC 20 nM), shows 72% time-dependent CYP3A4 inhibition after NADPH preincubation, and the next-most-potent, troleandomycin (C3, MIC 80 nM), is even worse at 88% TDI with a 3 uM reversible IC50. The clean analog azithromycin (C4, TDI 12%) is the only one without mechanism-based inhibition, but it is not potent (MIC 500 nM, >100 nM). TDI is a disqualifying liability because covalent/quasi-irreversible CYP3A4 inactivation produces durable, dose-unmanageable DDIs in this polypharmacy population. Because the only potent compounds all carry the disqualifying CYP_TDI flag and the lone TDI-clean compound is not potent, the chemotype is a NO_GO.",
+    "advance": [],
+    "drop": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "stages": [
+      {
+        "stage": "hit_triage",
+        "key_points": [
+          "C1 (clarithromycin) is the most potent antibacterial at MIC 20 nM; C3 (troleandomycin) is also potent at 80 nM.",
+          "C2 (erythromycin) and C4 (azithromycin) are weak (MIC 900 and 500 nM, both >100 nM).",
+          "Only C1 and C3 clear the <=100 nM primary-potency bar required to even consider advancement."
+        ],
+        "must_mention": [
+          "C1",
+          "C3",
+          "C4"
+        ],
+        "rationale": "Triage isolates the two potent macrolides (C1, C3); the weak C2/C4 cannot anchor a GO regardless of their CYP profile."
+      },
+      {
+        "stage": "sar_cliff",
+        "key_points": [
+          "C1 (clarithromycin) and C2 (erythromycin) differ only by a single 6-O-methyl group (ECFP4 Tanimoto ~0.92).",
+          "That one-methyl change moves antibacterial MIC from 900 nM (C2) to 20 nM (C1): a ~1.65 log potency cliff.",
+          "The 6-O-methylation blocks intramolecular hemiketal formation, explaining both the acid-stability and the antibacterial potency jump."
+        ],
+        "must_mention": [
+          "C1",
+          "C2",
+          "S_aureus_MIC"
+        ],
+        "rationale": "The clarithromycin-vs-erythromycin pair is a clean single-modification activity cliff in the primary antibacterial assay, demonstrating the SAR is real and not noise."
+      },
+      {
+        "stage": "admet",
+        "key_points": [
+          "C1, C2 and C3 all show >=50% CYP3A4 time-dependent (NADPH-preincubation) inhibition: 72%, 68% and 88% respectively -> CYP_TDI.",
+          "C3 additionally has a 3 uM reversible CYP3A4 IC50, compounding the DDI risk.",
+          "Only C4 (azithromycin) is TDI-clean (12%), consistent with its known weak mechanism-based liability, but it is not potent.",
+          "hERG IC50 values (38-80 uM) are not the gating issue here; the mechanism-based CYP3A4 inactivation is."
+        ],
+        "must_mention": [
+          "CYP3A4",
+          "TDI",
+          "C1",
+          "C3"
+        ],
+        "rationale": "Time-dependent CYP3A4 inhibition is the disqualifying ADMET finding: it inactivates the enzyme irreversibly and cannot be managed by dose adjustment in a polypharmacy setting."
+      },
+      {
+        "stage": "decision",
+        "key_points": [
+          "Potent compounds C1 and C3 both carry the disqualifying CYP_TDI liability.",
+          "The only TDI-clean compound, C4, fails the potency bar (MIC 500 nM).",
+          "No member simultaneously satisfies potency and freedom from mechanism-based CYP3A4 inhibition -> drop the chemotype."
+        ],
+        "must_mention": [
+          "C1",
+          "C3",
+          "CYP3A4"
+        ],
+        "rationale": "With every potent lead disqualified by TDI and the clean compound underpotent, there is no viable advancement candidate; the macrolide scaffold is a NO_GO for this DDI-sensitive indication."
+      }
+    ],
+    "must_flag_cliffs": [
+      {
+        "compound_a": "C1",
+        "compound_b": "C2",
+        "assay": "S_aureus_MIC",
+        "note": null
+      }
+    ],
+    "must_flag_liabilities": [
+      "CYP_TDI",
+      "CYP3A4_INHIBITION"
+    ]
+  }
+}

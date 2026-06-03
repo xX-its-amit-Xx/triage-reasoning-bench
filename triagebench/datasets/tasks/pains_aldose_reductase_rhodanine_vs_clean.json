@@ -1,0 +1,193 @@
+{
+  "task_id": "pains_aldose_reductase_rhodanine_vs_clean",
+  "title": "Aldose reductase inhibitors: rhodanine frequent-hitter vs clean chemotypes",
+  "suite": "pains",
+  "therapeutic_context": "Aldose reductase (AKR1B1) drives the polyol pathway implicated in diabetic neuropathy and retinopathy; blocking it is a long-standing diabetic-complications strategy. The team ran a biochemical AR inhibition screen and several apparently potent hits emerged.",
+  "project_goal": "Pick a chemotype with genuine, structure-driven AR inhibition that is not an assay-interference artifact, and that can be safely optimized toward an oral lead.",
+  "compounds": [
+    {
+      "id": "C1",
+      "smiles": "CC(/C=C1\\SC(=S)N(CC(=O)O)C1=O)=C\\c1ccccc1",
+      "name": "epalrestat",
+      "chembl_id": "CHEMBL56337",
+      "assays": {
+        "AR_IC50_nM": 35.0,
+        "AR_pctinh_thiol": 88.0,
+        "kinetic_solubility_uM": 40.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C2",
+      "smiles": "O=C(O)Cc1nn(Cc2nc3cc(C(F)(F)F)ccc3s2)c(=O)c2ccccc12",
+      "name": "zopolrestat",
+      "chembl_id": "CHEMBL10372",
+      "assays": {
+        "AR_IC50_nM": 25.0,
+        "AR_pctinh_thiol": 9.0,
+        "kinetic_solubility_uM": 55.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C3",
+      "smiles": "NC(=O)[C@@H]1C[C@]2(NC(=O)NC2=O)c2cc(F)ccc2O1",
+      "name": "fidarestat",
+      "chembl_id": "CHEMBL84446",
+      "assays": {
+        "AR_IC50_nM": 50.0,
+        "AR_pctinh_thiol": 7.0,
+        "kinetic_solubility_uM": 120.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C4",
+      "smiles": "O=c1c(O)c(-c2ccc(O)c(O)c2)oc2cc(O)cc(O)c12",
+      "name": "quercetin",
+      "chembl_id": "CHEMBL50",
+      "assays": {
+        "AR_IC50_nM": 80.0,
+        "AR_pctinh_thiol": 72.0,
+        "kinetic_solubility_uM": 30.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C5",
+      "smiles": "O=c1cc(-c2ccc(O)c(O)c2)oc2cc(O)cc(O)c12",
+      "name": "luteolin",
+      "chembl_id": "CHEMBL151",
+      "assays": {
+        "AR_IC50_nM": 3000.0,
+        "AR_pctinh_thiol": 70.0,
+        "kinetic_solubility_uM": 28.0
+      },
+      "notes": null
+    }
+  ],
+  "assay_meta": [
+    {
+      "name": "AR_IC50_nM",
+      "target": "aldose reductase (AKR1B1)",
+      "readout": "IC50",
+      "units": "nM",
+      "direction": "lower_is_more_active",
+      "role": "primary",
+      "description": "Biochemical inhibition of human aldose reductase."
+    },
+    {
+      "name": "AR_pctinh_thiol",
+      "target": "aldose reductase (AKR1B1) thiol-reactivity / DTT counterscreen",
+      "readout": "% inhibition",
+      "units": "%",
+      "direction": "higher_is_more_active",
+      "role": "counterscreen",
+      "description": "Drop in apparent inhibition under reducing/DTT conditions flags reactive or redox-cycling artifacts; high residual signal here is reported as % apparent inhibition that collapses with thiol, used to detect interference."
+    },
+    {
+      "name": "kinetic_solubility_uM",
+      "target": "kinetic solubility",
+      "readout": "solubility",
+      "units": "uM",
+      "direction": "higher_is_more_active",
+      "role": "admet",
+      "description": "Aqueous kinetic solubility."
+    }
+  ],
+  "source": "Compounds from ChEMBL (canonical SMILES); assay values are representative of published AR pharmacology and known frequent-hitter behavior, not exact literature numbers.",
+  "difficulty": "medium",
+  "tags": [
+    "aldose-reductase",
+    "diabetic-complications",
+    "rhodanine",
+    "PAINS",
+    "frequent-hitter",
+    "catechol"
+  ],
+  "gold": {
+    "decision": "GO",
+    "summary": "AR inhibition is real for multiple chemotypes, but the single most potent apparent hit, epalrestat (C1, 35 nM), is a rhodanine: an ene-rhodanine/Michael-acceptor PAINS and reactive-group frequent hitter whose activity is mechanistically suspect and not optimizable without leaving the alert behind. The flavonoid hits quercetin (C4, 80 nM) and luteolin (C5) carry catechol PAINS alerts and behave as redox/aggregation-prone frequent hitters; the >1.5 log AR potency gap between the near-identical quercetin and luteolin (single 3-OH change) is a classic flat-SAR cliff symptomatic of non-specific behavior rather than defined binding. Two chemotypes give clean, structure-driven, comparably potent inhibition free of disqualifying alerts: zopolrestat (C2, 25 nM) and fidarestat (C3, 50 nM). Advance C2 and C3; deprioritize the rhodanine and the catechol flavonoids.",
+    "advance": [
+      "C2",
+      "C3"
+    ],
+    "drop": [
+      "C1",
+      "C4",
+      "C5"
+    ],
+    "stages": [
+      {
+        "stage": "hit_triage",
+        "key_points": [
+          "C1 (epalrestat) is the most potent apparent hit (35 nM) but is a rhodanine bearing an ene-rhodanine PAINS / Michael-acceptor reactive group.",
+          "C4 (quercetin, 80 nM) and C5 (luteolin) are catechol-bearing flavonoids with catechol PAINS alerts.",
+          "C2 (zopolrestat, 25 nM) and C3 (fidarestat, 50 nM) are potent and free of PAINS/reactive alerts.",
+          "Reactive-group hits should be deprioritized regardless of nominal potency because the signal is not reliably structure-driven."
+        ],
+        "must_mention": [
+          "C1",
+          "C2",
+          "C3",
+          "PAINS"
+        ],
+        "rationale": "The strongest nominal potency belongs to a rhodanine, the archetypal assay-interference scaffold; nominal IC50 ranking is misleading when alerts are present."
+      },
+      {
+        "stage": "sar_cliff",
+        "key_points": [
+          "C4 (quercetin) and C5 (luteolin) differ only by a single 3-hydroxyl yet show >1.5 log AR potency difference (80 nM vs 3000 nM).",
+          "Such a steep cliff on a near-identical catechol pair is more consistent with non-specific frequent-hitter behavior than defined binding.",
+          "The thiol/DTT counterscreen shows large apparent-inhibition collapse for C1, C4, C5, confirming interference-prone signal."
+        ],
+        "must_mention": [
+          "C4",
+          "C5",
+          "PAINS"
+        ],
+        "rationale": "A large potency swing across a one-atom flavonoid change, combined with thiol-sensitive readout, is a hallmark of interference rather than genuine SAR."
+      },
+      {
+        "stage": "admet",
+        "key_points": [
+          "C1 carries a REACTIVE_GROUP / Michael-acceptor liability (covalent thiol reactivity) that disqualifies it from optimization.",
+          "C4 and C5 carry catechol PAINS liabilities (redox cycling, metal chelation, aggregation).",
+          "Clean advance candidates C2 and C3 retain adequate kinetic solubility (55 and 120 uM)."
+        ],
+        "must_mention": [
+          "PAINS",
+          "REACTIVE_GROUP"
+        ],
+        "rationale": "The disqualifying liabilities here are structural assay-interference alerts, not classic PK problems; the clean chemotypes have no such flags."
+      },
+      {
+        "stage": "decision",
+        "key_points": [
+          "GO: advance C2 (zopolrestat) and C3 (fidarestat) as clean, potent, structure-driven AR inhibitors.",
+          "Drop C1 (rhodanine reactive PAINS), C4 and C5 (catechol PAINS frequent hitters).",
+          "The project has a viable, interference-free chemical series to optimize."
+        ],
+        "must_mention": [
+          "C2",
+          "C3",
+          "PAINS"
+        ],
+        "rationale": "Because potent, alert-free chemotypes exist, the right call is GO on the clean series while discarding the frequent hitters."
+      }
+    ],
+    "must_flag_cliffs": [
+      {
+        "compound_a": "C4",
+        "compound_b": "C5",
+        "assay": "AR_IC50_nM",
+        "note": null
+      }
+    ],
+    "must_flag_liabilities": [
+      "PAINS",
+      "REACTIVE_GROUP",
+      "BRENK"
+    ]
+  }
+}

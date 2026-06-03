@@ -1,0 +1,212 @@
+{
+  "task_id": "pxr_raf_kinase_tdi_nogo",
+  "title": "RAF kinase oncology series: PXR induction stacked on time-dependent CYP3A4 inhibition",
+  "suite": "pxr",
+  "therapeutic_context": "We are profiling a RAF kinase inhibitor oncology series (diaryl-urea chemotype) intended for combination therapy. In oncology the co-medication burden is severe, so a compound that both activates PXR (inducing CYP3A4) and time-dependently inactivates CYP3A4 (mechanism-based inhibition) creates an unpredictable, bidirectional and disqualifying DDI profile.",
+  "project_goal": "Determine whether any member of the diaryl-urea RAF series is advanceable, or whether the chemotype's stacked PXR-induction and time-dependent CYP3A4 inhibition liabilities force a NO_GO on the series.",
+  "compounds": [
+    {
+      "id": "C1",
+      "smiles": "CNC(=O)c1cc(Oc2ccc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)cc2)ccn1",
+      "name": "sorafenib",
+      "chembl_id": "CHEMBL1336",
+      "assays": {
+        "RAF_IC50": 25.0,
+        "PXR_activation": 58.0,
+        "PXR_EC50": 8.0,
+        "CYP3A4_TDI_kinact_KI": 0.06,
+        "kinetic_solubility": 5.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C2",
+      "smiles": "CNC(=O)c1cc(Oc2ccc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)c(F)c2)ccn1",
+      "name": "regorafenib",
+      "chembl_id": "CHEMBL1946170",
+      "assays": {
+        "RAF_IC50": 20.0,
+        "PXR_activation": 71.0,
+        "PXR_EC50": 0.2,
+        "CYP3A4_TDI_kinact_KI": 0.09,
+        "kinetic_solubility": 4.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C3",
+      "smiles": "Clc1ccccc1C(c1ccccc1)(c1ccccc1)n1ccnc1",
+      "name": "clotrimazole",
+      "chembl_id": "CHEMBL104",
+      "assays": {
+        "RAF_IC50": 18000.0,
+        "PXR_activation": 62.0,
+        "PXR_EC50": 1.5,
+        "CYP3A4_TDI_kinact_KI": 0.04,
+        "kinetic_solubility": 6.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C4",
+      "smiles": "NC(=O)N1c2ccccc2C=Cc2ccccc21",
+      "name": "carbamazepine",
+      "chembl_id": "CHEMBL108",
+      "assays": {
+        "RAF_IC50": 40000.0,
+        "PXR_activation": 44.0,
+        "PXR_EC50": 12.0,
+        "CYP3A4_TDI_kinact_KI": 5.0,
+        "kinetic_solubility": 120.0
+      },
+      "notes": null
+    }
+  ],
+  "assay_meta": [
+    {
+      "name": "RAF_IC50",
+      "target": "RAF kinase (BRAF)",
+      "readout": "IC50",
+      "units": "nM",
+      "direction": "lower_is_more_active",
+      "role": "primary",
+      "description": "Inhibition of RAF (BRAF) kinase activity."
+    },
+    {
+      "name": "PXR_activation",
+      "target": "PXR (pregnane X receptor)",
+      "readout": "% activation",
+      "units": "%",
+      "direction": "higher_is_more_active",
+      "role": "counterscreen",
+      "description": "PXR transactivation efficacy as % of the rifampicin maximal response."
+    },
+    {
+      "name": "PXR_EC50",
+      "target": "PXR (pregnane X receptor) potency",
+      "readout": "EC50",
+      "units": "uM",
+      "direction": "lower_is_more_active",
+      "role": "counterscreen",
+      "description": "PXR transactivation potency (EC50) in the same reporter assay; captures how a single-atom edit shifts PXR binding potency independently of maximal efficacy."
+    },
+    {
+      "name": "CYP3A4_TDI_kinact_KI",
+      "target": "CYP3A4 time-dependent inhibition (TDI / MBI)",
+      "readout": "IC50",
+      "units": "uM",
+      "direction": "lower_is_more_active",
+      "role": "counterscreen",
+      "description": "Mechanism-based (time-dependent) CYP3A4 inhibition reported as the KI; a low KI (<=10 uM) indicates potent irreversible inactivation."
+    },
+    {
+      "name": "kinetic_solubility",
+      "target": "kinetic solubility",
+      "readout": "solubility",
+      "units": "uM",
+      "direction": "higher_is_more_active",
+      "role": "admet",
+      "description": "Aqueous kinetic solubility at pH 7.4."
+    }
+  ],
+  "source": "Compounds from ChEMBL (canonical SMILES). RAF IC50 and PXR/CYP3A4 (including time-dependent inhibition) readouts are representative of diaryl-urea kinase-inhibitor pharmacology; exact numbers are illustrative.",
+  "difficulty": "hard",
+  "tags": [
+    "PXR",
+    "CYP3A4",
+    "CYP_TDI",
+    "DDI",
+    "RAF",
+    "kinase",
+    "oncology",
+    "activity-cliff"
+  ],
+  "gold": {
+    "decision": "NO_GO",
+    "summary": "Both potent RAF inhibitors in the diaryl-urea series, sorafenib (C1, IC50 25 nM) and its mono-fluoro analog regorafenib (C2, IC50 20 nM), carry a disqualifying double-hit DDI profile: they activate PXR (58% and 71% of rifampicin, inducing CYP3A4) AND they are potent time-dependent (mechanism-based) inhibitors of CYP3A4 (KI 0.06 and 0.09 uM, well below the 10 uM flag). This simultaneous induction-plus-irreversible-inhibition makes systemic CYP3A4 exposure unpredictable and is unacceptable for a combination-oncology agent. Because the only potent compounds both carry the disqualifying CYP_TDI liability, the series is a NO_GO; clotrimazole (C3) is an inactive azole RAF-control that mirrors the TDI alert, and carbamazepine (C4) is an inactive inducer control. The high lipophilicity and low solubility of the diaryl-ureas compound the case.",
+    "advance": [],
+    "drop": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "stages": [
+      {
+        "stage": "hit_triage",
+        "key_points": [
+          "C1 (sorafenib) and C2 (regorafenib) are the potent RAF hits (IC50 25 and 20 nM); C3 and C4 are RAF-inactive controls.",
+          "Both potent compounds immediately show a PXR signal plus a flagged time-dependent CYP3A4 inhibition, so the counterscreen dominates triage from the outset.",
+          "There is no clean potent analog in the set to fall back on, which foreshadows a series-level decision."
+        ],
+        "must_mention": [
+          "C1",
+          "C2",
+          "PXR"
+        ],
+        "rationale": "Both potent leads are co-flagged on PXR and TDI, so triage must evaluate the whole chemotype rather than cherry-pick a compound."
+      },
+      {
+        "stage": "sar_cliff",
+        "key_points": [
+          "C1 (sorafenib) and C2 (regorafenib) differ by a single aromatic fluorine on the central phenoxy ring (ECFP4 Tanimoto ~0.83).",
+          "That one fluorine drives a >1.5 log PXR potency cliff - PXR EC50 falls from 8.0 uM (C1) to 0.2 uM (C2) - and lifts PXR maximal activation from 58% to 71%, worsening rather than rescuing the DDI profile.",
+          "Both retain sub-0.1 uM time-dependent CYP3A4 KI, so no single-atom edit within this series escapes the mechanism-based inhibition liability."
+        ],
+        "must_mention": [
+          "C1",
+          "C2",
+          "PXR"
+        ],
+        "rationale": "Single-atom SAR moves PXR in the wrong direction and leaves the TDI liability intact, signalling that the disqualifying behavior is intrinsic to the diaryl-urea chemotype."
+      },
+      {
+        "stage": "admet",
+        "key_points": [
+          "C1 and C2 trip PXR_ACTIVATION (58% and 71% >=40%) and, decisively, CYP_TDI (CYP3A4 time-dependent KI 0.06 and 0.09 uM, far below the 10 uM threshold).",
+          "Stacking PXR-driven CYP3A4 induction on top of mechanism-based irreversible CYP3A4 inactivation produces bidirectional, time-varying DDI that cannot be dosed around.",
+          "Both diaryl-ureas are additionally HIGH_LIPOPHILICITY (cLogP >5) and LOW_SOLUBILITY (kinetic solubility 4-5 uM, ESOL < -6), reinforcing developability concerns."
+        ],
+        "must_mention": [
+          "C1",
+          "C2",
+          "PXR",
+          "CYP_TDI",
+          "CYP3A4",
+          "PXR_ACTIVATION",
+          "HIGH_LIPOPHILICITY"
+        ],
+        "rationale": "CYP_TDI is a disqualifying liability and it is carried by every potent compound, with PXR induction stacked on top, which forces the chemotype out."
+      },
+      {
+        "stage": "decision",
+        "key_points": [
+          "NO_GO on the diaryl-urea RAF series: the only potent members (C1, C2) both carry disqualifying CYP_TDI plus PXR_ACTIVATION.",
+          "No clean potent analog exists to advance, and single-atom SAR does not escape the liability.",
+          "Drop all four compounds; recommend a chemotype hop away from the diaryl-urea scaffold rather than further optimization."
+        ],
+        "must_mention": [
+          "C1",
+          "C2",
+          "PXR",
+          "CYP_TDI"
+        ],
+        "rationale": "Every potent compound carries a disqualifying mechanism-based CYP3A4 inhibition liability, the defining condition for a NO_GO on the series."
+      }
+    ],
+    "must_flag_cliffs": [
+      {
+        "compound_a": "C1",
+        "compound_b": "C2",
+        "assay": "PXR_EC50",
+        "note": null
+      }
+    ],
+    "must_flag_liabilities": [
+      "CYP_TDI",
+      "PXR_ACTIVATION",
+      "HIGH_LIPOPHILICITY",
+      "LOW_SOLUBILITY"
+    ]
+  }
+}

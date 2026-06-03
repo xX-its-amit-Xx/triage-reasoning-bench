@@ -1,0 +1,210 @@
+{
+  "task_id": "tox21_ar_antagonist_nitroaromatic_genotox",
+  "title": "Androgen-receptor antagonists: deselect the genotoxic nitroaromatics, advance the clean amide",
+  "suite": "tox21",
+  "therapeutic_context": "A prostate-cancer program is selecting an oral androgen-receptor (AR) antagonist. The early non-steroidal antiandrogens carry a para-nitroaromatic that is bioreduced to genotoxic/cytotoxic metabolites (a known structural alert), so a bacterial mutagenicity (Ames) screen is run alongside the Tox21 panel to deselect the nitro-bearing members.",
+  "project_goal": "Advance a potent AR antagonist that is free of the nitroaromatic genotoxicity alert and clean in the Ames assay, dropping the nitroaromatic chemotype regardless of its potency.",
+  "compounds": [
+    {
+      "id": "C1",
+      "smiles": "CC(O)(CS(=O)(=O)c1ccc(F)cc1)C(=O)Nc1ccc(C#N)c(C(F)(F)F)c1",
+      "name": "bicalutamide",
+      "chembl_id": "CHEMBL409",
+      "assays": {
+        "AR_antagonist_IC50": 60.0,
+        "Ames_TA100_S9_revertant_fold": 1.2,
+        "Tox21_AR_LUC_antagonist_pct": 78.0,
+        "kinetic_solubility_uM": 40.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C2",
+      "smiles": "CNC(=O)c1ccc(N2C(=S)N(c3ccc(C#N)c(C(F)(F)F)c3)C(=O)C2(C)C)cc1F",
+      "name": "enzalutamide",
+      "chembl_id": "CHEMBL1082407",
+      "assays": {
+        "AR_antagonist_IC50": 22.0,
+        "Ames_TA100_S9_revertant_fold": 1.3,
+        "Tox21_AR_LUC_antagonist_pct": 85.0,
+        "kinetic_solubility_uM": 8.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C3",
+      "smiles": "CC(C)C(=O)Nc1ccc([N+](=O)[O-])c(C(F)(F)F)c1",
+      "name": "flutamide",
+      "chembl_id": "CHEMBL806",
+      "assays": {
+        "AR_antagonist_IC50": 700.0,
+        "Ames_TA100_S9_revertant_fold": 4.6,
+        "Tox21_AR_LUC_antagonist_pct": 41.0,
+        "kinetic_solubility_uM": 35.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C4",
+      "smiles": "CC(C)(O)C(=O)Nc1ccc([N+](=O)[O-])c(C(F)(F)F)c1",
+      "name": "hydroxyflutamide",
+      "chembl_id": "CHEMBL491",
+      "assays": {
+        "AR_antagonist_IC50": 19.0,
+        "Ames_TA100_S9_revertant_fold": 4.1,
+        "Tox21_AR_LUC_antagonist_pct": 83.0,
+        "kinetic_solubility_uM": 30.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C5",
+      "smiles": "CC1(C)NC(=O)N(c2ccc([N+](=O)[O-])c(C(F)(F)F)c2)C1=O",
+      "name": "nilutamide",
+      "chembl_id": "CHEMBL1274",
+      "assays": {
+        "AR_antagonist_IC50": 80.0,
+        "Ames_TA100_S9_revertant_fold": 3.9,
+        "Tox21_AR_LUC_antagonist_pct": 80.0,
+        "kinetic_solubility_uM": 28.0
+      },
+      "notes": null
+    }
+  ],
+  "assay_meta": [
+    {
+      "name": "AR_antagonist_IC50",
+      "target": "androgen receptor (AR antagonist)",
+      "readout": "IC50",
+      "units": "nM",
+      "direction": "lower_is_more_active",
+      "role": "primary",
+      "description": "Cell-based AR antagonist functional assay; project potency readout."
+    },
+    {
+      "name": "Ames_TA100_S9_revertant_fold",
+      "target": "Ames bacterial mutagenicity (TA100 +S9)",
+      "readout": "fold induction",
+      "units": "fold",
+      "direction": "higher_is_more_active",
+      "role": "counterscreen",
+      "description": "Bacterial reverse-mutation (Ames) revertant fold-increase over background with metabolic activation; >=2x indicates a positive genotoxicity signal driven by nitroaromatic bioreduction."
+    },
+    {
+      "name": "Tox21_AR_LUC_antagonist_pct",
+      "target": "androgen receptor (Tox21 AR-LUC antagonist)",
+      "readout": "% inhibition",
+      "units": "%",
+      "direction": "higher_is_more_active",
+      "role": "primary",
+      "description": "Tox21 AR luciferase antagonist reporter, percent inhibition of the DHT-stimulated signal; orthogonal confirmation of on-target AR antagonism."
+    },
+    {
+      "name": "kinetic_solubility_uM",
+      "target": "kinetic solubility",
+      "readout": "solubility",
+      "units": "uM",
+      "direction": "higher_is_more_active",
+      "role": "admet",
+      "description": "Aqueous kinetic solubility at pH 7.4."
+    }
+  ],
+  "source": "Compounds from ChEMBL (canonical SMILES): bicalutamide, enzalutamide, flutamide, hydroxyflutamide, nilutamide. AR antagonist IC50, Ames and solubility values are representative of published non-steroidal antiandrogen pharmacology and nitroaromatic structural-alert behavior, not measured values.",
+  "difficulty": "medium",
+  "tags": [
+    "nuclear-receptor",
+    "androgen-receptor",
+    "antiandrogen",
+    "nitroaromatic",
+    "genotoxicity",
+    "Ames",
+    "Tox21"
+  ],
+  "gold": {
+    "decision": "GO",
+    "summary": "Bicalutamide (C1, IC50 60 nM) and enzalutamide (C2, IC50 22 nM) are potent AR antagonists, confirmed on the Tox21 AR-LUC reporter (78% and 85% inhibition), and both are Ames-negative (1.2x and 1.3x revertants, below the 2x threshold). Bicalutamide is structurally clean; enzalutamide carries only a soft BRENK thiocarbonyl alert and is LOW_SOLUBILITY (8 uM). Because at least one potent compound (bicalutamide, and also enzalutamide) is free of disqualifying liabilities, this is a GO advancing C1 and C2. The nitroaromatic members - flutamide (C3), its potent active metabolite hydroxyflutamide (C4, IC50 19 nM) and nilutamide (C5) - all fire the Ames assay (3.9-4.6x) because the para-nitroaromatic is bioreduced to mutagenic species (GENOTOXICITY, plus a BRENK nitro alert), so all three are dropped regardless of potency.",
+    "advance": [
+      "C1",
+      "C2"
+    ],
+    "drop": [
+      "C3",
+      "C4",
+      "C5"
+    ],
+    "stages": [
+      {
+        "stage": "hit_triage",
+        "key_points": [
+          "C2 enzalutamide (22 nM), C4 hydroxyflutamide (19 nM), C1 bicalutamide (60 nM) and C5 nilutamide (80 nM) all clear the <=100 nM potency bar.",
+          "C3 flutamide is a weak prodrug (700 nM); its activity lives in the metabolite C4.",
+          "Tox21 AR-LUC antagonist readouts (78-85% for the potent non-nitro members) confirm on-target AR antagonism orthogonally.",
+          "The series splits cleanly into clean amide/thiohydantoin scaffolds (C1, C2) and para-nitroaromatics (C3, C4, C5)."
+        ],
+        "must_mention": [
+          "C1",
+          "C2",
+          "androgen receptor"
+        ],
+        "rationale": "Several compounds are potent, including a nitroaromatic metabolite, so potency does not settle the call; the structural split between clean and nitro-bearing scaffolds frames the decision."
+      },
+      {
+        "stage": "sar_cliff",
+        "key_points": [
+          "C3 flutamide and C4 hydroxyflutamide differ by a single H->OH on the isobutyramide alpha-carbon (ECFP4 Tanimoto ~0.68).",
+          "That one hydroxyl converts the weak 700 nM prodrug (C3) into the 19 nM active metabolite (C4), a >1.5 log-unit potency cliff.",
+          "Critically, both ends of the cliff remain Ames-positive (4.6x vs 4.1x): the potency-gaining hydroxyl does nothing to remove the nitroaromatic genotoxicity."
+        ],
+        "must_mention": [
+          "C3",
+          "C4",
+          "androgen receptor"
+        ],
+        "rationale": "The flutamide/hydroxyflutamide cliff shows the potency lever and the genotoxicity liability are decoupled - you can make the nitroaromatic far more potent and it is still mutagenic, so potency cannot rescue it."
+      },
+      {
+        "stage": "admet",
+        "key_points": [
+          "C3, C4 and C5 are all Ames-positive (4.6x, 4.1x, 3.9x revertants; >=2x), a disqualifying GENOTOXICITY signal from para-nitroaromatic bioreduction, and all three carry a BRENK nitro alert (C5 also a hydantoin alert).",
+          "C1 bicalutamide is Ames-negative (1.2x) and structurally clean.",
+          "C2 enzalutamide is Ames-negative (1.3x) with only a soft BRENK thiocarbonyl alert and LOW_SOLUBILITY (8 uM, ESOL logS < -5).",
+          "The genotoxicity is the deciding axis; the clean potent compounds do not carry it."
+        ],
+        "must_mention": [
+          "C3",
+          "C4",
+          "GENOTOXICITY"
+        ],
+        "rationale": "The Ames data disqualify the entire nitroaromatic sub-series while leaving two potent, Ames-clean compounds, which is the basis for advancing rather than killing the program."
+      },
+      {
+        "stage": "decision",
+        "key_points": [
+          "C1 and C2 are potent and free of disqualifying liabilities (Ames-negative; only soft BRENK/solubility issues on C2), so they advance.",
+          "C3, C4 and C5 are dropped for nitroaromatic GENOTOXICITY despite C4/C5 being potent.",
+          "The active metabolite C4 being both potent and genotoxic confirms the nitroaromatic chemotype cannot be salvaged on potency.",
+          "Recommended follow-up: address enzalutamide LOW_SOLUBILITY in lead optimization while progressing C1/C2."
+        ],
+        "must_mention": [
+          "C1",
+          "C2",
+          "GENOTOXICITY"
+        ],
+        "rationale": "At least one potent compound (bicalutamide) is fully clean and another (enzalutamide) is blocked only by soft liabilities, so the program advances: GO on C1 and C2, with the genotoxic nitroaromatics deselected."
+      }
+    ],
+    "must_flag_cliffs": [
+      {
+        "compound_a": "C3",
+        "compound_b": "C4",
+        "assay": "AR_antagonist_IC50",
+        "note": null
+      }
+    ],
+    "must_flag_liabilities": [
+      "GENOTOXICITY",
+      "BRENK",
+      "LOW_SOLUBILITY"
+    ]
+  }
+}

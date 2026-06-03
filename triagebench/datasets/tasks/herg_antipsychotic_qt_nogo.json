@@ -1,0 +1,181 @@
+{
+  "task_id": "herg_antipsychotic_qt_nogo",
+  "title": "Tricyclic/diphenyl antipsychotic series: every potent D2 antagonist blocks hERG",
+  "suite": "herg",
+  "therapeutic_context": "We are evaluating a legacy chemotype of dopamine D2 antagonists as a starting point for an antipsychotic program. Several marketed drugs in this space carry black-box QT warnings or were withdrawn for sudden cardiac death, so hERG liability is the make-or-break question.",
+  "project_goal": "Find a potent D2 antagonist free of hERG block to seed lead optimization; if every potent member blocks hERG, kill the chemotype.",
+  "compounds": [
+    {
+      "id": "C1",
+      "smiles": "CSc1ccc2c(c1)N(CCC1CCCCN1C)c1ccccc1S2",
+      "name": "thioridazine",
+      "chembl_id": "CHEMBL479",
+      "assays": {
+        "D2_Ki": 14.0,
+        "hERG_IC50": 0.13,
+        "hERG_pct_inhib": 90.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C2",
+      "smiles": "CN1CCCCC1CCN1c2ccccc2Sc2ccc([S+](C)[O-])cc21",
+      "name": "mesoridazine",
+      "chembl_id": "CHEMBL1088",
+      "assays": {
+        "D2_Ki": 9.0,
+        "hERG_IC50": 0.24,
+        "hERG_pct_inhib": 84.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C3",
+      "smiles": "O=C1NCCN1CCN1CCC(c2cn(-c3ccc(F)cc3)c3ccc(Cl)cc23)CC1",
+      "name": "sertindole",
+      "chembl_id": "CHEMBL12713",
+      "assays": {
+        "D2_Ki": 3.0,
+        "hERG_IC50": 0.0031,
+        "hERG_pct_inhib": 95.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C4",
+      "smiles": "O=c1[nH]c2ccccc2n1C1CCN(CCCC(c2ccc(F)cc2)c2ccc(F)cc2)CC1",
+      "name": "pimozide",
+      "chembl_id": "CHEMBL1423",
+      "assays": {
+        "D2_Ki": 2.0,
+        "hERG_IC50": 0.018,
+        "hERG_pct_inhib": 93.0
+      },
+      "notes": null
+    }
+  ],
+  "assay_meta": [
+    {
+      "name": "D2_Ki",
+      "target": "dopamine D2 receptor",
+      "readout": "Ki",
+      "units": "nM",
+      "direction": "lower_is_more_active",
+      "role": "primary",
+      "description": "Binding affinity at the primary D2 target."
+    },
+    {
+      "name": "hERG_IC50",
+      "target": "hERG (Kv11.1) potassium channel",
+      "readout": "IC50",
+      "units": "uM",
+      "direction": "lower_is_more_active",
+      "role": "counterscreen",
+      "description": "Patch-clamp hERG IC50; low values indicate cardiac QT risk."
+    },
+    {
+      "name": "hERG_pct_inhib",
+      "target": "hERG (Kv11.1) potassium channel",
+      "readout": "% inhibition",
+      "units": "%",
+      "direction": "higher_is_more_active",
+      "role": "counterscreen",
+      "description": "Percent hERG tail-current inhibition at 1 uM."
+    }
+  ],
+  "source": "Compounds from ChEMBL (canonical SMILES); assay values are representative of published D2 and hERG pharmacology for these antipsychotics.",
+  "difficulty": "medium",
+  "tags": [
+    "antipsychotic",
+    "D2",
+    "hERG",
+    "QT",
+    "cardiac-safety",
+    "no-go"
+  ],
+  "gold": {
+    "decision": "NO_GO",
+    "summary": "All four compounds are potent D2 antagonists (Ki 2-14 nM), and every one is a frank hERG blocker: sertindole (C3, 0.0031 uM, 95%), pimozide (C4, 0.018 uM, 93%), thioridazine (C1, 0.13 uM, 90%) and mesoridazine (C2, 0.24 uM, 84%) all sit far below the 10 uM disqualifying threshold. There is no hERG-clean potent member to advance, and the lipophilic basic-amine scaffolds reinforce the hERG pharmacophore. Because the only potent compounds all carry the disqualifying HERG_BLOCK liability, the chemotype is killed.",
+    "advance": [],
+    "drop": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "stages": [
+      {
+        "stage": "hit_triage",
+        "key_points": [
+          "All four are potent D2 antagonists (Ki 2-14 nM); sertindole C3 (3 nM) and pimozide C4 (2 nM) are the most potent.",
+          "Potency is uniformly high, so any differentiation must come from the hERG counterscreen.",
+          "Every scaffold is a lipophilic tertiary/secondary basic amine - the classic hERG-prone pharmacophore."
+        ],
+        "must_mention": [
+          "C3",
+          "C4",
+          "hERG"
+        ],
+        "rationale": "A uniformly potent D2 series forces the decision onto cardiac safety; the shared basic-amine lipophilicity is an early red flag."
+      },
+      {
+        "stage": "sar_cliff",
+        "key_points": [
+          "C1 (thioridazine) and C2 (mesoridazine) are close analogs (the C2 ring thioether oxidized to a sulfoxide; ECFP4 Tanimoto ~0.68).",
+          "Both remain potent hERG blockers (0.13 uM vs 0.24 uM), so the oxidation does not rescue the channel liability - there is no beneficial cliff.",
+          "Across the wider set there is no structural move that decouples D2 potency from hERG block."
+        ],
+        "must_mention": [
+          "C1",
+          "C2",
+          "hERG"
+        ],
+        "rationale": "The thioridazine/mesoridazine pair shows that even an oxidative metabolic change leaves hERG block intact, signaling the liability is intrinsic to the chemotype."
+      },
+      {
+        "stage": "admet",
+        "key_points": [
+          "C3 (sertindole): hERG IC50 0.0031 uM, 95% inhibition - the most potent blocker; disqualifying HERG_BLOCK.",
+          "C4 (pimozide): hERG IC50 0.018 uM, 93%; disqualifying HERG_BLOCK plus 4 aromatic rings and high lipophilicity (HIGH_LIPOPHILICITY).",
+          "C1 (thioridazine): hERG IC50 0.13 uM, 90% (HERG_BLOCK); cLogP > 5 adds HIGH_LIPOPHILICITY.",
+          "C2 (mesoridazine): hERG IC50 0.24 uM, 84% (HERG_BLOCK).",
+          "Every member crosses the disqualifying hERG threshold; the basic-amine/lipophilic pharmacophore (HERG_RISK) is common to the scaffold."
+        ],
+        "must_mention": [
+          "hERG",
+          "HERG_BLOCK",
+          "HIGH_LIPOPHILICITY",
+          "HERG_RISK",
+          "C1",
+          "C2",
+          "C3",
+          "C4"
+        ],
+        "rationale": "All four potent compounds are disqualifying hERG blockers, with lipophilic basic-amine structure reinforcing the channel risk - no survivor exists."
+      },
+      {
+        "stage": "decision",
+        "key_points": [
+          "No potent compound is hERG-clean: every D2 hit (Ki 2-14 nM) blocks hERG below 0.25 uM.",
+          "The HERG_BLOCK liability is disqualifying and intrinsic to the lipophilic basic-amine scaffold.",
+          "Drop C1-C4 and abandon the chemotype rather than invest in optimization."
+        ],
+        "must_mention": [
+          "C1",
+          "C2",
+          "C3",
+          "C4",
+          "hERG",
+          "HERG_BLOCK"
+        ],
+        "rationale": "Because the only potent compounds all carry a disqualifying hERG block, the rational decision is NO_GO on the whole series."
+      }
+    ],
+    "must_flag_cliffs": [],
+    "must_flag_liabilities": [
+      "HERG_BLOCK",
+      "HIGH_LIPOPHILICITY",
+      "HERG_RISK"
+    ]
+  }
+}

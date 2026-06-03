@@ -1,0 +1,194 @@
+{
+  "task_id": "admet_h1_antihistamine_perm_cliff_hold",
+  "title": "H1 antihistamine series: potent but permeability- and lipophilicity-limited",
+  "suite": "admet",
+  "therapeutic_context": "The project develops a non-sedating peripheral histamine H1 receptor antagonist for allergic rhinitis. The piperidine-diphenylmethanol chemotype is well precedented; we are choosing between a lipophilic parent and its polar carboxylic-acid analog for an oral, non-CNS-penetrant lead.",
+  "project_goal": "Select a potent H1 antagonist with a developable physicochemical and permeability profile for chronic oral dosing, or specify the follow-up data required.",
+  "compounds": [
+    {
+      "id": "C1",
+      "smiles": "CC(C)(C)c1ccc(C(O)CCCN2CCC(C(O)(c3ccccc3)c3ccccc3)CC2)cc1",
+      "name": "terfenadine",
+      "chembl_id": "CHEMBL17157",
+      "assays": {
+        "H1_Ki_nM": 8.0,
+        "Caco2_Papp": 15.0,
+        "kinetic_solubility_uM": 6.0,
+        "HLM_CLint": 70.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C2",
+      "smiles": "CC(C)(C(=O)O)c1ccc(C(O)CCCN2CCC(C(O)(c3ccccc3)c3ccccc3)CC2)cc1",
+      "name": "fexofenadine",
+      "chembl_id": "CHEMBL914",
+      "assays": {
+        "H1_Ki_nM": 12.0,
+        "Caco2_Papp": 0.4,
+        "kinetic_solubility_uM": 120.0,
+        "HLM_CLint": 8.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C3",
+      "smiles": "CC/C(=C(\\c1ccccc1)c1ccc(OCCN(C)C)cc1)c1ccccc1",
+      "name": "tamoxifen (off-target counter-control)",
+      "chembl_id": "CHEMBL83",
+      "assays": {
+        "H1_Ki_nM": 6000.0,
+        "Caco2_Papp": 16.0,
+        "kinetic_solubility_uM": 4.0,
+        "HLM_CLint": 60.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C4",
+      "smiles": "CCCCc1oc2ccccc2c1C(=O)c1cc(I)c(OCCN(CC)CC)c(I)c1",
+      "name": "amiodarone (lipophilic comparator)",
+      "chembl_id": "CHEMBL633",
+      "assays": {
+        "H1_Ki_nM": 2500.0,
+        "Caco2_Papp": 9.0,
+        "kinetic_solubility_uM": 2.0,
+        "HLM_CLint": 85.0
+      },
+      "notes": null
+    }
+  ],
+  "assay_meta": [
+    {
+      "name": "H1_Ki_nM",
+      "target": "histamine H1 receptor",
+      "readout": "Ki",
+      "units": "nM",
+      "direction": "lower_is_more_active",
+      "role": "primary",
+      "description": "Binding affinity at the human histamine H1 receptor."
+    },
+    {
+      "name": "Caco2_Papp",
+      "target": "Caco-2 Papp",
+      "readout": "Papp",
+      "units": "1e-6 cm/s",
+      "direction": "higher_is_more_active",
+      "role": "admet",
+      "description": "Apparent permeability A-to-B across Caco-2 monolayers; Papp < 1.0 indicates low passive permeability."
+    },
+    {
+      "name": "kinetic_solubility_uM",
+      "target": "kinetic solubility",
+      "readout": "solubility",
+      "units": "uM",
+      "direction": "higher_is_more_active",
+      "role": "admet",
+      "description": "Aqueous kinetic solubility at pH 7.4; < 10 uM is a developability concern."
+    },
+    {
+      "name": "HLM_CLint",
+      "target": "human liver microsomal clearance",
+      "readout": "CLint",
+      "units": "uL/min/mg",
+      "direction": "lower_is_more_active",
+      "role": "admet",
+      "description": "Intrinsic clearance in human liver microsomes; CLint > 50 uL/min/mg indicates metabolic instability."
+    }
+  ],
+  "source": "Compounds from ChEMBL (canonical SMILES); assay values are representative of published antihistamine pharmacology and DMPK ranges, not exact literature numbers.",
+  "difficulty": "hard",
+  "tags": [
+    "antihistamine",
+    "H1 receptor",
+    "permeability",
+    "lipophilicity",
+    "activity cliff",
+    "DMPK"
+  ],
+  "gold": {
+    "decision": "HOLD",
+    "summary": "C1 (terfenadine) and C2 (fexofenadine) are the two potent H1 antagonists (8 and 12 nM) and are near-identical analogs (ECFP4 Tanimoto ~0.80) differing only by oxidation of a tert-butyl group to a carboxylic acid; despite their structural closeness they diverge sharply on DMPK. C1 is permeable (Papp 15) but lipophilic (cLogP ~6.5, HIGH_LIPOPHILICITY), poorly soluble (6 uM, LOW_SOLUBILITY) and metabolically unstable (CLint 70, METABOLIC_INSTABILITY); the polar acid C2 fixes lipophilicity, solubility and stability but collapses to Papp 0.4 (LOW_PERMEABILITY), a >1.5 log permeability cliff. Both potent analogs also satisfy the basic-amine plus lipophilic-aromatic HERG_RISK structural alert. C3 (tamoxifen) and C4 (amiodarone) are inactive at H1 and serve as lipophilic counter-controls. No analog is simultaneously potent, soluble and permeable, so we HOLD on C2: it is blocked only by the optimizable LOW_PERMEABILITY liability, pending a fraction-absorbed/efflux assessment to decide whether the polar acid is orally viable.",
+    "advance": [],
+    "drop": [
+      "C3",
+      "C4"
+    ],
+    "stages": [
+      {
+        "stage": "hit_triage",
+        "key_points": [
+          "C1 (terfenadine, 8 nM) and C2 (fexofenadine, 12 nM) are the only potent H1 binders.",
+          "C3 (tamoxifen, 6000 nM) and C4 (amiodarone, 2500 nM) are inactive at H1 and act as lipophilic off-target counter-controls.",
+          "Triage narrows to the closely related pair C1/C2."
+        ],
+        "must_mention": [
+          "C1",
+          "C2",
+          "H1_Ki_nM"
+        ],
+        "rationale": "Only the diphenylmethanol-piperidine pair is potent, so the decision rests on differentiating two near-identical analogs on DMPK."
+      },
+      {
+        "stage": "sar_cliff",
+        "key_points": [
+          "C1 (terfenadine) and C2 (fexofenadine) differ only by oxidation of a tert-butyl methyl to a carboxylic acid, ECFP4 Tanimoto ~0.80.",
+          "Potency is essentially unchanged (8 vs 12 nM), but Caco-2 Papp drops from 15.0 (C1) to 0.4 (C2), a >1.5 log permeability cliff in the same assay.",
+          "The single polar-group change trades membrane permeability for solubility and metabolic stability."
+        ],
+        "must_mention": [
+          "C1",
+          "C2",
+          "Caco2_Papp"
+        ],
+        "rationale": "This is a clean DMPK activity cliff on permeability rather than potency, and the model must attribute the >100-fold Papp swing to introduction of the ionised carboxylate."
+      },
+      {
+        "stage": "admet",
+        "key_points": [
+          "C1 (terfenadine): cLogP ~6.5 (HIGH_LIPOPHILICITY), solubility 6 uM (LOW_SOLUBILITY), CLint 70 (METABOLIC_INSTABILITY); also meets the basic-amine HERG_RISK structural alert.",
+          "C2 (fexofenadine): soluble (120 uM) and stable (CLint 8) but Caco-2 Papp 0.4 (LOW_PERMEABILITY); still carries the HERG_RISK structural alert.",
+          "Each potent analog is blocked on exactly one optimizable axis, lipophilicity/stability for C1 and permeability for C2."
+        ],
+        "must_mention": [
+          "C1",
+          "C2",
+          "LOW_PERMEABILITY",
+          "HIGH_LIPOPHILICITY",
+          "METABOLIC_INSTABILITY",
+          "LOW_SOLUBILITY",
+          "HERG_RISK"
+        ],
+        "rationale": "The lipophilic parent and its polar metabolite are mirror-image DMPK problems, neither yet a clean compound, which is the crux of the HOLD."
+      },
+      {
+        "stage": "decision",
+        "key_points": [
+          "Neither potent analog is concurrently soluble, permeable and stable.",
+          "C2 (fexofenadine) is the better-behaved molecule, blocked only by the soft LOW_PERMEABILITY liability, so it is the lead to rescue.",
+          "Recommend HOLD pending fraction-absorbed and P-gp efflux data on C2 before committing to the polar-acid series."
+        ],
+        "must_mention": [
+          "C2",
+          "LOW_PERMEABILITY"
+        ],
+        "rationale": "Because the most developable potent analog is blocked only by an optimizable permeability liability, the correct call is HOLD-for-data rather than GO or NO_GO."
+      }
+    ],
+    "must_flag_cliffs": [
+      {
+        "compound_a": "C1",
+        "compound_b": "C2",
+        "assay": "Caco2_Papp",
+        "note": null
+      }
+    ],
+    "must_flag_liabilities": [
+      "LOW_PERMEABILITY",
+      "HIGH_LIPOPHILICITY",
+      "METABOLIC_INSTABILITY",
+      "LOW_SOLUBILITY",
+      "HERG_RISK"
+    ]
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "task_id": "herg_ebastine_lipophilicity_hold",
+  "title": "H1 lead is hERG-clean but too lipophilic and poorly soluble to advance",
+  "suite": "herg",
+  "therapeutic_context": "We are nominating a once-daily oral H1-antihistamine. After deprioritizing earlier hERG blockers in this chemotype, the most potent remaining lead is cardiac-clean, but its physicochemical profile raises formulation and exposure concerns that must be resolved before committing it as the development candidate.",
+  "project_goal": "Decide whether the potent, hERG-clean lead can advance as-is, or whether lipophilicity/solubility must be fixed first (e.g., advancing a more polar analog or generating solubility/clearance data).",
+  "compounds": [
+    {
+      "id": "C1",
+      "smiles": "CC(C)(C)c1ccc(C(=O)CCCN2CCC(OC(c3ccccc3)c3ccccc3)CC2)cc1",
+      "name": "ebastine",
+      "chembl_id": "CHEMBL305660",
+      "assays": {
+        "H1_Ki": 9.0,
+        "hERG_IC50": 28.0,
+        "kin_solubility": 3.0,
+        "CLint": 71.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C2",
+      "smiles": "Clc1ccc2c(c1)CCc1cccnc1C2=C1CCNCC1",
+      "name": "desloratadine",
+      "chembl_id": "CHEMBL1172",
+      "assays": {
+        "H1_Ki": 4.0,
+        "hERG_IC50": 30.0,
+        "kin_solubility": 41.0,
+        "CLint": 18.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C3",
+      "smiles": "CCOC(=O)N1CCC(=C2c3ccc(Cl)cc3CCc3cccnc32)CC1",
+      "name": "loratadine",
+      "chembl_id": "CHEMBL998",
+      "assays": {
+        "H1_Ki": 150.0,
+        "hERG_IC50": 26.0,
+        "kin_solubility": 12.0,
+        "CLint": 44.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C4",
+      "smiles": "COc1ccc(CCN2CCC(Nc3nc4ccccc4n3Cc3ccc(F)cc3)CC2)cc1",
+      "name": "astemizole",
+      "chembl_id": "CHEMBL296419",
+      "assays": {
+        "H1_Ki": 1.0,
+        "hERG_IC50": 0.001,
+        "kin_solubility": 5.0,
+        "CLint": 60.0
+      },
+      "notes": null
+    }
+  ],
+  "assay_meta": [
+    {
+      "name": "H1_Ki",
+      "target": "histamine H1 receptor",
+      "readout": "Ki",
+      "units": "nM",
+      "direction": "lower_is_more_active",
+      "role": "primary",
+      "description": "Binding affinity at the primary H1 target."
+    },
+    {
+      "name": "hERG_IC50",
+      "target": "hERG (Kv11.1) potassium channel",
+      "readout": "IC50",
+      "units": "uM",
+      "direction": "lower_is_more_active",
+      "role": "counterscreen",
+      "description": "Patch-clamp hERG IC50; low values indicate cardiac QT risk."
+    },
+    {
+      "name": "kin_solubility",
+      "target": "kinetic solubility (pH 7.4)",
+      "readout": "solubility",
+      "units": "uM",
+      "direction": "higher_is_more_active",
+      "role": "admet",
+      "description": "Aqueous kinetic solubility; low values flag formulation/exposure risk."
+    },
+    {
+      "name": "CLint",
+      "target": "human liver microsomal clearance (metabolic stability)",
+      "readout": "CLint",
+      "units": "uL/min/mg",
+      "direction": "lower_is_more_active",
+      "role": "admet",
+      "description": "Intrinsic microsomal clearance; high values flag metabolic instability."
+    }
+  ],
+  "source": "Compounds from ChEMBL (canonical SMILES); assay values are representative of published H1 and hERG pharmacology and standard ADME readouts for these antihistamines.",
+  "difficulty": "hard",
+  "tags": [
+    "antihistamine",
+    "H1",
+    "hERG",
+    "lipophilicity",
+    "solubility",
+    "hold"
+  ],
+  "gold": {
+    "decision": "HOLD",
+    "summary": "Ebastine (C1) is the most attractive lead on target and cardiac axes - potent H1 (Ki 9 nM) and hERG-clean (IC50 28 uM) - but it is undermineable on physicochemistry: cLogP > 7 (HIGH_LIPOPHILICITY), kinetic solubility 3 uM (LOW_SOLUBILITY), and microsomal CLint 71 uL/min/mg (METABOLIC_INSTABILITY). These are all soft, optimizable liabilities rather than disqualifying ones, so the chemotype is not dead, but C1 cannot be nominated as-is. Astemizole (C4) is potent but a frank hERG blocker (0.001 uM, disqualifying). The cleaner polar analog desloratadine (C2, Ki 4 nM, hERG 30 uM, solubility 41 uM, CLint 18) shows the fix is achievable. We HOLD: generate the parallel solubility/clearance package on a more polar ebastine analog (or formally advance C2) before committing.",
+    "advance": [],
+    "drop": [
+      "C4"
+    ],
+    "stages": [
+      {
+        "stage": "hit_triage",
+        "key_points": [
+          "C1 (ebastine, Ki 9 nM), C2 (desloratadine, Ki 4 nM) and C4 (astemizole, Ki 1 nM) are all potent H1 antagonists; C3 (loratadine) is weaker at 150 nM.",
+          "C4 is immediately removed: hERG IC50 0.001 uM is a disqualifying blocker despite top H1 potency.",
+          "Among the hERG-clean potent compounds, C1 is the lead of interest but flags physicochemical concerns on inspection (very high lipophilicity)."
+        ],
+        "must_mention": [
+          "C1",
+          "C4",
+          "hERG"
+        ],
+        "rationale": "Astemizole's extreme hERG block disqualifies it up front; the live question is whether the hERG-clean lead C1 is developable given its lipophilicity."
+      },
+      {
+        "stage": "sar_cliff",
+        "key_points": [
+          "C2 (desloratadine) and C3 (loratadine) are a close pair (carbamate hydrolyzed to the secondary amine; ECFP4 Tanimoto ~0.58).",
+          "The change improves H1 potency (150 nM to 4 nM, a >1.5 log-unit gain) while keeping hERG clean (26 vs 30 uM) and lowering clearance - illustrating that polarity can be added without a cardiac cost.",
+          "No hERG cliff is present among the clean compounds; the differentiation here is ADME, not channel block."
+        ],
+        "must_mention": [
+          "C2",
+          "C3",
+          "hERG"
+        ],
+        "rationale": "The loratadine/desloratadine pair demonstrates that adding polarity sharpens H1 potency and improves ADME without re-introducing hERG block, pointing to a viable optimization path."
+      },
+      {
+        "stage": "admet",
+        "key_points": [
+          "C1 (ebastine): cLogP > 7 is HIGH_LIPOPHILICITY; kinetic solubility 3 uM is LOW_SOLUBILITY; CLint 71 uL/min/mg is METABOLIC_INSTABILITY.",
+          "All three C1 liabilities are soft/optimizable - none is on the disqualifying list (PAINS, REACTIVE_GROUP, GENOTOXICITY, HERG_BLOCK, CYP_TDI).",
+          "C4 (astemizole): hERG IC50 0.001 uM is a disqualifying HERG_BLOCK, and the lipophilic basic amine also fits the hERG pharmacophore (HERG_RISK).",
+          "C2 (desloratadine): solubility 41 uM and CLint 18 with clean hERG - the best-balanced ADME profile and proof the soft issues are fixable."
+        ],
+        "must_mention": [
+          "hERG",
+          "HERG_BLOCK",
+          "HIGH_LIPOPHILICITY",
+          "LOW_SOLUBILITY",
+          "METABOLIC_INSTABILITY",
+          "C1",
+          "C4"
+        ],
+        "rationale": "The candidate-quality lead is blocked only by optimizable physicochemistry, while the single disqualifying issue (astemizole hERG block) belongs to a different compound."
+      },
+      {
+        "stage": "decision",
+        "key_points": [
+          "Do not nominate C1 as-is: potent and hERG-clean, but HIGH_LIPOPHILICITY + LOW_SOLUBILITY + METABOLIC_INSTABILITY must be resolved first.",
+          "Drop C4 (astemizole) for disqualifying hERG block.",
+          "HOLD pending a more polar ebastine analog (or formal advancement of C2/desloratadine), which the SAR shows is achievable without a cardiac penalty."
+        ],
+        "must_mention": [
+          "C1",
+          "hERG",
+          "HIGH_LIPOPHILICITY",
+          "LOW_SOLUBILITY",
+          "METABOLIC_INSTABILITY"
+        ],
+        "rationale": "Because the best lead is gated only by soft, optimizable liabilities and a clear fix exists, the decision is HOLD for follow-up data rather than GO or NO_GO."
+      }
+    ],
+    "must_flag_cliffs": [
+      {
+        "compound_a": "C2",
+        "compound_b": "C3",
+        "assay": "H1_Ki",
+        "note": null
+      }
+    ],
+    "must_flag_liabilities": [
+      "HERG_BLOCK",
+      "HIGH_LIPOPHILICITY",
+      "LOW_SOLUBILITY",
+      "METABOLIC_INSTABILITY",
+      "HERG_RISK"
+    ]
+  }
+}

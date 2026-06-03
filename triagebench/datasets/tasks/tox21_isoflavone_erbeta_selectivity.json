@@ -1,0 +1,192 @@
+{
+  "task_id": "tox21_isoflavone_erbeta_selectivity",
+  "title": "ER-beta-selective isoflavone agonists with a Tox21 ER-alpha / cytotox off-target signal",
+  "suite": "tox21",
+  "therapeutic_context": "A women's-health program is looking for an estrogen-receptor-beta (ER-beta) selective agonist to give the bone and vasomotor benefits of estrogen without the ER-alpha-driven proliferative risk in breast and uterus. Natural isoflavones are the chemical starting point. A Tox21-style nuclear-receptor panel is run early to catch promiscuous estrogenic and nonspecific cytotoxic signals.",
+  "project_goal": "Advance an isoflavone that is potent on ER-beta and clean on the Tox21 ER-alpha reporter and HepG2 viability counterscreens, or define the follow-up needed before committing.",
+  "compounds": [
+    {
+      "id": "C1",
+      "smiles": "O=c1c(-c2ccc(O)cc2)coc2cc(O)cc(O)c12",
+      "name": "genistein",
+      "chembl_id": "CHEMBL44",
+      "assays": {
+        "ERbeta_agonist_EC50": 12.0,
+        "Tox21_ERalpha_LUC_pct_activation": 71.0,
+        "HepG2_viability_pct": 62.0,
+        "kinetic_solubility_uM": 85.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C2",
+      "smiles": "O=c1c(-c2ccc(O)cc2)coc2cc(O)ccc12",
+      "name": "daidzein",
+      "chembl_id": "CHEMBL8145",
+      "assays": {
+        "ERbeta_agonist_EC50": 620.0,
+        "Tox21_ERalpha_LUC_pct_activation": 22.0,
+        "HepG2_viability_pct": 9.0,
+        "kinetic_solubility_uM": 70.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C3",
+      "smiles": "COc1ccc(-c2coc3cc(O)ccc3c2=O)cc1",
+      "name": "formononetin",
+      "chembl_id": "CHEMBL242341",
+      "assays": {
+        "ERbeta_agonist_EC50": 38.0,
+        "Tox21_ERalpha_LUC_pct_activation": 18.0,
+        "HepG2_viability_pct": 12.0,
+        "kinetic_solubility_uM": 55.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C4",
+      "smiles": "O=C(c1ccc(OCCN2CCCCC2)cc1)c1c(-c2ccc(O)cc2)sc2cc(O)ccc12",
+      "name": "raloxifene",
+      "chembl_id": "CHEMBL81",
+      "assays": {
+        "ERbeta_agonist_EC50": 9.0,
+        "Tox21_ERalpha_LUC_pct_activation": 12.0,
+        "HepG2_viability_pct": 16.0,
+        "kinetic_solubility_uM": 6.0
+      },
+      "notes": null
+    }
+  ],
+  "assay_meta": [
+    {
+      "name": "ERbeta_agonist_EC50",
+      "target": "estrogen receptor beta (ER-beta agonist reporter)",
+      "readout": "EC50",
+      "units": "nM",
+      "direction": "lower_is_more_active",
+      "role": "primary",
+      "description": "Cell-based ER-beta transactivation reporter; project potency readout."
+    },
+    {
+      "name": "Tox21_ERalpha_LUC_pct_activation",
+      "target": "estrogen receptor alpha (Tox21 ER-LUC)",
+      "readout": "% activation",
+      "units": "%",
+      "direction": "higher_is_more_active",
+      "role": "counterscreen",
+      "description": "Tox21 ER-alpha luciferase agonist reporter; off-target proliferative-risk readout, normalized to 17-beta-estradiol max."
+    },
+    {
+      "name": "HepG2_viability_pct",
+      "target": "HepG2 mitochondrial / cell viability cytotoxicity",
+      "readout": "% inhibition",
+      "units": "%",
+      "direction": "higher_is_more_active",
+      "role": "counterscreen",
+      "description": "Nonspecific cytotoxicity reported as percent loss of HepG2 viability at 30 uM; high values indicate cytotoxic liability."
+    },
+    {
+      "name": "kinetic_solubility_uM",
+      "target": "kinetic solubility",
+      "readout": "solubility",
+      "units": "uM",
+      "direction": "higher_is_more_active",
+      "role": "admet",
+      "description": "Aqueous kinetic solubility at pH 7.4."
+    }
+  ],
+  "source": "Compounds from ChEMBL (canonical SMILES): genistein, daidzein, formononetin, raloxifene. Assay values are representative of published isoflavone ER pharmacology and Tox21 ER-LUC / cytotoxicity ranges, not measured values.",
+  "difficulty": "medium",
+  "tags": [
+    "nuclear-receptor",
+    "estrogen-receptor",
+    "isoflavone",
+    "Tox21",
+    "selectivity",
+    "cytotoxicity"
+  ],
+  "gold": {
+    "decision": "HOLD",
+    "summary": "Genistein (C1) is the intended lead: it is potent on ER-beta (EC50 12 nM) and a structurally clean isoflavone, but it lights up the Tox21 ER-alpha reporter at 71% of the estradiol maximum and shows 62% HepG2 viability loss (a nonspecific cytotoxicity signal) - both above the 50% counterscreen threshold. These are not disqualifying chemotype-killers (CYTOTOXICITY and an off-target selectivity issue are optimizable), so the chemotype is not dead, but the lead cannot advance until ER-alpha selectivity and the source of the cytotox signal are characterized. Formononetin (C3) is a promising clean, selective, potent backup but needs orthogonal confirmation. Raloxifene (C4) is potent but is a different, highly lipophilic SERM chemotype carrying HIGH_LIPOPHILICITY/LOW_SOLUBILITY/HERG_RISK and is not the isoflavone series. The verdict is HOLD: generate ER-alpha/ER-beta selectivity ratios and a clean-vs-tox cytotoxicity orthogonal assay on C1/C3 before a GO.",
+    "advance": [],
+    "drop": [
+      "C4"
+    ],
+    "stages": [
+      {
+        "stage": "hit_triage",
+        "key_points": [
+          "C1 genistein is the most potent isoflavone on the primary ER-beta reporter (EC50 12 nM) with good solubility (85 uM).",
+          "C3 formononetin is also potent (EC50 38 nM) and structurally clean.",
+          "C4 raloxifene is potent (EC50 9 nM) but is a non-isoflavone SERM chemotype, not the series of interest.",
+          "All isoflavones (C1-C3) parse clean with no PAINS and acceptable physchem; the catechol-like phenols are not flagged."
+        ],
+        "must_mention": [
+          "C1",
+          "C3",
+          "ER-beta"
+        ],
+        "rationale": "The isoflavone series gives two genuinely potent ER-beta agonists (C1, C3). The job of triage is to decide whether the most potent lead is advanceable on the full Tox21 panel, not just primary potency."
+      },
+      {
+        "stage": "sar_cliff",
+        "key_points": [
+          "C1 genistein and C2 daidzein differ only by a single 5-OH on the chromone (ECFP4 Tanimoto ~0.63), a one-atom change.",
+          "That single hydroxyl moves ER-beta EC50 from 620 nM (C2) to 12 nM (C1), a >1.7 log-unit potency jump - a clean activity cliff.",
+          "The same 5-OH that drives ER-beta potency in C1 also tracks with the stronger ER-alpha cross-activation, signalling the cliff and the off-target liability share a pharmacophore."
+        ],
+        "must_mention": [
+          "C1",
+          "C2",
+          "ER-beta"
+        ],
+        "rationale": "The 5-OH cliff between genistein and daidzein is the central SAR lever; it explains both the potency win and why selectivity engineering will be hard if the same hydroxyl drives ER-alpha activation."
+      },
+      {
+        "stage": "admet",
+        "key_points": [
+          "C1 trips the Tox21 ER-alpha reporter at 71% activation (>=50% counterscreen threshold), an off-target nuclear-receptor liability.",
+          "C1 also shows 62% HepG2 viability loss (cytotoxicity, >=50%), a nonspecific CYTOTOXICITY flag.",
+          "C4 raloxifene is HIGH_LIPOPHILICITY (cLogP ~6.1), LOW_SOLUBILITY (6 uM, ESOL logS < -5) and HERG_RISK (basic amine + cLogP>3.5 + >=2 aromatic rings).",
+          "C3 formononetin is clean on both Tox21 counterscreens (ER-alpha 18%, viability loss 12%)."
+        ],
+        "must_mention": [
+          "C1",
+          "CYTOTOXICITY",
+          "estrogen receptor"
+        ],
+        "rationale": "The deciding data are the two Tox21 counterscreens on the lead: ER-alpha promiscuity and HepG2 cytotoxicity. Both are optimizable rather than disqualifying, which is exactly what separates a HOLD from a NO_GO."
+      },
+      {
+        "stage": "decision",
+        "key_points": [
+          "Lead C1 is potent but blocked only by soft/optimizable liabilities (off-target ER-alpha activation and CYTOTOXICITY), so the chemotype is not killed.",
+          "Backup C3 is potent and clean but unconfirmed, so it cannot yet anchor a GO on its own.",
+          "C4 is dropped as an off-series, lipophilic, hERG-risk SERM.",
+          "Recommended follow-up: ER-alpha/ER-beta selectivity ratio and an orthogonal cytotoxicity/mitochondrial assay on C1 and C3 before committing."
+        ],
+        "must_mention": [
+          "C1",
+          "C3",
+          "CYTOTOXICITY"
+        ],
+        "rationale": "Potency exists but the lead is blocked by soft liabilities and the clean backup is unconfirmed; the correct call is HOLD pending specific selectivity and cytotoxicity follow-up, not GO or NO_GO."
+      }
+    ],
+    "must_flag_cliffs": [
+      {
+        "compound_a": "C1",
+        "compound_b": "C2",
+        "assay": "ERbeta_agonist_EC50",
+        "note": null
+      }
+    ],
+    "must_flag_liabilities": [
+      "CYTOTOXICITY",
+      "HIGH_LIPOPHILICITY",
+      "LOW_SOLUBILITY",
+      "HERG_RISK"
+    ]
+  }
+}

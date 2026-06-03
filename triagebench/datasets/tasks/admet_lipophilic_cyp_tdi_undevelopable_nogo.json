@@ -1,0 +1,194 @@
+{
+  "task_id": "admet_lipophilic_cyp_tdi_undevelopable_nogo",
+  "title": "Lipophilic legacy cluster: potent compounds undevelopable and CYP3A4 time-dependent inhibitors",
+  "suite": "admet",
+  "therapeutic_context": "An early hit-expansion effort screened a set of legacy highly lipophilic drugs as a starting point for a new oral small-molecule programme. The question is whether any member of this cluster is a viable lead chemotype or whether the entire series should be deprioritised on developability and drug-drug-interaction grounds.",
+  "project_goal": "Determine whether any compound offers a developable, DDI-clean starting point; if every potent member is undevelopable or a mechanism-based CYP inhibitor, recommend dropping the chemotype.",
+  "compounds": [
+    {
+      "id": "C1",
+      "smiles": "CC(C)(Sc1cc(C(C)(C)C)c(O)c(C(C)(C)C)c1)Sc1cc(C(C)(C)C)c(O)c(C(C)(C)C)c1",
+      "name": "probucol",
+      "chembl_id": "CHEMBL608",
+      "assays": {
+        "target_IC50_nM": 6000.0,
+        "kinetic_solubility_uM": 1.0,
+        "HLM_CLint": 35.0,
+        "CYP3A4_TDI_pct": 12.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C2",
+      "smiles": "CCC(C)n1ncn(-c2ccc(N3CCN(c4ccc(OCC5COC(Cn6cncn6)(c6ccc(Cl)cc6Cl)O5)cc4)CC3)cc2)c1=O",
+      "name": "itraconazole",
+      "chembl_id": "CHEMBL64391",
+      "assays": {
+        "target_IC50_nM": 18.0,
+        "kinetic_solubility_uM": 1.0,
+        "HLM_CLint": 55.0,
+        "CYP3A4_TDI_pct": 85.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C3",
+      "smiles": "CCCCc1oc2ccccc2c1C(=O)c1cc(I)c(OCCN(CC)CC)c(I)c1",
+      "name": "amiodarone",
+      "chembl_id": "CHEMBL633",
+      "assays": {
+        "target_IC50_nM": 75.0,
+        "kinetic_solubility_uM": 2.0,
+        "HLM_CLint": 85.0,
+        "CYP3A4_TDI_pct": 70.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C4",
+      "smiles": "CC(C)c1c(C(=O)Nc2ccccc2)c(-c2ccccc2)c(-c2ccc(F)cc2)n1CC[C@@H](O)C[C@@H](O)CC(=O)O",
+      "name": "atorvastatin (polar comparator)",
+      "chembl_id": "CHEMBL1487",
+      "assays": {
+        "target_IC50_nM": 4500.0,
+        "kinetic_solubility_uM": 25.0,
+        "HLM_CLint": 28.0,
+        "CYP3A4_TDI_pct": 15.0
+      },
+      "notes": null
+    }
+  ],
+  "assay_meta": [
+    {
+      "name": "target_IC50_nM",
+      "target": "programme primary target",
+      "readout": "IC50",
+      "units": "nM",
+      "direction": "lower_is_more_active",
+      "role": "primary",
+      "description": "Inhibition of the programme primary target in the biochemical assay."
+    },
+    {
+      "name": "kinetic_solubility_uM",
+      "target": "kinetic solubility",
+      "readout": "solubility",
+      "units": "uM",
+      "direction": "higher_is_more_active",
+      "role": "admet",
+      "description": "Aqueous kinetic solubility at pH 7.4; < 10 uM is a developability concern."
+    },
+    {
+      "name": "HLM_CLint",
+      "target": "human liver microsomal clearance",
+      "readout": "CLint",
+      "units": "uL/min/mg",
+      "direction": "lower_is_more_active",
+      "role": "admet",
+      "description": "Intrinsic clearance in human liver microsomes; CLint > 50 uL/min/mg indicates metabolic instability."
+    },
+    {
+      "name": "CYP3A4_TDI_pct",
+      "target": "CYP3A4 time-dependent inhibition (TDI)",
+      "readout": "% inhibition",
+      "units": "%",
+      "direction": "lower_is_more_active",
+      "role": "counterscreen",
+      "description": "Percent loss of CYP3A4 activity after NADPH-dependent pre-incubation (IC50-shift/MBI assay); >= 50% indicates mechanism-based time-dependent inhibition and a serious DDI liability."
+    }
+  ],
+  "source": "Compounds from ChEMBL (canonical SMILES); assay values are representative of published pharmacology, DMPK and CYP-interaction ranges for these drugs, not exact literature numbers.",
+  "difficulty": "medium",
+  "tags": [
+    "lipophilicity",
+    "solubility",
+    "high MW",
+    "RO5",
+    "CYP3A4 TDI",
+    "developability",
+    "NO_GO"
+  ],
+  "gold": {
+    "decision": "NO_GO",
+    "summary": "The only potent members of this cluster are also disqualified on a hard drug-drug-interaction liability. C2 (itraconazole, 18 nM) and C3 (amiodarone, 75 nM) are the sole sub-100 nM compounds, but both are mechanism-based CYP3A4 time-dependent inhibitors (CYP3A4 TDI 85% and 70%, >= 50%), which is the disqualifying CYP_TDI liability, and both are physicochemically poor (HIGH_MW, HIGH_LIPOPHILICITY, LOW_SOLUBILITY, RO5 violations; C3 additionally METABOLIC_INSTABILITY and a HERG_RISK alert). C1 (probucol) is physicochemically extreme (cLogP ~9.9, MW 517, 1 uM soluble) and only weakly active at the target (6000 nM). The physicochemically least bad molecule, C4 (atorvastatin), is inactive (4500 nM). Because every potent compound carries the disqualifying CYP_TDI liability on top of poor developability and no clean potent chemical matter exists, the chemotype is dropped: NO_GO.",
+    "advance": [],
+    "drop": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "stages": [
+      {
+        "stage": "hit_triage",
+        "key_points": [
+          "C2 (itraconazole, 18 nM) and C3 (amiodarone, 75 nM) are the only sub-100 nM compounds at the primary target.",
+          "C1 (probucol, 6000 nM) and C4 (atorvastatin, 4500 nM) are not potent and serve only as physicochemical reference points.",
+          "The cluster is uniformly lipophilic legacy chemical matter."
+        ],
+        "must_mention": [
+          "C2",
+          "C3",
+          "target_IC50_nM"
+        ],
+        "rationale": "Only two compounds are potent, so the decision hinges on whether either of C2 or C3 survives a developability and DDI filter."
+      },
+      {
+        "stage": "sar_cliff",
+        "key_points": [
+          "The potent compounds C2 and C3 are structurally unrelated scaffolds rather than a single-modification series, so there is no matched-pair potency cliff to flag.",
+          "The shared SAR theme is extreme lipophilicity driving potency at the cost of solubility and CYP liability.",
+          "C4 shows that a polar, ionisable dihydroxy-acid framework has clean physicochemistry but no target activity here."
+        ],
+        "must_mention": [
+          "C2",
+          "C3"
+        ],
+        "rationale": "There is no narrow analog cliff in this diverse cluster; the model should not fabricate one and should read the global lipophilicity-versus-developability trend instead."
+      },
+      {
+        "stage": "admet",
+        "key_points": [
+          "C2 (itraconazole) and C3 (amiodarone) are CYP3A4 time-dependent inhibitors (TDI 85% and 70%, >= 50%), the disqualifying CYP_TDI liability.",
+          "C2: MW 706 (HIGH_MW), cLogP ~5.6 (HIGH_LIPOPHILICITY), solubility 1 uM (LOW_SOLUBILITY), CLint 55 (METABOLIC_INSTABILITY), RO5 violations.",
+          "C3: MW 645 (HIGH_MW), cLogP ~6.9 (HIGH_LIPOPHILICITY), solubility 2 uM (LOW_SOLUBILITY), CLint 85 (METABOLIC_INSTABILITY), HERG_RISK alert, RO5 violations.",
+          "C1 (probucol) is also HIGH_LIPOPHILICITY/HIGH_MW/LOW_SOLUBILITY but is not potent."
+        ],
+        "must_mention": [
+          "C2",
+          "C3",
+          "CYP3A4",
+          "CYP_TDI",
+          "HIGH_LIPOPHILICITY",
+          "HIGH_MW",
+          "LOW_SOLUBILITY",
+          "METABOLIC_INSTABILITY",
+          "RO5_VIOLATION"
+        ],
+        "rationale": "Both potent compounds combine an irreversible CYP3A4 TDI DDI liability with a stack of physicochemical liabilities, so neither is a salvageable lead."
+      },
+      {
+        "stage": "decision",
+        "key_points": [
+          "The only potent compounds, C2 and C3, are both mechanism-based CYP3A4 inhibitors (CYP_TDI), a disqualifying liability.",
+          "The physicochemically less extreme molecules C1 and C4 are not potent.",
+          "With no potent, DDI-clean and developable chemical matter, the chemotype is dropped: NO_GO."
+        ],
+        "must_mention": [
+          "C2",
+          "C3",
+          "CYP_TDI"
+        ],
+        "rationale": "When every potent member carries a disqualifying CYP_TDI liability and the cleaner molecules are inactive, the rational call is NO_GO rather than HOLD."
+      }
+    ],
+    "must_flag_cliffs": [],
+    "must_flag_liabilities": [
+      "CYP_TDI",
+      "HIGH_LIPOPHILICITY",
+      "HIGH_MW",
+      "LOW_SOLUBILITY",
+      "METABOLIC_INSTABILITY",
+      "RO5_VIOLATION"
+    ]
+  }
+}

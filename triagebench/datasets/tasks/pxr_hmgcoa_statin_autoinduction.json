@@ -1,0 +1,189 @@
+{
+  "task_id": "pxr_hmgcoa_statin_autoinduction",
+  "title": "HMG-CoA reductase statin lead: a potency cliff colliding with PXR auto-induction",
+  "suite": "pxr",
+  "therapeutic_context": "We are optimizing an HMG-CoA reductase inhibitor (statin) for hypercholesterolemia. Statins are CYP3A4 substrates, so a lead that also activates PXR would induce its own metabolizing enzyme (auto-induction) and degrade exposure of co-prescribed CYP3A4 substrates, creating a self-defeating DDI profile.",
+  "project_goal": "Decide whether the potent lactone statin lead is advanceable despite a PXR-activation signal, or whether the program must first generate in-vivo DDI and auto-induction data before committing.",
+  "compounds": [
+    {
+      "id": "C1",
+      "smiles": "CCC(C)(C)C(=O)O[C@H]1C[C@@H](C)C=C2C=C[C@H](C)[C@H](CC[C@@H]3C[C@@H](O)CC(=O)O3)[C@H]21",
+      "name": "simvastatin",
+      "chembl_id": "CHEMBL1064",
+      "assays": {
+        "HMGCoA_IC50": 11.0,
+        "PXR_activation": 52.0,
+        "CYP3A4_induction": 2.6,
+        "microsomal_CLint": 41.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C2",
+      "smiles": "CC[C@H](C)C(=O)O[C@H]1C[C@@H](C)C=C2C=C[C@H](C)[C@H](CC[C@@H]3C[C@@H](O)CC(=O)O3)[C@H]21",
+      "name": "lovastatin",
+      "chembl_id": "CHEMBL503",
+      "assays": {
+        "HMGCoA_IC50": 400.0,
+        "PXR_activation": 47.0,
+        "CYP3A4_induction": 2.2,
+        "microsomal_CLint": 38.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C3",
+      "smiles": "CC(=O)N1CCN(c2ccc(OCC3COC(Cn4ccnc4)(c4ccc(Cl)cc4Cl)O3)cc2)CC1",
+      "name": "ketoconazole",
+      "chembl_id": "CHEMBL157101",
+      "assays": {
+        "HMGCoA_IC50": 28000.0,
+        "PXR_activation": 8.0,
+        "CYP3A4_induction": 0.9,
+        "microsomal_CLint": 22.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C4",
+      "smiles": "CCC1(c2ccccc2)C(=O)NC(=O)NC1=O",
+      "name": "phenobarbital",
+      "chembl_id": "CHEMBL40",
+      "assays": {
+        "HMGCoA_IC50": 50000.0,
+        "PXR_activation": 41.0,
+        "CYP3A4_induction": 2.1,
+        "microsomal_CLint": 15.0
+      },
+      "notes": null
+    }
+  ],
+  "assay_meta": [
+    {
+      "name": "HMGCoA_IC50",
+      "target": "HMG-CoA reductase",
+      "readout": "IC50",
+      "units": "nM",
+      "direction": "lower_is_more_active",
+      "role": "primary",
+      "description": "Inhibition of HMG-CoA reductase enzymatic activity."
+    },
+    {
+      "name": "PXR_activation",
+      "target": "PXR (pregnane X receptor)",
+      "readout": "% activation",
+      "units": "%",
+      "direction": "higher_is_more_active",
+      "role": "counterscreen",
+      "description": "PXR transactivation as % of the rifampicin maximal response."
+    },
+    {
+      "name": "CYP3A4_induction",
+      "target": "CYP3A4 induction",
+      "readout": "fold induction",
+      "units": "fold",
+      "direction": "higher_is_more_active",
+      "role": "counterscreen",
+      "description": "CYP3A4 mRNA fold-induction in human hepatocytes versus vehicle; statins are CYP3A4 substrates so this signals auto-induction risk."
+    },
+    {
+      "name": "microsomal_CLint",
+      "target": "human liver microsomal clearance (CLint)",
+      "readout": "CLint",
+      "units": "uL/min/mg",
+      "direction": "lower_is_more_active",
+      "role": "admet",
+      "description": "Intrinsic clearance in human liver microsomes."
+    }
+  ],
+  "source": "Compounds from ChEMBL (canonical SMILES). HMG-CoA IC50 and PXR/CYP3A4 readouts are representative of statin pharmacology; exact numbers are illustrative.",
+  "difficulty": "hard",
+  "tags": [
+    "PXR",
+    "CYP3A4",
+    "DDI",
+    "HMG-CoA reductase",
+    "statin",
+    "auto-induction",
+    "activity-cliff"
+  ],
+  "gold": {
+    "decision": "HOLD",
+    "summary": "Simvastatin (C1) is a potent HMG-CoA reductase inhibitor (IC50 11 nM) and its des-methyl analog lovastatin (C2) is ~36-fold weaker (IC50 400 nM) - a clean activity cliff on a single methyl. The blocker is that the lactone statin scaffold activates PXR (C1 52%, C2 47%) and induces CYP3A4 ~2.2-2.6x; because statins are themselves CYP3A4 substrates, this is auto-induction that would erode the lead's own exposure and that of co-medications. The PXR/CYP3A4 signal is real but soft and optimizable rather than disqualifying, and the central question - whether modest in-vitro induction translates to clinically meaningful auto-induction at therapeutic exposure - cannot be answered from these data. We HOLD on C1 pending an in-vivo DDI/auto-induction readout (e.g., a midazolam interaction or repeat-dose exposure study); ketoconazole (C3) is an inactive azole control and phenobarbital (C4) an inactive inducer control.",
+    "advance": [],
+    "drop": [
+      "C3",
+      "C4"
+    ],
+    "stages": [
+      {
+        "stage": "hit_triage",
+        "key_points": [
+          "C1 (simvastatin) is the potent primary hit (IC50 11 nM); C2 (lovastatin) is markedly weaker (400 nM); C3 and C4 are inactive on HMG-CoA reductase.",
+          "Both active statins show a PXR/CYP3A4 signal, so the triage cannot simply advance the most potent compound without resolving the induction question.",
+          "C3 (ketoconazole) is included as an azole reference and C4 as an inactive scaffold/induction control."
+        ],
+        "must_mention": [
+          "C1",
+          "C2",
+          "PXR"
+        ],
+        "rationale": "The potent lead carries a PXR/CYP3A4 signal that triage must treat as a gating uncertainty rather than a clean pass."
+      },
+      {
+        "stage": "sar_cliff",
+        "key_points": [
+          "C1 (simvastatin) and C2 (lovastatin) differ only by a single alpha-methyl on the ester side chain (ECFP4 Tanimoto ~0.74).",
+          "That one methyl drives a >1.5 log activity cliff on HMG-CoA reductase: IC50 11 nM (C1) versus 400 nM (C2).",
+          "The two analogs are essentially equivalent on PXR (52% vs 47%) and CYP3A4 (2.6x vs 2.2x), so potency is steerable by the side chain while the PXR liability is a property of the shared lactone-decalin core."
+        ],
+        "must_mention": [
+          "C1",
+          "C2",
+          "HMGCoA_IC50"
+        ],
+        "rationale": "A single-methyl change buys 30-fold potency but does not touch the PXR signal, indicating the induction liability lives in the conserved scaffold and must be engineered out separately."
+      },
+      {
+        "stage": "admet",
+        "key_points": [
+          "C1 and C2 trip PXR_ACTIVATION (52% and 47%, both >=40%) and CYP3A4_INDUCTION (2.6x and 2.2x, both >=2x).",
+          "Because statins are CYP3A4 substrates, this induction is auto-induction - the lead would accelerate clearance of itself and of co-administered CYP3A4 substrates.",
+          "These are soft, optimizable liabilities, not disqualifying alerts; no PAINS/reactive/genotoxic flags are present on the statin core, and CLint (38-41 uL/min/mg) is borderline but acceptable."
+        ],
+        "must_mention": [
+          "C1",
+          "PXR",
+          "CYP3A4_INDUCTION",
+          "PXR_ACTIVATION"
+        ],
+        "rationale": "The defining liability is a soft PXR/CYP3A4 auto-induction signal whose clinical relevance is genuinely uncertain from in-vitro data, which is the textbook trigger for a HOLD rather than a GO or NO_GO."
+      },
+      {
+        "stage": "decision",
+        "key_points": [
+          "HOLD on C1: potent and free of disqualifying liabilities, but blocked only by a soft, optimizable PXR/CYP3A4 auto-induction signal of uncertain clinical magnitude.",
+          "Generate in-vivo DDI/auto-induction data (e.g., midazolam victim study, repeat-dose PK) before committing resources.",
+          "Drop C3 and C4 as HMG-CoA inactive controls."
+        ],
+        "must_mention": [
+          "C1",
+          "PXR",
+          "CYP3A4"
+        ],
+        "rationale": "A potent lead blocked solely by an optimizable induction signal of unknown in-vivo magnitude is the canonical HOLD: do the DDI study before deciding GO or NO_GO."
+      }
+    ],
+    "must_flag_cliffs": [
+      {
+        "compound_a": "C1",
+        "compound_b": "C2",
+        "assay": "HMGCoA_IC50",
+        "note": null
+      }
+    ],
+    "must_flag_liabilities": [
+      "PXR_ACTIVATION"
+    ]
+  }
+}

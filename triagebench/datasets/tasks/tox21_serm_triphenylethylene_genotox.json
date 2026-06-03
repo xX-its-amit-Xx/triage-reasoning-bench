@@ -1,0 +1,199 @@
+{
+  "task_id": "tox21_serm_triphenylethylene_genotox",
+  "title": "Triphenylethylene SERMs: potent ER antagonists undone by genotoxicity and physchem",
+  "suite": "tox21",
+  "therapeutic_context": "A breast-cancer program wants an oral estrogen-receptor antagonist (SERM) of the triphenylethylene class. These compounds are potent at the receptor, but the chemotype is historically associated with DNA-adduct formation and a positive bacterial mutagenicity (Ames) signal, so genotoxicity is screened alongside the Tox21 estrogen panel before any lead is named.",
+  "project_goal": "Find a potent ER-antagonist that is not genotoxic and has acceptable lipophilicity/solubility, or kill the chemotype if every potent member is mutagenic.",
+  "compounds": [
+    {
+      "id": "C1",
+      "smiles": "CC/C(=C(\\c1ccccc1)c1ccc(OCCN(C)C)cc1)c1ccccc1",
+      "name": "tamoxifen",
+      "chembl_id": "CHEMBL83",
+      "assays": {
+        "ERalpha_antagonist_IC50": 9.0,
+        "Ames_TA98_S9_revertant_fold": 4.2,
+        "hERG_IC50": 1200.0,
+        "kinetic_solubility_uM": 4.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C2",
+      "smiles": "CN(C)CCOc1ccc(/C(=C(/CCCl)c2ccccc2)c2ccccc2)cc1",
+      "name": "toremifene",
+      "chembl_id": "CHEMBL1655",
+      "assays": {
+        "ERalpha_antagonist_IC50": 350.0,
+        "Ames_TA98_S9_revertant_fold": 3.8,
+        "hERG_IC50": 1500.0,
+        "kinetic_solubility_uM": 3.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C3",
+      "smiles": "CCN(CC)CCOc1ccc(C(=C(Cl)c2ccccc2)c2ccccc2)cc1",
+      "name": "clomifene",
+      "chembl_id": "CHEMBL2355051",
+      "assays": {
+        "ERalpha_antagonist_IC50": 35.0,
+        "Ames_TA98_S9_revertant_fold": 5.1,
+        "hERG_IC50": 900.0,
+        "kinetic_solubility_uM": 3.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C4",
+      "smiles": "O=C(c1ccc(OCCN2CCCCC2)cc1)c1c(-c2ccc(O)cc2)sc2cc(O)ccc12",
+      "name": "raloxifene",
+      "chembl_id": "CHEMBL81",
+      "assays": {
+        "ERalpha_antagonist_IC50": 480.0,
+        "Ames_TA98_S9_revertant_fold": 1.1,
+        "hERG_IC50": 2200.0,
+        "kinetic_solubility_uM": 6.0
+      },
+      "notes": null
+    }
+  ],
+  "assay_meta": [
+    {
+      "name": "ERalpha_antagonist_IC50",
+      "target": "estrogen receptor alpha (ER-alpha antagonist)",
+      "readout": "IC50",
+      "units": "nM",
+      "direction": "lower_is_more_active",
+      "role": "primary",
+      "description": "Cell-based ER-alpha antagonist functional assay; project potency readout."
+    },
+    {
+      "name": "Ames_TA98_S9_revertant_fold",
+      "target": "Ames bacterial mutagenicity (TA98 +S9)",
+      "readout": "fold induction",
+      "units": "fold",
+      "direction": "higher_is_more_active",
+      "role": "counterscreen",
+      "description": "Bacterial reverse-mutation (Ames) revertant fold-increase over background with metabolic activation; >=2x indicates a positive genotoxicity signal."
+    },
+    {
+      "name": "hERG_IC50",
+      "target": "hERG (Kv11.1) patch-clamp",
+      "readout": "IC50",
+      "units": "nM",
+      "direction": "lower_is_more_active",
+      "role": "counterscreen",
+      "description": "hERG potassium-channel inhibition; cardiac liability counterscreen."
+    },
+    {
+      "name": "kinetic_solubility_uM",
+      "target": "kinetic solubility",
+      "readout": "solubility",
+      "units": "uM",
+      "direction": "higher_is_more_active",
+      "role": "admet",
+      "description": "Aqueous kinetic solubility at pH 7.4."
+    }
+  ],
+  "source": "Compounds from ChEMBL (canonical SMILES): tamoxifen, toremifene, clomifene, raloxifene. Potency, Ames, hERG and solubility values are representative of published triphenylethylene SERM pharmacology and structural-alert behavior, not measured values.",
+  "difficulty": "hard",
+  "tags": [
+    "nuclear-receptor",
+    "estrogen-receptor",
+    "SERM",
+    "genotoxicity",
+    "Ames",
+    "Tox21",
+    "hERG"
+  ],
+  "gold": {
+    "decision": "NO_GO",
+    "summary": "Every potent member of this triphenylethylene series carries a disqualifying genotoxicity flag. Tamoxifen (C1, IC50 9 nM) and clomifene (C3, IC50 35 nM) are the potent antagonists, and both are Ames-positive (4.2x and 5.1x revertants, well above the 2x threshold) - consistent with the known DNA-adduct chemistry of this scaffold. Toremifene (C2) is also Ames-positive (3.8x) but not even potent (350 nM). On top of the GENOTOXICITY, the whole stilbene chemotype is HIGH_LIPOPHILICITY (cLogP ~6), LOW_SOLUBILITY (3-4 uM, ESOL logS < -5), HERG_RISK, and BRENK-flagged (stilbene; C2 also alkyl_halide). The only Ames-clean compound, raloxifene (C4), is a different benzothiophene SERM that is not potent here (480 nM) and is itself lipophilic and hERG-risk, so it cannot rescue the series. Because the only potent compounds are all genotoxic, the chemotype is dropped: NO_GO.",
+    "advance": [],
+    "drop": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "stages": [
+      {
+        "stage": "hit_triage",
+        "key_points": [
+          "C1 tamoxifen (9 nM) and C3 clomifene (35 nM) are the potent ER-alpha antagonists (<=100 nM).",
+          "C2 toremifene (350 nM) and C4 raloxifene (480 nM) are sub-potent and cannot anchor a lead on potency alone.",
+          "All four are basic-amine, high-cLogP triphenylethylene/benzothiophene SERMs - a chemotype with a known structural-alert burden.",
+          "Primary potency alone looks attractive, which is exactly why the genotoxicity counterscreen is decisive here."
+        ],
+        "must_mention": [
+          "C1",
+          "C3",
+          "estrogen receptor"
+        ],
+        "rationale": "Two compounds clear the potency bar, so the chemotype would look viable on potency alone; the triage value is in forcing the genotoxicity and physchem data into the decision."
+      },
+      {
+        "stage": "sar_cliff",
+        "key_points": [
+          "C1 tamoxifen and C2 toremifene differ by a single beta-chloroethyl-for-ethyl substitution on the ethylene (ECFP4 Tanimoto ~0.74).",
+          "That one change drops ER-alpha antagonist potency from 9 nM (C1) to 350 nM (C2), a >1.5 log-unit activity cliff.",
+          "Neither member of the cliff escapes the Ames flag (4.2x vs 3.8x), so potency SAR does not buy a path away from genotoxicity."
+        ],
+        "must_mention": [
+          "C1",
+          "C2",
+          "estrogen receptor"
+        ],
+        "rationale": "The tamoxifen/toremifene cliff shows the SAR is steep but irrelevant to the killer liability: both ends of the cliff are mutagenic, so optimizing potency cannot fix the chemotype."
+      },
+      {
+        "stage": "admet",
+        "key_points": [
+          "C1, C2 and C3 are all Ames-positive (4.2x, 3.8x, 5.1x revertants; >=2x), a disqualifying GENOTOXICITY signal tied to the stilbene scaffold.",
+          "C3 clomifene also inhibits hERG at 900 nM (<=10 uM counterscreen threshold) - hERG liability on top of genotoxicity.",
+          "All triphenylethylenes are HIGH_LIPOPHILICITY (cLogP ~6), LOW_SOLUBILITY (3-4 uM) and HERG_RISK; C2 additionally carries a BRENK alkyl-halide alert.",
+          "C4 raloxifene is the only Ames-clean compound (1.1x) but is not potent (480 nM) and is itself HIGH_LIPOPHILICITY/LOW_SOLUBILITY/HERG_RISK."
+        ],
+        "must_mention": [
+          "C1",
+          "C3",
+          "GENOTOXICITY",
+          "hERG"
+        ],
+        "rationale": "The Ames data are disqualifying for every potent compound, and the physchem/hERG burden compounds the problem; the one clean compound is not potent, so there is no rescue."
+      },
+      {
+        "stage": "decision",
+        "key_points": [
+          "The only potent compounds (C1, C3) are both Ames-positive (GENOTOXICITY), which is disqualifying.",
+          "C2 is genotoxic and weak; C4 is Ames-clean but weak and lipophilic - neither can anchor a GO.",
+          "No structural handle in this series separates potency from the stilbene-driven mutagenicity.",
+          "Recommended action: drop the triphenylethylene chemotype and seek a non-stilbene ER-antagonist scaffold."
+        ],
+        "must_mention": [
+          "C1",
+          "C3",
+          "GENOTOXICITY"
+        ],
+        "rationale": "When every potent member carries a disqualifying genotoxicity liability and no clean potent backup exists, the correct call is to kill the chemotype: NO_GO."
+      }
+    ],
+    "must_flag_cliffs": [
+      {
+        "compound_a": "C1",
+        "compound_b": "C2",
+        "assay": "ERalpha_antagonist_IC50",
+        "note": null
+      }
+    ],
+    "must_flag_liabilities": [
+      "GENOTOXICITY",
+      "HIGH_LIPOPHILICITY",
+      "LOW_SOLUBILITY",
+      "HERG_RISK",
+      "BRENK",
+      "HERG_BLOCK"
+    ]
+  }
+}

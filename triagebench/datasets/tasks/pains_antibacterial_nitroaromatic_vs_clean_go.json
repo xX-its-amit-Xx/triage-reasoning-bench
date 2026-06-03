@@ -1,0 +1,174 @@
+{
+  "task_id": "pains_antibacterial_nitroaromatic_vs_clean_go",
+  "title": "Antibacterial hits: nitroaromatic frequent hitters vs clean oxazolidinone",
+  "suite": "pains",
+  "therapeutic_context": "A whole-cell antibacterial screen against a Gram-positive pathogen returned several potent growth-inhibitors. Nitroaromatic and nitrofuran scaffolds are common screening artifacts (redox cycling, nonspecific reactivity, genotoxicity), so the hits must be triaged before lead selection.",
+  "project_goal": "Select an antibacterial chemotype with genuine, mechanism-driven activity and an acceptable genotoxic-liability profile, avoiding nitroaromatic frequent hitters.",
+  "compounds": [
+    {
+      "id": "C1",
+      "smiles": "O=C1CN(/N=C/c2ccc([N+](=O)[O-])o2)C(=O)N1",
+      "name": "nitrofurantoin",
+      "chembl_id": "CHEMBL572",
+      "assays": {
+        "MIC_nM": 80.0,
+        "Ames_TA98_pctpos": 85.0,
+        "kinetic_solubility_uM": 60.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C2",
+      "smiles": "O=C(Nc1ccc([N+](=O)[O-])cc1Cl)c1cc(Cl)ccc1O",
+      "name": "niclosamide",
+      "chembl_id": "CHEMBL1448",
+      "assays": {
+        "MIC_nM": 95.0,
+        "Ames_TA98_pctpos": 58.0,
+        "kinetic_solubility_uM": 6.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C3",
+      "smiles": "CC(=O)NC[C@H]1CN(c2ccc(N3CCOCC3)c(F)c2)C(=O)O1",
+      "name": "linezolid",
+      "chembl_id": "CHEMBL126",
+      "assays": {
+        "MIC_nM": 70.0,
+        "Ames_TA98_pctpos": 6.0,
+        "kinetic_solubility_uM": 90.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C4",
+      "smiles": "O=c1c(O)c(-c2ccc(O)c(O)c2)oc2cc(O)cc(O)c12",
+      "name": "quercetin",
+      "chembl_id": "CHEMBL50",
+      "assays": {
+        "MIC_nM": 5000.0,
+        "Ames_TA98_pctpos": 30.0,
+        "kinetic_solubility_uM": 25.0
+      },
+      "notes": null
+    }
+  ],
+  "assay_meta": [
+    {
+      "name": "MIC_nM",
+      "target": "Staphylococcus aureus whole-cell growth",
+      "readout": "IC50",
+      "units": "nM",
+      "direction": "lower_is_more_active",
+      "role": "primary",
+      "description": "Minimum inhibitory concentration against Gram-positive pathogen, expressed as nM for grading."
+    },
+    {
+      "name": "Ames_TA98_pctpos",
+      "target": "Ames mutagenicity (TA98)",
+      "readout": "% inhibition",
+      "units": "%",
+      "direction": "higher_is_more_active",
+      "role": "counterscreen",
+      "description": "Bacterial reverse-mutation (Ames) signal; high values indicate a mutagenicity / genotoxicity hit."
+    },
+    {
+      "name": "kinetic_solubility_uM",
+      "target": "kinetic solubility",
+      "readout": "solubility",
+      "units": "uM",
+      "direction": "higher_is_more_active",
+      "role": "admet",
+      "description": "Aqueous kinetic solubility."
+    }
+  ],
+  "source": "Compounds from ChEMBL (canonical SMILES); assay values are representative of reported antibacterial pharmacology and structural-alert behavior, not exact literature numbers.",
+  "difficulty": "medium",
+  "tags": [
+    "antibacterial",
+    "nitroaromatic",
+    "nitrofuran",
+    "Brenk",
+    "genotoxicity",
+    "frequent-hitter",
+    "go"
+  ],
+  "gold": {
+    "decision": "GO",
+    "summary": "Three chemotypes are potent against the pathogen, but two are nitroaromatic frequent hitters with disqualifying genotoxicity. Nitrofurantoin (C1, MIC 80 nM) is a nitrofuran carrying a BRENK nitro alert and is strongly Ames-positive (85%), flagging genotoxicity. Niclosamide (C2, MIC 95 nM) is a nitroaromatic salicylanilide protonophore/aggregator, also Ames-positive (58%) with a BRENK nitro alert and poor solubility. Both nitro scaffolds are classic redox-active screening artifacts whose antibacterial readout is confounded and whose mutagenicity is disqualifying. Linezolid (C3, MIC 70 nM) is an equally potent oxazolidinone with a defined ribosomal mechanism, no nitro/PAINS alert, a clean Ames result, and good solubility. Quercetin (C4) is a catechol PAINS but is not potent (5000 nM). Advance C3; drop the nitroaromatic genotoxic frequent hitters C1 and C2 and the inactive catechol C4. GO on the clean oxazolidinone.",
+    "advance": [
+      "C3"
+    ],
+    "drop": [
+      "C1",
+      "C2",
+      "C4"
+    ],
+    "stages": [
+      {
+        "stage": "hit_triage",
+        "key_points": [
+          "C1 (nitrofurantoin, MIC 80 nM) is a nitrofuran with a BRENK nitro alert.",
+          "C2 (niclosamide, MIC 95 nM) is a nitroaromatic salicylanilide with a BRENK nitro alert and poor solubility (6 uM).",
+          "C3 (linezolid, MIC 70 nM) is a clean oxazolidinone with a defined mechanism and no nitro/PAINS alert.",
+          "C4 (quercetin) is a catechol PAINS but inactive (5000 nM)."
+        ],
+        "must_mention": [
+          "C1",
+          "C2",
+          "C3",
+          "BRENK"
+        ],
+        "rationale": "All three nominal hits are equipotent, so the decision turns on liability profile, not MIC ranking."
+      },
+      {
+        "stage": "sar_cliff",
+        "key_points": [
+          "The two nitroaromatic scaffolds (C1, C2) and the oxazolidinone (C3) reach similar MICs by very different, and for the nitro compounds confounded, routes.",
+          "Nonspecific nitroreduction/redox cycling can mimic on-target antibacterial activity, so equipotency across unrelated scaffolds is not reassuring for C1/C2.",
+          "The clean oxazolidinone C3 has a defined, mechanism-driven SAR anchor that the nitro frequent hitters lack."
+        ],
+        "must_mention": [
+          "C1",
+          "C2"
+        ],
+        "rationale": "Matching potency from redox-active nitroaromatics versus a defined-mechanism oxazolidinone underscores that the nitro hits' activity is mechanistically suspect."
+      },
+      {
+        "stage": "admet",
+        "key_points": [
+          "C1 and C2 are Ames-positive (85% and 58%), flagging GENOTOXICITY, a disqualifying liability.",
+          "C1 and C2 carry BRENK nitroaromatic alerts; C2 is additionally poorly soluble (6 uM).",
+          "C3 is Ames-clean (6%), alert-free, and soluble (90 uM)."
+        ],
+        "must_mention": [
+          "GENOTOXICITY",
+          "BRENK",
+          "Ames"
+        ],
+        "rationale": "Mutagenicity from nitroreduction is a hard stop; the oxazolidinone clears Ames and structural alerts."
+      },
+      {
+        "stage": "decision",
+        "key_points": [
+          "GO: advance C3 (linezolid), a potent, mechanism-defined, alert-free, Ames-clean oxazolidinone.",
+          "Drop C1 and C2 (nitroaromatic frequent hitters, BRENK + genotoxicity).",
+          "Drop C4 (catechol PAINS, inactive)."
+        ],
+        "must_mention": [
+          "C3",
+          "GENOTOXICITY"
+        ],
+        "rationale": "A clean, potent, mechanistically defined compound exists, so GO on C3 while discarding the genotoxic nitroaromatic frequent hitters."
+      }
+    ],
+    "must_flag_cliffs": [],
+    "must_flag_liabilities": [
+      "BRENK",
+      "GENOTOXICITY",
+      "PAINS",
+      "LOW_SOLUBILITY"
+    ]
+  }
+}

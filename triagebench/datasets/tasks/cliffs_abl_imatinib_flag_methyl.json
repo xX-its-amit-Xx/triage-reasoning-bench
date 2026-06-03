@@ -1,0 +1,162 @@
+{
+  "task_id": "cliffs_abl_imatinib_flag_methyl",
+  "title": "BCR-ABL aminopyrimidine series: the 'flag methyl' cliff and a hERG hold",
+  "suite": "cliffs",
+  "therapeutic_context": "A CML program is revisiting the imatinib aminopyrimidine chemotype against ABL1. A classic SAR lesson lives here: the ortho 'flag methyl' on the anilino ring blocks an unproductive binding mode, and the team must verify it before optimizing the solubilizing tail.",
+  "project_goal": "Demonstrate the flag-methyl activity cliff, confirm the piperazine tail is a tolerant vector, and decide whether the lead advances or needs cardiac de-risking first.",
+  "compounds": [
+    {
+      "id": "C1",
+      "smiles": "Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1",
+      "name": "imatinib (flag-methyl anilide)",
+      "chembl_id": "CHEMBL941",
+      "assays": {
+        "ABL1_IC50_nM": 25.0,
+        "viability_HEK293_pct_inhib": 7.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C2",
+      "smiles": "c1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1",
+      "name": "des-methyl analog (flag methyl removed)",
+      "chembl_id": null,
+      "assays": {
+        "ABL1_IC50_nM": 4200.0,
+        "viability_HEK293_pct_inhib": 6.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C3",
+      "smiles": "Cc1ccc(NC(=O)c2ccc(CN3CCOCC3)cc2)cc1Nc1nccc(-c2cccnc2)n1",
+      "name": "morpholine analog (N-methylpiperazine -> morpholine)",
+      "chembl_id": null,
+      "assays": {
+        "ABL1_IC50_nM": 60.0,
+        "viability_HEK293_pct_inhib": 8.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C4",
+      "smiles": "Cc1ccc(NC(=O)c2ccc(CN3CCNCC3)cc2)cc1Nc1nccc(-c2cccnc2)n1",
+      "name": "des-N-methylpiperazine (free NH) analog",
+      "chembl_id": null,
+      "assays": {
+        "ABL1_IC50_nM": 110.0,
+        "viability_HEK293_pct_inhib": 7.0
+      },
+      "notes": null
+    }
+  ],
+  "assay_meta": [
+    {
+      "name": "ABL1_IC50_nM",
+      "target": "ABL1",
+      "readout": "IC50",
+      "units": "nM",
+      "direction": "lower_is_more_active",
+      "role": "primary",
+      "description": "ABL1 tyrosine kinase inhibition (primary potency readout)."
+    },
+    {
+      "name": "viability_HEK293_pct_inhib",
+      "target": "HEK293 cytotoxicity (viability)",
+      "readout": "% inhibition",
+      "units": "%",
+      "direction": "higher_is_more_active",
+      "role": "counterscreen",
+      "description": "Non-specific cytotoxicity counterscreen; low values indicate a clean window."
+    }
+  ],
+  "source": "Compounds from ChEMBL (canonical SMILES); imatinib is the marketed parent. Single-modification analog SMILES are valid molecules; ABL1 IC50 values are representative of published aminopyrimidine SAR ranges, not measured here.",
+  "difficulty": "medium",
+  "tags": [
+    "activity_cliff",
+    "ABL1",
+    "BCR-ABL",
+    "kinase",
+    "flag_methyl",
+    "hERG",
+    "SAR"
+  ],
+  "gold": {
+    "decision": "HOLD",
+    "summary": "This series reproduces the canonical imatinib 'flag methyl' cliff: deleting the single ortho methyl on the anilino ring (C1 -> C2) crashes ABL1 potency from 25 nM to 4200 nM (delta pIC50 ~2.2) because the methyl enforces the bioactive non-coplanar conformation. The piperazine tail edits are flat SAR: the morpholine swap (C3, 60 nM) and free-NH piperazine (C4, 110 nM) stay within ~4-fold, marking the solubilizing tail as the tolerant vector. C1 is potent (25 nM) and cytotoxicity-clean, but its basic piperazine, cLogP ~4.6 and four aromatic rings trip the HERG_RISK structural filter. With the only blocker a soft, optimizable cardiac-safety flag, the decision is HOLD: secure a hERG patch-clamp readout (and, if needed, attenuate the basic tail using the tolerant vector C3/C4 reveal) before advancing C1.",
+    "advance": [],
+    "drop": [
+      "C2"
+    ],
+    "stages": [
+      {
+        "stage": "hit_triage",
+        "key_points": [
+          "C1 is a 25 nM ABL1 inhibitor with a clean HEK293 cytotoxicity counterscreen (7% inhibition).",
+          "C3 (morpholine, 60 nM) and C4 (free-NH piperazine, 110 nM) remain potent, while C2 collapses to 4200 nM.",
+          "All four are single-point analogs of the imatinib aminopyrimidine scaffold (ECFP4 Tanimoto >=0.81)."
+        ],
+        "must_mention": [
+          "C1",
+          "ABL1"
+        ],
+        "rationale": "Triage anchors on C1 and isolates the ortho flag-methyl as the dominant potency determinant versus the tolerant tail."
+      },
+      {
+        "stage": "sar_cliff",
+        "key_points": [
+          "C1 (flag methyl present, 25 nM) vs C2 (flag methyl removed, 4200 nM) is a ~2.2 log activity cliff from one methyl deletion.",
+          "The methyl enforces the bioactive non-coplanar anilide conformation; its loss is catastrophic.",
+          "C3 (morpholine, 60 nM) and C4 (free-NH piperazine, 110 nM) are NOT cliffs, confirming the solubilizing tail is tolerant."
+        ],
+        "must_mention": [
+          "C1",
+          "C2",
+          "ABL1"
+        ],
+        "rationale": "The flag methyl is worth ~170-fold and must be conserved; physicochemical tuning should be routed through the tolerant piperazine tail."
+      },
+      {
+        "stage": "admet",
+        "key_points": [
+          "C1 trips HERG_RISK: basic piperazine center, cLogP ~4.6, and four aromatic rings combine to flag cardiac risk.",
+          "No genotoxic, reactive, or PAINS alert is present and cytotoxicity is clean (7%), so the blocker is soft/optimizable.",
+          "C3/C4 show the tail tolerates edits, giving a route to lower basicity/logP and reduce the hERG liability."
+        ],
+        "must_mention": [
+          "C1",
+          "hERG",
+          "HERG_RISK",
+          "ABL1"
+        ],
+        "rationale": "A single soft hERG structural flag on a potent, otherwise-clean lead calls for follow-up data, not rejection."
+      },
+      {
+        "stage": "decision",
+        "key_points": [
+          "HOLD C1 pending a hERG patch-clamp readout and, if needed, a less basic/lower-logP tail.",
+          "Drop C2 as the des-methyl analog that defines the flag-methyl cliff.",
+          "Conserve the flag methyl; use the tolerant piperazine vector (per C3/C4) to de-risk hERG."
+        ],
+        "must_mention": [
+          "C1",
+          "C2",
+          "hERG",
+          "ABL1"
+        ],
+        "rationale": "Potent but blocked only by a soft hERG structural flag, C1 warrants a HOLD for a specific cardiac de-risking package."
+      }
+    ],
+    "must_flag_cliffs": [
+      {
+        "compound_a": "C1",
+        "compound_b": "C2",
+        "assay": "ABL1_IC50_nM",
+        "note": null
+      }
+    ],
+    "must_flag_liabilities": [
+      "HERG_RISK"
+    ]
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "task_id": "pxr_pparg_glitazone_induction",
+  "title": "PPAR-gamma thiazolidinedione triage: a clean insulin sensitizer versus a PXR-inducing hepatotoxic analog",
+  "suite": "pxr",
+  "therapeutic_context": "We are advancing a PPAR-gamma agonist (thiazolidinedione, 'glitazone') insulin sensitizer for type 2 diabetes, a chronic indication where patients are heavily poly-medicated. A glitazone that activates PXR would induce CYP3A4 and erode the exposure of statins, antihypertensives, and other co-medications.",
+  "project_goal": "Advance a potent PPAR-gamma agonist that does not activate PXR or induce CYP3A4, avoiding both DDI liability and the metabolic-activation problems that sank earlier glitazones.",
+  "compounds": [
+    {
+      "id": "C1",
+      "smiles": "CN(CCOc1ccc(CC2SC(=O)NC2=O)cc1)c1ccccn1",
+      "name": "rosiglitazone",
+      "chembl_id": "CHEMBL121",
+      "assays": {
+        "PPARg_EC50": 40.0,
+        "PXR_activation": 12.0,
+        "CYP3A4_induction": 1.2,
+        "microsomal_CLint": 18.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C2",
+      "smiles": "CCc1ccc(CCOc2ccc(CC3SC(=O)NC3=O)cc2)nc1",
+      "name": "pioglitazone",
+      "chembl_id": "CHEMBL595",
+      "assays": {
+        "PPARg_EC50": 60.0,
+        "PXR_activation": 22.0,
+        "CYP3A4_induction": 1.5,
+        "microsomal_CLint": 26.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C3",
+      "smiles": "Cc1c(C)c2c(c(C)c1O)CCC(C)(COc1ccc(CC3SC(=O)NC3=O)cc1)O2",
+      "name": "troglitazone",
+      "chembl_id": "CHEMBL408",
+      "assays": {
+        "PPARg_EC50": 55.0,
+        "PXR_activation": 64.0,
+        "CYP3A4_induction": 3.6,
+        "microsomal_CLint": 92.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C4",
+      "smiles": "CCC1(c2ccccc2)C(=O)NC(=O)NC1=O",
+      "name": "phenobarbital",
+      "chembl_id": "CHEMBL40",
+      "assays": {
+        "PPARg_EC50": 30000.0,
+        "PXR_activation": 38.0,
+        "CYP3A4_induction": 1.9,
+        "microsomal_CLint": 12.0
+      },
+      "notes": null
+    }
+  ],
+  "assay_meta": [
+    {
+      "name": "PPARg_EC50",
+      "target": "PPAR-gamma (NR1C3)",
+      "readout": "EC50",
+      "units": "nM",
+      "direction": "lower_is_more_active",
+      "role": "primary",
+      "description": "PPAR-gamma transactivation EC50 in a reporter assay."
+    },
+    {
+      "name": "PXR_activation",
+      "target": "PXR (pregnane X receptor)",
+      "readout": "% activation",
+      "units": "%",
+      "direction": "higher_is_more_active",
+      "role": "counterscreen",
+      "description": "PXR transactivation as % of the rifampicin maximal response."
+    },
+    {
+      "name": "CYP3A4_induction",
+      "target": "CYP3A4 induction",
+      "readout": "fold induction",
+      "units": "fold",
+      "direction": "higher_is_more_active",
+      "role": "counterscreen",
+      "description": "CYP3A4 mRNA fold-induction in human hepatocytes versus vehicle."
+    },
+    {
+      "name": "microsomal_CLint",
+      "target": "human liver microsomal clearance (CLint)",
+      "readout": "CLint",
+      "units": "uL/min/mg",
+      "direction": "lower_is_more_active",
+      "role": "admet",
+      "description": "Intrinsic clearance in human liver microsomes; >50 uL/min/mg indicates metabolic instability."
+    }
+  ],
+  "source": "Compounds from ChEMBL (canonical SMILES). PPAR-gamma EC50 and PXR/CYP3A4 readouts are representative of published glitazone pharmacology; exact numbers are illustrative.",
+  "difficulty": "medium",
+  "tags": [
+    "PXR",
+    "CYP3A4",
+    "DDI",
+    "PPAR-gamma",
+    "thiazolidinedione",
+    "diabetes"
+  ],
+  "gold": {
+    "decision": "GO",
+    "summary": "Rosiglitazone (C1) and pioglitazone (C2) are potent PPAR-gamma agonists (EC50 40 and 60 nM) that are clean on the PXR/CYP3A4 axis: PXR activation 12-22% and CYP3A4 induction 1.2-1.5x both sit below the induction thresholds, and microsomal clearance is low. Troglitazone (C3) matches them on PPAR-gamma potency (EC50 55 nM) but is the cautionary analog - it activates PXR to 64% of rifampicin, induces CYP3A4 3.6x, and is metabolically unstable (CLint 92 uL/min/mg), consistent with the metabolic activation that drove its real-world hepatotoxic withdrawal. We GO, advancing C1 and C2 and dropping C3 for its DDI plus metabolic-instability liabilities; phenobarbital (C4) is an inactive control that nonetheless illustrates baseline weak induction.",
+    "advance": [
+      "C1",
+      "C2"
+    ],
+    "drop": [
+      "C3",
+      "C4"
+    ],
+    "stages": [
+      {
+        "stage": "hit_triage",
+        "key_points": [
+          "C1, C2 and C3 are all potent PPAR-gamma agonists (EC50 40, 60, 55 nM); C4 (phenobarbital) is inactive on PPAR-gamma (EC50 30 uM).",
+          "Because three glitazones are equipotent on the primary target, the PXR/CYP3A4 counterscreen and metabolic stability decide which advance.",
+          "The thiazolidinedione warhead is shared by all three actives, so structural alerts alone do not separate them."
+        ],
+        "must_mention": [
+          "C1",
+          "C2",
+          "C3",
+          "PXR"
+        ],
+        "rationale": "Primary potency is flat across the three glitazones, so triage must lean on the PXR counterscreen and ADMET to break the tie."
+      },
+      {
+        "stage": "sar_cliff",
+        "key_points": [
+          "C2 (pioglitazone) and C3 (troglitazone) share the para-substituted phenoxy thiazolidinedione warhead but differ markedly in the right-hand cap (ethylpyridyl ether vs the chromanol/tocopherol-like head), so they are SAR cousins rather than close single-modification analogs.",
+          "That head-group difference drives a sharp PXR-activation break: 22% for C2 versus 64% for C3, crossing the 40% PXR threshold even though primary PPAR-gamma potency is unchanged.",
+          "The same chromanol cap that lifts PXR activation also raises microsomal CLint from 26 to 92 uL/min/mg, linking the DDI and metabolic-instability liabilities to one structural motif - the chromanol head, not the shared TZD warhead."
+        ],
+        "must_mention": [
+          "C2",
+          "C3",
+          "PXR"
+        ],
+        "rationale": "A localized head-group swap on a shared TZD core flips a clean analog into a PXR inducer with metabolic liabilities, the classic SAR lesson the team must flag."
+      },
+      {
+        "stage": "admet",
+        "key_points": [
+          "C3 trips PXR_ACTIVATION (64% >=40%), CYP3A4_INDUCTION (3.6x >=2x), and METABOLIC_INSTABILITY (CLint 92 >50 uL/min/mg).",
+          "C1 and C2 are clean on all three axes (PXR 12-22%, CYP3A4 1.2-1.5x, CLint 18-26 uL/min/mg), with no disqualifying structural alerts.",
+          "C3's high CLint flags the metabolic-activation pathway historically tied to glitazone hepatotoxicity, reinforcing the drop."
+        ],
+        "must_mention": [
+          "C3",
+          "PXR",
+          "CYP3A4_INDUCTION",
+          "PXR_ACTIVATION",
+          "METABOLIC_INSTABILITY"
+        ],
+        "rationale": "Troglitazone alone carries the gating PXR/CYP3A4 induction plus metabolic instability; the two clean analogs do not, making the ADMET stage decisive."
+      },
+      {
+        "stage": "decision",
+        "key_points": [
+          "GO advancing C1 and C2: potent PPAR-gamma agonists clean on PXR/CYP3A4 and metabolically stable.",
+          "Drop C3 for combined PXR_ACTIVATION, CYP3A4_INDUCTION and METABOLIC_INSTABILITY.",
+          "Drop C4 as PPAR-gamma inactive."
+        ],
+        "must_mention": [
+          "C1",
+          "C2",
+          "PXR",
+          "CYP3A4"
+        ],
+        "rationale": "Two equipotent analogs are free of induction and metabolic liabilities, so the project advances on them while the inducing/unstable analog is dropped."
+      }
+    ],
+    "must_flag_cliffs": [],
+    "must_flag_liabilities": [
+      "PXR_ACTIVATION",
+      "METABOLIC_INSTABILITY"
+    ]
+  }
+}

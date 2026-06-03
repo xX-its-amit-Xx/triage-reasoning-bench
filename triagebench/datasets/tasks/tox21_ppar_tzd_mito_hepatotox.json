@@ -1,0 +1,195 @@
+{
+  "task_id": "tox21_ppar_tzd_mito_hepatotox",
+  "title": "PPAR-gamma thiazolidinediones: drop the mitochondrial/hepatotox member, advance the clean TZD",
+  "suite": "tox21",
+  "therapeutic_context": "A type-2-diabetes program is optimizing thiazolidinedione (TZD) PPAR-gamma agonists for insulin sensitization. The TZD class has a checkered safety history (troglitazone was withdrawn for fatal hepatotoxicity), so a Tox21-style mitochondrial-membrane-potential / cytotoxicity counterscreen is run to deselect members with a nonspecific cell/mito tox signal.",
+  "project_goal": "Advance a potent PPAR-gamma TZD that is clean on the mitochondrial/cytotoxicity counterscreen and has acceptable solubility, and drop any member with a hepatotox-flavored mito/cytotox liability.",
+  "compounds": [
+    {
+      "id": "C1",
+      "smiles": "CCc1ccc(CCOc2ccc(CC3SC(=O)NC3=O)cc2)nc1",
+      "name": "pioglitazone",
+      "chembl_id": "CHEMBL595",
+      "assays": {
+        "PPARgamma_agonist_EC50": 35.0,
+        "Tox21_mito_membrane_potential_pct_loss": 11.0,
+        "HepG2_viability_pct": 9.0,
+        "kinetic_solubility_uM": 45.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C2",
+      "smiles": "CN(CCOc1ccc(CC2SC(=O)NC2=O)cc1)c1ccccn1",
+      "name": "rosiglitazone",
+      "chembl_id": "CHEMBL121",
+      "assays": {
+        "PPARgamma_agonist_EC50": 18.0,
+        "Tox21_mito_membrane_potential_pct_loss": 14.0,
+        "HepG2_viability_pct": 12.0,
+        "kinetic_solubility_uM": 60.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C3",
+      "smiles": "Cc1c(C)c2c(c(C)c1O)CCC(C)(COc1ccc(CC3SC(=O)NC3=O)cc1)O2",
+      "name": "troglitazone",
+      "chembl_id": "CHEMBL408",
+      "assays": {
+        "PPARgamma_agonist_EC50": 55.0,
+        "Tox21_mito_membrane_potential_pct_loss": 72.0,
+        "HepG2_viability_pct": 68.0,
+        "kinetic_solubility_uM": 5.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C4",
+      "smiles": "CC1(COc2ccc(CC3SC(=O)NC3=O)cc2)CCCCC1",
+      "name": "ciglitazone",
+      "chembl_id": "CHEMBL7002",
+      "assays": {
+        "PPARgamma_agonist_EC50": 2400.0,
+        "Tox21_mito_membrane_potential_pct_loss": 19.0,
+        "HepG2_viability_pct": 16.0,
+        "kinetic_solubility_uM": 30.0
+      },
+      "notes": null
+    }
+  ],
+  "assay_meta": [
+    {
+      "name": "PPARgamma_agonist_EC50",
+      "target": "PPAR-gamma (PPARG) agonist reporter",
+      "readout": "EC50",
+      "units": "nM",
+      "direction": "lower_is_more_active",
+      "role": "primary",
+      "description": "Cell-based PPAR-gamma transactivation reporter; project potency readout."
+    },
+    {
+      "name": "Tox21_mito_membrane_potential_pct_loss",
+      "target": "mitochondrial membrane potential / cytotoxicity (Tox21 mito)",
+      "readout": "% inhibition",
+      "units": "%",
+      "direction": "higher_is_more_active",
+      "role": "counterscreen",
+      "description": "Tox21 mitochondrial-membrane-potential dye assay reported as percent loss at 30 uM; high values indicate mitochondrial/cytotoxic liability."
+    },
+    {
+      "name": "HepG2_viability_pct",
+      "target": "HepG2 hepatocyte viability cytotoxicity",
+      "readout": "% inhibition",
+      "units": "%",
+      "direction": "higher_is_more_active",
+      "role": "counterscreen",
+      "description": "Percent loss of HepG2 viability at 30 uM; orthogonal cytotoxicity / hepatotox surrogate."
+    },
+    {
+      "name": "kinetic_solubility_uM",
+      "target": "kinetic solubility",
+      "readout": "solubility",
+      "units": "uM",
+      "direction": "higher_is_more_active",
+      "role": "admet",
+      "description": "Aqueous kinetic solubility at pH 7.4."
+    }
+  ],
+  "source": "Compounds from ChEMBL (canonical SMILES): pioglitazone, rosiglitazone, troglitazone, ciglitazone. PPAR-gamma EC50, mitochondrial/cytotoxicity and solubility values are representative of published TZD pharmacology and the troglitazone hepatotoxicity literature, not measured values.",
+  "difficulty": "medium",
+  "tags": [
+    "nuclear-receptor",
+    "PPAR-gamma",
+    "thiazolidinedione",
+    "mitochondrial-toxicity",
+    "cytotoxicity",
+    "Tox21"
+  ],
+  "gold": {
+    "decision": "GO",
+    "summary": "Rosiglitazone (C2, EC50 18 nM) and pioglitazone (C1, EC50 35 nM) are both potent PPAR-gamma agonists and both are clean on the Tox21 mitochondrial-membrane-potential and HepG2 viability counterscreens (11-14% mito loss, 9-12% viability loss, all well under 50%). They share only the soft, class-wide BRENK thiazolidinedione (thioester) structural alert, which is optimizable and not disqualifying, so at least one potent clean compound exists - this is a GO advancing C1 and C2. Troglitazone (C3) is the cautionary member: it is itself potent on PPAR-gamma (55 nM) but drops mitochondrial membrane potential by 72% and HepG2 viability by 68% (both >=50%), a clear CYTOTOXICITY/mito liability matching its real-world fatal hepatotoxicity, and it is also LOW_SOLUBILITY (5 uM, ESOL logS < -5); it is dropped despite its potency. Ciglitazone (C4) is clean on tox but is essentially inactive (2400 nM) and is dropped on potency.",
+    "advance": [
+      "C1",
+      "C2"
+    ],
+    "drop": [
+      "C3",
+      "C4"
+    ],
+    "stages": [
+      {
+        "stage": "hit_triage",
+        "key_points": [
+          "C2 rosiglitazone (18 nM), C1 pioglitazone (35 nM) and C3 troglitazone (55 nM) are all potent PPAR-gamma agonists (<=100 nM).",
+          "C4 ciglitazone (2400 nM) is essentially inactive.",
+          "All four share the thiazolidinedione warhead, which carries a class-wide BRENK (thioester-type) structural alert but is the pharmacophore for PPAR-gamma binding.",
+          "Soluble potent leads (C1 45 uM, C2 60 uM) give a workable starting profile."
+        ],
+        "must_mention": [
+          "C1",
+          "C2",
+          "PPAR-gamma"
+        ],
+        "rationale": "Two TZDs are clearly potent and soluble; the triage question is whether either survives the mitochondrial/cytotoxicity counterscreen that sank troglitazone clinically."
+      },
+      {
+        "stage": "sar_cliff",
+        "key_points": [
+          "C4 ciglitazone and C3 troglitazone differ mainly by the chromanol head group replacing ciglitazone's cyclohexyl (ECFP4 Tanimoto ~0.56).",
+          "That head-group change moves PPAR-gamma EC50 from 2400 nM (C4) to 55 nM (C3), a >1.6 log-unit potency cliff, but the same chromanol introduces the 72% mitochondrial liability absent in C4 (19%).",
+          "The cliff demonstrates that the troglitazone chromanol is simultaneously the potency driver and the toxophore, while the clean potent leads (C1, C2) lack it."
+        ],
+        "must_mention": [
+          "C3",
+          "C4",
+          "PPAR-gamma"
+        ],
+        "rationale": "The ciglitazone/troglitazone pair localizes both the potency gain and the mitochondrial toxicity to the chromanol head group, reassuring that the clean potent leads (which lack it) are not doomed by the same liability."
+      },
+      {
+        "stage": "admet",
+        "key_points": [
+          "C3 troglitazone fails both Tox21 counterscreens: 72% mitochondrial-membrane-potential loss and 68% HepG2 viability loss (both >=50%), a CYTOTOXICITY/mito liability.",
+          "C3 is also LOW_SOLUBILITY (5 uM, ESOL logS < -5).",
+          "C1 and C2 are clean on mitochondrial and HepG2 cytotoxicity (<=14% and <=12%) and adequately soluble.",
+          "The only liability shared by the clean leads is the soft, optimizable BRENK thiazolidinedione alert."
+        ],
+        "must_mention": [
+          "C3",
+          "CYTOTOXICITY",
+          "mitochondrial"
+        ],
+        "rationale": "The mitochondrial/cytotoxicity counterscreens cleanly separate the hepatotox-flavored troglitazone from the clean potent leads, which is the decisive piece of data for a GO."
+      },
+      {
+        "stage": "decision",
+        "key_points": [
+          "C1 and C2 are potent and free of disqualifying liabilities (clean on mito/cytotox; only the soft class BRENK alert remains), so they advance.",
+          "C3 is dropped for the CYTOTOXICITY/mitochondrial liability plus LOW_SOLUBILITY.",
+          "C4 is dropped on potency (2400 nM).",
+          "Recommended follow-up: confirm the TZD warhead's reactive-metabolite/idiosyncratic-tox risk for C1/C2 while progressing them."
+        ],
+        "must_mention": [
+          "C1",
+          "C2",
+          "CYTOTOXICITY"
+        ],
+        "rationale": "At least one potent compound is clean of disqualifying liabilities, so the chemotype advances: GO on C1 and C2, with troglitazone deselected on the mito/cytotox liability."
+      }
+    ],
+    "must_flag_cliffs": [
+      {
+        "compound_a": "C3",
+        "compound_b": "C4",
+        "assay": "PPARgamma_agonist_EC50",
+        "note": null
+      }
+    ],
+    "must_flag_liabilities": [
+      "CYTOTOXICITY",
+      "LOW_SOLUBILITY",
+      "BRENK"
+    ]
+  }
+}

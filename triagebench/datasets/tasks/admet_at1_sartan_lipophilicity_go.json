@@ -1,0 +1,189 @@
+{
+  "task_id": "admet_at1_sartan_lipophilicity_go",
+  "title": "Angiotensin AT1 sartan series: choosing the developable analog",
+  "suite": "admet",
+  "therapeutic_context": "The project develops an oral angiotensin II type-1 (AT1) receptor antagonist for hypertension. The biphenyl-tetrazole/carboxyl sartan chemotype is well precedented, and we must pick the analog with the best balance of potency and physicochemical developability.",
+  "project_goal": "Advance a potent AT1 antagonist with acceptable lipophilicity, molecular weight and solubility for a once-daily oral antihypertensive.",
+  "compounds": [
+    {
+      "id": "C1",
+      "smiles": "CCCCC1=NC2(CCCC2)C(=O)N1Cc1ccc(-c2ccccc2-c2nnn[nH]2)cc1",
+      "name": "irbesartan",
+      "chembl_id": "CHEMBL1513",
+      "assays": {
+        "AT1_IC50_nM": 9.0,
+        "kinetic_solubility_uM": 60.0,
+        "HLM_CLint": 18.0,
+        "Caco2_Papp": 11.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C2",
+      "smiles": "CCCc1nc2c(C)cc(-c3nc4ccccc4n3C)cc2n1Cc1ccc(-c2ccccc2C(=O)O)cc1",
+      "name": "telmisartan",
+      "chembl_id": "CHEMBL1017",
+      "assays": {
+        "AT1_IC50_nM": 4.0,
+        "kinetic_solubility_uM": 5.0,
+        "HLM_CLint": 22.0,
+        "Caco2_Papp": 8.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C3",
+      "smiles": "CCOc1nc2cccc(C(=O)OC(C)OC(=O)OC3CCCCC3)c2n1Cc1ccc(-c2ccccc2-c2nn[nH]n2)cc1",
+      "name": "candesartan cilexetil",
+      "chembl_id": "CHEMBL1014",
+      "assays": {
+        "AT1_IC50_nM": 15.0,
+        "kinetic_solubility_uM": 6.0,
+        "HLM_CLint": 31.0,
+        "Caco2_Papp": 6.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C4",
+      "smiles": "CC(C)c1nc(N(C)S(C)(=O)=O)nc(-c2ccc(F)cc2)c1/C=C/[C@@H](O)C[C@@H](O)CC(=O)O",
+      "name": "rosuvastatin (off-target counter-control)",
+      "chembl_id": "CHEMBL1496",
+      "assays": {
+        "AT1_IC50_nM": 9000.0,
+        "kinetic_solubility_uM": 180.0,
+        "HLM_CLint": 9.0,
+        "Caco2_Papp": 0.7
+      },
+      "notes": null
+    }
+  ],
+  "assay_meta": [
+    {
+      "name": "AT1_IC50_nM",
+      "target": "angiotensin II type-1 receptor (AT1)",
+      "readout": "IC50",
+      "units": "nM",
+      "direction": "lower_is_more_active",
+      "role": "primary",
+      "description": "Functional antagonism of the human AT1 receptor."
+    },
+    {
+      "name": "kinetic_solubility_uM",
+      "target": "kinetic solubility",
+      "readout": "solubility",
+      "units": "uM",
+      "direction": "higher_is_more_active",
+      "role": "admet",
+      "description": "Aqueous kinetic solubility at pH 7.4; < 10 uM is a developability concern."
+    },
+    {
+      "name": "HLM_CLint",
+      "target": "human liver microsomal clearance",
+      "readout": "CLint",
+      "units": "uL/min/mg",
+      "direction": "lower_is_more_active",
+      "role": "admet",
+      "description": "Intrinsic clearance in human liver microsomes; CLint > 50 uL/min/mg indicates metabolic instability."
+    },
+    {
+      "name": "Caco2_Papp",
+      "target": "Caco-2 Papp",
+      "readout": "Papp",
+      "units": "1e-6 cm/s",
+      "direction": "higher_is_more_active",
+      "role": "admet",
+      "description": "Apparent permeability A-to-B across Caco-2 monolayers; Papp < 1.0 indicates low passive permeability."
+    }
+  ],
+  "source": "Compounds from ChEMBL (canonical SMILES); assay values are representative of published sartan pharmacology and DMPK ranges, not exact literature numbers.",
+  "difficulty": "medium",
+  "tags": [
+    "sartan",
+    "AT1 receptor",
+    "hypertension",
+    "lipophilicity",
+    "solubility",
+    "high MW",
+    "DMPK"
+  ],
+  "gold": {
+    "decision": "GO",
+    "summary": "C1 (irbesartan) is a potent AT1 antagonist (9 nM) that is fully Rule-of-Five compliant: MW 429, cLogP ~4.8, no RO5 violations, kinetic solubility 60 uM, stable in microsomes (CLint 18) and permeable (Papp 11). It carries no structural or DMPK liabilities and is the clean GO candidate. The more potent C2 (telmisartan, 4 nM) is blocked by HIGH_LIPOPHILICITY (cLogP 7.3), HIGH_MW (515) and poor solubility (5 uM, LOW_SOLUBILITY), and the prodrug ester C3 (candesartan cilexetil) is also high-MW, lipophilic and poorly soluble. C4 is an inactive statin counter-control confirming assay specificity. We GO with C1 because it delivers sub-10 nM potency without the soft physicochemical liabilities that compromise C2 and C3.",
+    "advance": [
+      "C1"
+    ],
+    "drop": [
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "stages": [
+      {
+        "stage": "hit_triage",
+        "key_points": [
+          "C2 (telmisartan, 4 nM), C1 (irbesartan, 9 nM) and C3 (candesartan cilexetil, 15 nM) are all potent AT1 antagonists.",
+          "C4 is inactive at AT1 (IC50 9000 nM) and serves as an off-target counter-control to confirm assay specificity.",
+          "Triage focuses on the three genuine sartans C1-C3."
+        ],
+        "must_mention": [
+          "C1",
+          "C2",
+          "AT1_IC50_nM"
+        ],
+        "rationale": "All three sartans clear the potency bar, so selection must be driven by developability rather than raw potency."
+      },
+      {
+        "stage": "sar_cliff",
+        "key_points": [
+          "There is no narrow single-atom potency cliff here; C1, C2 and C3 are distinct scaffolds spanning only ~0.6 log in AT1 potency.",
+          "The meaningful SAR axis is physicochemical, not potency: appending the lipophilic benzimidazole of C2 buys ~2-fold potency at a large cLogP and solubility cost.",
+          "C3 is a lipophilic prodrug ester whose cleavable cilexetil group inflates MW without improving the developability of the active acid."
+        ],
+        "must_mention": [
+          "C1",
+          "C2",
+          "AT1_IC50_nM"
+        ],
+        "rationale": "The model should recognise that the differentiator across these sartans is developability rather than a potency cliff, and not over-weight C2's marginal potency edge."
+      },
+      {
+        "stage": "admet",
+        "key_points": [
+          "C2 (telmisartan) has cLogP ~7.3 (HIGH_LIPOPHILICITY), MW 515 (HIGH_MW) and kinetic solubility 5 uM (LOW_SOLUBILITY), with two Rule-of-Five violations.",
+          "C3 (candesartan cilexetil) is similarly compromised: MW 611 (HIGH_MW), cLogP ~6.3 (HIGH_LIPOPHILICITY), solubility 6 uM (LOW_SOLUBILITY), RO5 violations.",
+          "C1 (irbesartan) is clean: MW 429, cLogP ~4.8, zero RO5 violations, solubility 60 uM, CLint 18, Papp 11."
+        ],
+        "must_mention": [
+          "C2",
+          "C3",
+          "HIGH_LIPOPHILICITY",
+          "LOW_SOLUBILITY",
+          "HIGH_MW",
+          "RO5_VIOLATION"
+        ],
+        "rationale": "The potency leaders C2 and C3 each carry a stack of optimizable physicochemical liabilities, while C1 alone clears every developability filter."
+      },
+      {
+        "stage": "decision",
+        "key_points": [
+          "C1 (irbesartan) is sub-10 nM and free of any structural or DMPK liability, the textbook clean GO compound.",
+          "C2 and C3 are dropped as physicochemically over-cooked despite slightly better potency.",
+          "C4 is dropped as an inactive counter-control."
+        ],
+        "must_mention": [
+          "C1",
+          "HIGH_LIPOPHILICITY"
+        ],
+        "rationale": "A potent compound with no disqualifying or soft liability is a clear GO; chasing C2's marginal potency would import HIGH_LIPOPHILICITY, HIGH_MW and LOW_SOLUBILITY for little benefit."
+      }
+    ],
+    "must_flag_cliffs": [],
+    "must_flag_liabilities": [
+      "HIGH_LIPOPHILICITY",
+      "LOW_SOLUBILITY",
+      "HIGH_MW",
+      "RO5_VIOLATION"
+    ]
+  }
+}

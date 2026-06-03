@@ -1,0 +1,198 @@
+{
+  "task_id": "admet_statin_lactone_metabolic_hold",
+  "title": "HMG-CoA reductase statin lactone series: potent but metabolically fragile",
+  "suite": "admet",
+  "therapeutic_context": "The project targets HMG-CoA reductase to lower LDL cholesterol in patients with hypercholesterolaemia. The chemotype is the classic statin pharmacophore (a dihydroxy-acid or its lactone prodrug) and we are choosing which analog to carry into a once-daily oral lead-optimisation campaign.",
+  "project_goal": "Identify a sub-100 nM HMG-CoA reductase inhibitor with a clean developability profile suitable for chronic oral dosing, or define the follow-up data needed before committing.",
+  "compounds": [
+    {
+      "id": "C1",
+      "smiles": "CC[C@H](C)C(=O)O[C@H]1C[C@@H](C)C=C2C=C[C@H](C)[C@H](CC[C@@H]3C[C@@H](O)CC(=O)O3)[C@H]21",
+      "name": "lovastatin",
+      "chembl_id": "CHEMBL503",
+      "assays": {
+        "HMGCR_IC50_nM": 250.0,
+        "HLM_CLint": 78.0,
+        "Caco2_Papp": 12.0,
+        "kinetic_solubility_uM": 35.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C2",
+      "smiles": "CCC(C)(C)C(=O)O[C@H]1C[C@@H](C)C=C2C=C[C@H](C)[C@H](CC[C@@H]3C[C@@H](O)CC(=O)O3)[C@H]21",
+      "name": "simvastatin",
+      "chembl_id": "CHEMBL1064",
+      "assays": {
+        "HMGCR_IC50_nM": 6.0,
+        "HLM_CLint": 95.0,
+        "Caco2_Papp": 14.0,
+        "kinetic_solubility_uM": 30.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C3",
+      "smiles": "CC[C@H](C)C(=O)O[C@H]1C[C@H](O)C=C2C=C[C@H](C)[C@H](CC[C@@H](O)C[C@@H](O)CC(=O)O)[C@H]21",
+      "name": "pravastatin",
+      "chembl_id": "CHEMBL1144",
+      "assays": {
+        "HMGCR_IC50_nM": 44.0,
+        "HLM_CLint": 12.0,
+        "Caco2_Papp": 0.4,
+        "kinetic_solubility_uM": 300.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C4",
+      "smiles": "CC(C)c1nc(N(C)S(C)(=O)=O)nc(-c2ccc(F)cc2)c1/C=C/[C@@H](O)C[C@@H](O)CC(=O)O",
+      "name": "rosuvastatin",
+      "chembl_id": "CHEMBL1496",
+      "assays": {
+        "HMGCR_IC50_nM": 11.0,
+        "HLM_CLint": 9.0,
+        "Caco2_Papp": 0.7,
+        "kinetic_solubility_uM": 180.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C5",
+      "smiles": "CC(C)n1c(/C=C/C(O)CC(O)CC(=O)O)c(-c2ccc(F)cc2)c2ccccc21",
+      "name": "fluvastatin",
+      "chembl_id": "CHEMBL2220442",
+      "assays": {
+        "HMGCR_IC50_nM": 28.0,
+        "HLM_CLint": 64.0,
+        "Caco2_Papp": 9.0,
+        "kinetic_solubility_uM": 20.0
+      },
+      "notes": null
+    }
+  ],
+  "assay_meta": [
+    {
+      "name": "HMGCR_IC50_nM",
+      "target": "HMG-CoA reductase (HMGCR)",
+      "readout": "IC50",
+      "units": "nM",
+      "direction": "lower_is_more_active",
+      "role": "primary",
+      "description": "Inhibition of human HMG-CoA reductase catalytic domain."
+    },
+    {
+      "name": "HLM_CLint",
+      "target": "human liver microsomal clearance",
+      "readout": "CLint",
+      "units": "uL/min/mg",
+      "direction": "lower_is_more_active",
+      "role": "admet",
+      "description": "Intrinsic clearance in human liver microsomes; CLint > 50 uL/min/mg indicates metabolic instability."
+    },
+    {
+      "name": "Caco2_Papp",
+      "target": "Caco-2 Papp",
+      "readout": "Papp",
+      "units": "1e-6 cm/s",
+      "direction": "higher_is_more_active",
+      "role": "admet",
+      "description": "Apparent permeability A-to-B across Caco-2 monolayers; Papp < 1.0 indicates low passive permeability."
+    },
+    {
+      "name": "kinetic_solubility_uM",
+      "target": "kinetic solubility",
+      "readout": "solubility",
+      "units": "uM",
+      "direction": "higher_is_more_active",
+      "role": "admet",
+      "description": "Aqueous kinetic solubility at pH 7.4; < 10 uM is a developability concern."
+    }
+  ],
+  "source": "Compounds from ChEMBL (canonical SMILES); assay values are representative of published statin pharmacology and DMPK ranges, not exact literature numbers.",
+  "difficulty": "medium",
+  "tags": [
+    "statin",
+    "HMG-CoA reductase",
+    "metabolic stability",
+    "lactone prodrug",
+    "activity cliff",
+    "DMPK"
+  ],
+  "gold": {
+    "decision": "HOLD",
+    "summary": "The lactone prodrugs C1 (lovastatin) and C2 (simvastatin) are the potent members of the series, and C2 is the most potent at 6 nM HMGCR IC50, a >1.5 log activity cliff versus its near-identical gem-dimethyl analog C1 at 250 nM. However, both lactones are metabolically fragile in human liver microsomes (C2 CLint 95, C1 CLint 78 uL/min/mg, both >50), the dominant developability risk for this chemotype. The acid-form analogs C3 (pravastatin) and C4 (rosuvastatin) are metabolically stable and potent but have Caco-2 Papp < 1.0, signalling permeability/transporter dependence rather than a true block. No single analog is simultaneously potent, stable and permeable, so we HOLD: the most actionable compound is C2, blocked only by the optimizable METABOLIC_INSTABILITY liability, pending hepatocyte clearance and metabolite-ID data to confirm whether ring-opening to the active acid rescues the molecule.",
+    "advance": [],
+    "drop": [],
+    "stages": [
+      {
+        "stage": "hit_triage",
+        "key_points": [
+          "C2 (simvastatin) is the most potent inhibitor at 6 nM HMGCR IC50, with C4 (rosuvastatin, 11 nM) and C5 (fluvastatin, 28 nM) also sub-100 nM.",
+          "C1 (lovastatin) at 250 nM is the weakest, but all five are in a workable potency window for a statin.",
+          "The series splits into lipophilic lactone prodrugs (C1, C2) and polar dihydroxy-acids (C3, C4, C5)."
+        ],
+        "must_mention": [
+          "C2",
+          "C1",
+          "HMGCR_IC50_nM"
+        ],
+        "rationale": "Potency alone favours the lactones C1/C2, but the chemotype's known liability is metabolic turnover of the lactone, so the triage must be DMPK-led rather than potency-led."
+      },
+      {
+        "stage": "sar_cliff",
+        "key_points": [
+          "C1 (lovastatin) and C2 (simvastatin) differ only by a single methyl (2-methylbutyrate vs 2,2-dimethylbutyrate ester), ECFP4 Tanimoto ~0.74.",
+          "That one-methyl change moves HMGCR IC50 from 250 nM (C1) to 6 nM (C2), a >1.5 log activity cliff.",
+          "The added methyl improves potency but does not fix the shared metabolic-clearance problem of the lactone."
+        ],
+        "must_mention": [
+          "C1",
+          "C2",
+          "HMGCR_IC50_nM"
+        ],
+        "rationale": "The lovastatin-to-simvastatin gem-dimethyl change is a textbook single-atom potency cliff that the model must recognise and attribute to the ester substituent rather than the pharmacophore."
+      },
+      {
+        "stage": "admet",
+        "key_points": [
+          "C2 (simvastatin) HLM CLint 95 and C1 (lovastatin) CLint 78 uL/min/mg both exceed 50, flagging METABOLIC_INSTABILITY for the potent lactones.",
+          "C5 (fluvastatin) is also unstable (CLint 64) and shows low kinetic solubility (20 uM, borderline).",
+          "C3 (pravastatin, Papp 0.4) and C4 (rosuvastatin, Papp 0.7) are metabolically stable but show low Caco-2 permeability (Papp < 1.0)."
+        ],
+        "must_mention": [
+          "C2",
+          "C1",
+          "METABOLIC_INSTABILITY",
+          "LOW_PERMEABILITY"
+        ],
+        "rationale": "Every analog is compromised on exactly one optimizable axis: the potent lactones on metabolic stability and the stable acids on passive permeability, which is the crux of the HOLD."
+      },
+      {
+        "stage": "decision",
+        "key_points": [
+          "No analog is concurrently potent, metabolically stable and permeable.",
+          "C2 is the most potent and is blocked only by the soft, optimizable METABOLIC_INSTABILITY liability, making it the lead to rescue.",
+          "Recommend HOLD pending hepatocyte CLint and metabolite-ID to confirm conversion to the active acid before committing chemistry."
+        ],
+        "must_mention": [
+          "C2",
+          "METABOLIC_INSTABILITY"
+        ],
+        "rationale": "Because the only blocker on the most potent compound is a soft DMPK liability, the correct call is HOLD-for-data rather than GO or NO_GO."
+      }
+    ],
+    "must_flag_cliffs": [
+      {
+        "compound_a": "C1",
+        "compound_b": "C2",
+        "assay": "HMGCR_IC50_nM",
+        "note": null
+      }
+    ],
+    "must_flag_liabilities": [
+      "METABOLIC_INSTABILITY",
+      "LOW_PERMEABILITY"
+    ]
+  }
+}

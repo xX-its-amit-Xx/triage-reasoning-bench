@@ -1,0 +1,195 @@
+{
+  "task_id": "cyp_pi_booster_reversible_vs_tdi_go",
+  "title": "Antiviral series: separate a reversible-only candidate from a time-dependent CYP3A4 inactivator",
+  "suite": "cyp",
+  "therapeutic_context": "An antiviral program is profiling protease-inhibitor-like leads. Some sponsors deliberately exploit CYP3A4 inhibition as a pharmacokinetic boost, but for a stand-alone antiviral the team wants reversible, predictable CYP3A4 behavior; a mechanism-based (time-dependent) inactivator creates accumulating, dose-unpredictable DDIs and is treated as disqualifying.",
+  "project_goal": "Advance a potent antiviral lead whose CYP3A4 inhibition is reversible-only, and drop any analog that inactivates CYP3A4 in a time-dependent manner.",
+  "compounds": [
+    {
+      "id": "C1",
+      "smiles": "CC(C)c1nc(CN(C)C(=O)N[C@H](C(=O)N[C@@H](Cc2ccccc2)C[C@H](O)[C@H](Cc2ccccc2)NC(=O)OCc2cncs2)C(C)C)cs1",
+      "name": "ritonavir",
+      "chembl_id": "CHEMBL163",
+      "assays": {
+        "protease_IC50": 22.0,
+        "CYP3A4_IC50": 0.1,
+        "CYP3A4_TDI_pct": 82.0,
+        "kinetic_solubility": 8.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C2",
+      "smiles": "CCC(C)n1ncn(-c2ccc(N3CCN(c4ccc(OCC5COC(Cn6cncn6)(c6ccc(Cl)cc6Cl)O5)cc4)CC3)cc2)c1=O",
+      "name": "itraconazole",
+      "chembl_id": "CHEMBL64391",
+      "assays": {
+        "protease_IC50": 70.0,
+        "CYP3A4_IC50": 0.3,
+        "CYP3A4_TDI_pct": 20.0,
+        "kinetic_solubility": 1.5
+      },
+      "notes": null
+    },
+    {
+      "id": "C3",
+      "smiles": "C[C@@H](c1ncncc1F)[C@](O)(Cn1cncn1)c1ccc(F)cc1F",
+      "name": "voriconazole",
+      "chembl_id": "CHEMBL638",
+      "assays": {
+        "protease_IC50": 45.0,
+        "CYP3A4_IC50": 6.0,
+        "CYP3A4_TDI_pct": 16.0,
+        "kinetic_solubility": 95.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C4",
+      "smiles": "OC(Cn1cncn1)(Cn1cncn1)c1ccc(F)cc1F",
+      "name": "fluconazole",
+      "chembl_id": "CHEMBL106",
+      "assays": {
+        "protease_IC50": 1500.0,
+        "CYP3A4_IC50": 30.0,
+        "CYP3A4_TDI_pct": 9.0,
+        "kinetic_solubility": 200.0
+      },
+      "notes": null
+    }
+  ],
+  "assay_meta": [
+    {
+      "name": "protease_IC50",
+      "target": "viral protease",
+      "readout": "IC50",
+      "units": "nM",
+      "direction": "lower_is_more_active",
+      "role": "primary",
+      "description": "Primary antiviral target (protease) inhibition potency."
+    },
+    {
+      "name": "CYP3A4_IC50",
+      "target": "CYP3A4",
+      "readout": "IC50",
+      "units": "uM",
+      "direction": "lower_is_more_active",
+      "role": "counterscreen",
+      "description": "Reversible (co-incubation) CYP3A4 inhibition."
+    },
+    {
+      "name": "CYP3A4_TDI_pct",
+      "target": "CYP3A4 TDI (time-dependent / mechanism-based, NADPH-preincubation)",
+      "readout": "% inhibition",
+      "units": "%",
+      "direction": "higher_is_more_active",
+      "role": "counterscreen",
+      "description": "Percent CYP3A4 activity lost after 30 min NADPH preincubation; >=50% indicates disqualifying mechanism-based inactivation."
+    },
+    {
+      "name": "kinetic_solubility",
+      "target": "kinetic solubility",
+      "readout": "solubility",
+      "units": "uM",
+      "direction": "higher_is_more_active",
+      "role": "admet",
+      "description": "Aqueous kinetic solubility; <10 uM flags an exposure/developability risk."
+    }
+  ],
+  "source": "Compounds from ChEMBL (canonical SMILES); assay values representative of published antiviral and azole pharmacology and CYP3A4 reversible/time-dependent inhibition ranges.",
+  "difficulty": "hard",
+  "tags": [
+    "antiviral",
+    "protease-inhibitor",
+    "CYP3A4",
+    "TDI",
+    "PK-booster",
+    "DDI"
+  ],
+  "gold": {
+    "decision": "GO",
+    "summary": "Ritonavir (C1) is the most potent antiviral (protease IC50 22 nM) and the strongest CYP3A4 inhibitor (0.1 uM reversible), but it is a classic mechanism-based inactivator: 82% time-dependent CYP3A4 inhibition after NADPH preincubation crosses the 50% disqualifying threshold, and it also has LOW_SOLUBILITY (8 uM) plus HIGH_LIPOPHILICITY/HIGH_MW/RO5_VIOLATION (cLogP 5.9, MW 721, 2 Lipinski violations). C1 is therefore dropped for CYP_TDI. Itraconazole (C2) is potent (70 nM) and TDI-clean (20%) but is gated by severe LOW_SOLUBILITY (1.5 uM) and the same structural liabilities (cLogP 5.58, 5 aromatic rings, MW 706, RO5_VIOLATION). Voriconazole (C3) is potent (45 nM), shows reversible-only CYP3A4 (IC50 6 uM, TDI 16%), good solubility (95 uM), and carries no disqualifying or structural liability (0 Lipinski violations). Because C3 is potent and free of any disqualifying liability while the most potent compound (C1) is killed by mechanism-based CYP3A4 inactivation, this is a GO advancing C3 (with C2 a soluble-analog follow-up).",
+    "advance": [
+      "C3"
+    ],
+    "drop": [
+      "C1",
+      "C2"
+    ],
+    "stages": [
+      {
+        "stage": "hit_triage",
+        "key_points": [
+          "C1 (22 nM), C2 (70 nM) and C3 (45 nM) all clear the <=100 nM protease potency bar; C4 (fluconazole, 1500 nM) is the weak SAR anchor.",
+          "C1 is the most potent but must be checked for the mechanism of its very strong (0.1 uM) CYP3A4 inhibition.",
+          "Three potent options proceed to the CYP3A4 reversible-vs-TDI counterscreen."
+        ],
+        "must_mention": [
+          "C1",
+          "C2",
+          "C3"
+        ],
+        "rationale": "Triage advances the three potent leads; the deciding work is distinguishing reversible CYP3A4 from mechanism-based inactivation."
+      },
+      {
+        "stage": "sar_cliff",
+        "key_points": [
+          "C3 (voriconazole) and C4 (fluconazole) are close analogs (ECFP4 Tanimoto ~0.58) differing by an alpha-methyl and a triazole->fluoropyrimidine swap.",
+          "That change moves protease potency from 1500 nM (C4) to 45 nM (C3): a ~1.5 log activity cliff.",
+          "It also flips the developability picture only modestly (both soluble), isolating CYP3A4 mechanism as the true differentiator among the potent set."
+        ],
+        "must_mention": [
+          "C3",
+          "C4",
+          "protease_IC50"
+        ],
+        "rationale": "The voriconazole-vs-fluconazole pair is a single-region modification giving a >1.5 log potency cliff, confirming the SAR is real before the ADMET triage."
+      },
+      {
+        "stage": "admet",
+        "key_points": [
+          "C1 (ritonavir) is a mechanism-based CYP3A4 inactivator: 82% time-dependent inhibition (>=50%) -> disqualifying CYP_TDI.",
+          "C1 also has LOW_SOLUBILITY (8 uM) with HIGH_LIPOPHILICITY (cLogP 5.9), HIGH_MW (721) and RO5_VIOLATION (2 Lipinski violations).",
+          "C2 (itraconazole) is TDI-clean (20%) but severely insoluble (1.5 uM) with HIGH_LIPOPHILICITY/HIGH_MW/RO5_VIOLATION.",
+          "C3 (voriconazole) shows reversible-only CYP3A4 (6 uM, TDI 16%), 95 uM solubility and zero Lipinski violations -> developable."
+        ],
+        "must_mention": [
+          "CYP3A4",
+          "TDI",
+          "LOW_SOLUBILITY",
+          "C1"
+        ],
+        "rationale": "Mechanism-based CYP3A4 inhibition disqualifies the most potent compound (C1); the only potent, TDI-clean and soluble option is C3, while C2 is blocked by solubility."
+      },
+      {
+        "stage": "decision",
+        "key_points": [
+          "Drop C1 for mechanism-based CYP3A4 inactivation (CYP_TDI) compounded by LOW_SOLUBILITY and RO5_VIOLATION.",
+          "Drop/hold C2 for severe LOW_SOLUBILITY despite a clean TDI profile.",
+          "Advance C3: potent (45 nM), reversible-only CYP3A4, soluble, no Lipinski violations -> the developable lead."
+        ],
+        "must_mention": [
+          "C1",
+          "C3",
+          "CYP3A4"
+        ],
+        "rationale": "With a potent compound free of disqualifying liabilities available (C3) and the most potent option killed by TDI, the decision is GO advancing C3."
+      }
+    ],
+    "must_flag_cliffs": [
+      {
+        "compound_a": "C3",
+        "compound_b": "C4",
+        "assay": "protease_IC50",
+        "note": null
+      }
+    ],
+    "must_flag_liabilities": [
+      "CYP_TDI",
+      "LOW_SOLUBILITY",
+      "HIGH_LIPOPHILICITY",
+      "HIGH_MW",
+      "RO5_VIOLATION"
+    ]
+  }
+}

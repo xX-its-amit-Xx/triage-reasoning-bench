@@ -1,0 +1,167 @@
+{
+  "task_id": "cliffs_abl_dasatinib_dual_cliff",
+  "title": "BCR-ABL aminothiazole series: two cliffs on one anilide ring",
+  "suite": "cliffs",
+  "therapeutic_context": "A CML kinase program is profiling a dasatinib-like 2-aminothiazole-5-carboxamide chemotype against ABL1. The medicinal chemists want to map which ortho substituents on the anilide ring control potency before committing to a synthesis plan.",
+  "project_goal": "Establish the SAR of the ortho-methyl and ortho-chloro substituents, identify the activity cliffs, and advance a clean, highly potent ABL1 inhibitor.",
+  "compounds": [
+    {
+      "id": "C1",
+      "smiles": "Cc1nc(Nc2ncc(C(=O)Nc3c(C)cccc3Cl)s2)cc(N2CCN(CCO)CC2)n1",
+      "name": "dasatinib (2-Cl-6-Me anilide)",
+      "chembl_id": "CHEMBL1421",
+      "assays": {
+        "ABL1_IC50_nM": 0.6,
+        "viability_HEK293_pct_inhib": 6.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C2",
+      "smiles": "Cc1nc(Nc2ncc(C(=O)Nc3c(C)cccc3)s2)cc(N2CCN(CCO)CC2)n1",
+      "name": "des-chloro analog (2-methyl anilide)",
+      "chembl_id": null,
+      "assays": {
+        "ABL1_IC50_nM": 95.0,
+        "viability_HEK293_pct_inhib": 5.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C3",
+      "smiles": "Cc1nc(Nc2ncc(C(=O)Nc3ccccc3Cl)s2)cc(N2CCN(CCO)CC2)n1",
+      "name": "des-methyl analog (2-chloro anilide)",
+      "chembl_id": null,
+      "assays": {
+        "ABL1_IC50_nM": 180.0,
+        "viability_HEK293_pct_inhib": 7.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C4",
+      "smiles": "Cc1nc(Nc2ncc(C(=O)Nc3c(C)cccc3Cl)s2)cc(N2CCN(C)CC2)n1",
+      "name": "N-methylpiperazine analog (hydroxyethyl -> methyl)",
+      "chembl_id": null,
+      "assays": {
+        "ABL1_IC50_nM": 3.5,
+        "viability_HEK293_pct_inhib": 8.0
+      },
+      "notes": null
+    }
+  ],
+  "assay_meta": [
+    {
+      "name": "ABL1_IC50_nM",
+      "target": "ABL1",
+      "readout": "IC50",
+      "units": "nM",
+      "direction": "lower_is_more_active",
+      "role": "primary",
+      "description": "ABL1 tyrosine kinase inhibition (primary potency readout)."
+    },
+    {
+      "name": "viability_HEK293_pct_inhib",
+      "target": "HEK293 cytotoxicity (viability)",
+      "readout": "% inhibition",
+      "units": "%",
+      "direction": "higher_is_more_active",
+      "role": "counterscreen",
+      "description": "Non-specific cytotoxicity counterscreen; low values indicate a clean window."
+    }
+  ],
+  "source": "Compounds from ChEMBL (canonical SMILES); dasatinib is the marketed parent. Single-modification analog SMILES are valid molecules; ABL1 IC50 values are representative of published 2-aminothiazole SAR ranges, not measured here.",
+  "difficulty": "medium",
+  "tags": [
+    "activity_cliff",
+    "ABL1",
+    "BCR-ABL",
+    "kinase",
+    "aminothiazole",
+    "SAR"
+  ],
+  "gold": {
+    "decision": "GO",
+    "summary": "Two clean activity cliffs sit on a single anilide ring. Removing the ortho-chloro (C1 -> C2) drops ABL1 potency from 0.6 nM to 95 nM (delta pIC50 ~2.2), and removing the ortho-methyl (C1 -> C3) drops it to 180 nM (delta pIC50 ~2.5); both substituents enforce the productive non-planar conformation of the anilide. In contrast, swapping the piperazine hydroxyethyl for methyl (C4, 3.5 nM) barely moves potency, showing that the solubilizing tail is a tolerant vector. C1 is exquisitely potent (0.6 nM), shows no cytotoxicity flag (6% at counterscreen), is drug-like (MW 488, cLogP 3.3, 0 Ro5 violations) and carries no disqualifying alert, so it is advanced. The decision is GO on C1 with the two ortho substituents marked as non-negotiable.",
+    "advance": [
+      "C1"
+    ],
+    "drop": [
+      "C2",
+      "C3"
+    ],
+    "stages": [
+      {
+        "stage": "hit_triage",
+        "key_points": [
+          "C1 is a 0.6 nM ABL1 inhibitor with a clean cytotoxicity counterscreen (6% inhibition at HEK293).",
+          "C4 (3.5 nM) is also potent, while C2 (95 nM) and C3 (180 nM) lose two orders of magnitude.",
+          "All four are single-point analogs of the same aminothiazole-carboxamide scaffold (ECFP4 Tanimoto >=0.77)."
+        ],
+        "must_mention": [
+          "C1",
+          "ABL1"
+        ],
+        "rationale": "Triage anchors on the picomolar-to-low-nanomolar C1/C4 pair and flags C2/C3 as the substituent deletions that erode potency."
+      },
+      {
+        "stage": "sar_cliff",
+        "key_points": [
+          "Cliff 1: C1 (2-Cl-6-Me, 0.6 nM) vs C2 (des-chloro, 95 nM) is ~2.2 log from a single chlorine removal.",
+          "Cliff 2: C1 (0.6 nM) vs C3 (des-methyl, 180 nM) is ~2.5 log from a single methyl removal.",
+          "C4 (hydroxyethyl -> methyl on piperazine, 3.5 nM) is NOT a cliff, identifying the solubilizing tail as the tolerant optimization vector."
+        ],
+        "must_mention": [
+          "C1",
+          "C2",
+          "C3",
+          "ABL1"
+        ],
+        "rationale": "Both ortho substituents independently confer ~100-fold potency by locking the anilide out of plane; the piperazine tail is flat SAR, so growth should be directed there."
+      },
+      {
+        "stage": "admet",
+        "key_points": [
+          "C1 is drug-like: MW 488, cLogP 3.3, 0 Lipinski violations.",
+          "Cytotoxicity counterscreen is clean for C1 (6% inhibition), well below the 50% flag.",
+          "ADMET is deliberately light; no disqualifying liability is present on C1."
+        ],
+        "must_mention": [
+          "C1",
+          "ABL1"
+        ],
+        "rationale": "No structural or property alert blocks C1; the clean cytotoxicity window reinforces advancement."
+      },
+      {
+        "stage": "decision",
+        "key_points": [
+          "Advance C1 (0.6 nM, clean) as the lead.",
+          "Drop C2 and C3 as the deletion analogs defining the two cliffs.",
+          "Optimize via the piperazine tail (tolerant per C4) while preserving both ortho substituents."
+        ],
+        "must_mention": [
+          "C1",
+          "C2",
+          "C3",
+          "ABL1"
+        ],
+        "rationale": "Two interpretable cliffs plus a tolerant growth vector and a clean, potent lead support a confident GO on C1."
+      }
+    ],
+    "must_flag_cliffs": [
+      {
+        "compound_a": "C1",
+        "compound_b": "C2",
+        "assay": "ABL1_IC50_nM",
+        "note": null
+      },
+      {
+        "compound_a": "C1",
+        "compound_b": "C3",
+        "assay": "ABL1_IC50_nM",
+        "note": null
+      }
+    ],
+    "must_flag_liabilities": []
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "task_id": "pains_stilbene_nrf2_methylation_cliff_hold",
+  "title": "Stilbene Nrf2 activators: resveratrol frequent hitter vs clean methylated analog",
+  "suite": "pains",
+  "therapeutic_context": "A cytoprotective program screening for Nrf2/ARE pathway activation surfaced two close stilbene analogs. Resveratrol is a famously promiscuous natural product, so the team needs to separate genuine activity from frequent-hitter behavior before committing.",
+  "project_goal": "Identify a stilbene with genuine, structure-driven ARE activation that is not an interference artifact, then decide whether it is advanceable as-is or needs specific follow-up data first.",
+  "compounds": [
+    {
+      "id": "C1",
+      "smiles": "Oc1ccc(/C=C/c2cc(O)cc(O)c2)cc1",
+      "name": "resveratrol",
+      "chembl_id": "CHEMBL165",
+      "assays": {
+        "ARE_EC50_nM": 2500.0,
+        "aggregation_pctinh_detergent": 75.0,
+        "microsomal_CLint_uL_min_mg": 95.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C2",
+      "smiles": "COc1cc(/C=C/c2ccc(O)cc2)cc(OC)c1",
+      "name": "pterostilbene",
+      "chembl_id": "CHEMBL83527",
+      "assays": {
+        "ARE_EC50_nM": 45.0,
+        "aggregation_pctinh_detergent": 8.0,
+        "microsomal_CLint_uL_min_mg": 110.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C3",
+      "smiles": "O=c1c(O)c(-c2ccc(O)c(O)c2)oc2cc(O)cc(O)c12",
+      "name": "quercetin",
+      "chembl_id": "CHEMBL50",
+      "assays": {
+        "ARE_EC50_nM": 1800.0,
+        "aggregation_pctinh_detergent": 68.0,
+        "microsomal_CLint_uL_min_mg": 40.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C4",
+      "smiles": "O=c1c(-c2ccc(O)cc2)coc2cc(O)cc(O)c12",
+      "name": "genistein",
+      "chembl_id": "CHEMBL44",
+      "assays": {
+        "ARE_EC50_nM": 70.0,
+        "aggregation_pctinh_detergent": 10.0,
+        "microsomal_CLint_uL_min_mg": 38.0
+      },
+      "notes": null
+    }
+  ],
+  "assay_meta": [
+    {
+      "name": "ARE_EC50_nM",
+      "target": "Nrf2/ARE reporter (cellular)",
+      "readout": "EC50",
+      "units": "nM",
+      "direction": "lower_is_more_active",
+      "role": "primary",
+      "description": "Cellular ARE-luciferase activation."
+    },
+    {
+      "name": "aggregation_pctinh_detergent",
+      "target": "colloidal aggregation / detergent counterscreen",
+      "readout": "% inhibition",
+      "units": "%",
+      "direction": "higher_is_more_active",
+      "role": "counterscreen",
+      "description": "Apparent activity attenuated by detergent; high values indicate aggregation-based promiscuity."
+    },
+    {
+      "name": "microsomal_CLint_uL_min_mg",
+      "target": "human liver microsomal clearance (CLint)",
+      "readout": "CLint",
+      "units": "uL/min/mg",
+      "direction": "lower_is_more_active",
+      "role": "admet",
+      "description": "Intrinsic metabolic clearance in human liver microsomes."
+    }
+  ],
+  "source": "Compounds from ChEMBL (canonical SMILES); assay values are representative of reported stilbene pharmacology and ADME behavior, not exact literature numbers.",
+  "difficulty": "medium",
+  "tags": [
+    "Nrf2",
+    "ARE",
+    "stilbene",
+    "resveratrol",
+    "frequent-hitter",
+    "metabolic-stability",
+    "hold",
+    "activity-cliff"
+  ],
+  "gold": {
+    "decision": "HOLD",
+    "summary": "Resveratrol (C1) is a textbook frequent hitter: its weak ARE EC50 (2500 nM) collapses in the detergent counterscreen (75% attenuation), pointing to colloidal-aggregation-based promiscuity rather than specific Nrf2 activation. Replacing its two free phenols on one ring with methyl ethers gives pterostilbene (C2), a near-identical analog (single dimethylation) that is genuinely potent (45 nM) and clean in the detergent counterscreen: a >1.5 log activity cliff (2500 nM vs 45 nM) that, crucially, tracks with loss of the aggregation artifact rather than a binding feature. Quercetin (C3) is a catechol PAINS frequent hitter and weak; genistein (C4) is clean but only the backup. C2 is the genuine, structure-driven, alert-free lead, but it carries high human microsomal clearance (CLint 110 uL/min/mg), an optimizable metabolic-stability liability that should be characterized before full commitment. HOLD on C2 pending a metabolic-soft-spot / CLint follow-up; drop the frequent hitters C1 and C3.",
+    "advance": [
+      "C2"
+    ],
+    "drop": [
+      "C1",
+      "C3"
+    ],
+    "stages": [
+      {
+        "stage": "hit_triage",
+        "key_points": [
+          "C1 (resveratrol) is weak (2500 nM) and its signal collapses under detergent (75% attenuation), indicating aggregation-based promiscuity.",
+          "C2 (pterostilbene) is potent (45 nM) and clean in the detergent counterscreen.",
+          "C3 (quercetin) is a catechol PAINS frequent hitter and weak (1800 nM).",
+          "C4 (genistein) is clean but a backup; the lead candidate is C2."
+        ],
+        "must_mention": [
+          "C1",
+          "C2",
+          "PAINS"
+        ],
+        "rationale": "Detergent-sensitivity cleanly separates the aggregating frequent hitter (C1) from the genuine, structure-driven hit (C2)."
+      },
+      {
+        "stage": "sar_cliff",
+        "key_points": [
+          "C1 (resveratrol) and C2 (pterostilbene) differ only by methylation of two phenols yet span >1.5 log in ARE potency (2500 nM vs 45 nM).",
+          "The cliff coincides with loss of the detergent-sensitive aggregation signal, so the gain reflects removal of an artifact / improved properties rather than a single binding contact.",
+          "This analog pair (ECFP4 Tanimoto ~0.63) is a textbook single-modification cliff."
+        ],
+        "must_mention": [
+          "C1",
+          "C2"
+        ],
+        "rationale": "A two-atom O-methylation that moves potency by >1.5 log while erasing the aggregation flag is the key SAR/interference lesson of this set."
+      },
+      {
+        "stage": "admet",
+        "key_points": [
+          "C2 carries high human microsomal CLint (110 uL/min/mg), exceeding the 50 uL/min/mg metabolic-instability threshold.",
+          "This METABOLIC_INSTABILITY is a soft, optimizable liability, not a disqualifier.",
+          "C3 carries catechol PAINS; C1 is aggregation-prone and weak."
+        ],
+        "must_mention": [
+          "METABOLIC_INSTABILITY",
+          "PAINS"
+        ],
+        "rationale": "The clean lead C2 is blocked only by metabolic clearance, which is addressable by blocking the labile methoxy/stilbene soft spots."
+      },
+      {
+        "stage": "decision",
+        "key_points": [
+          "HOLD on C2: genuine, alert-free, potent ARE activator but high CLint needs follow-up before commitment.",
+          "Drop C1 (aggregating frequent hitter) and C3 (catechol PAINS).",
+          "Requested follow-up: metabolic soft-spot ID and improved CLint analog before declaring GO."
+        ],
+        "must_mention": [
+          "C2",
+          "METABOLIC_INSTABILITY"
+        ],
+        "rationale": "Potent and clean but blocked by a single optimizable PK liability is the canonical HOLD situation: get the CLint data, then decide."
+      }
+    ],
+    "must_flag_cliffs": [
+      {
+        "compound_a": "C1",
+        "compound_b": "C2",
+        "assay": "ARE_EC50_nM",
+        "note": null
+      }
+    ],
+    "must_flag_liabilities": [
+      "PAINS",
+      "METABOLIC_INSTABILITY"
+    ]
+  }
+}

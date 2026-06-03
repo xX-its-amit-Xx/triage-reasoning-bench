@@ -1,0 +1,187 @@
+{
+  "task_id": "pains_nfkb_all_frequent_hitters_nogo",
+  "title": "NF-kB / anti-inflammatory screen where every potent hit is a frequent hitter",
+  "suite": "pains",
+  "therapeutic_context": "An NF-kB-driven cytokine reporter screen for an anti-inflammatory program returned a cluster of natural-product hits with attractive low-micromolar to nanomolar activity. Before committing chemistry resources, the hits must be triaged for assay-interference liabilities.",
+  "project_goal": "Decide whether this hit cluster represents a real, advanceable chemical series or a collection of pan-assay frequent hitters that should not anchor a program.",
+  "compounds": [
+    {
+      "id": "C1",
+      "smiles": "COc1cc(/C=C/C(=O)CC(=O)/C=C/c2ccc(O)c(OC)c2)ccc1O",
+      "name": "curcumin",
+      "chembl_id": "CHEMBL140",
+      "assays": {
+        "NFkB_IC50_nM": 60.0,
+        "redox_pctinh_DTT": 85.0,
+        "kinetic_solubility_uM": 8.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C2",
+      "smiles": "O=c1c(O)c(-c2ccc(O)c(O)c2)oc2cc(O)cc(O)c12",
+      "name": "quercetin",
+      "chembl_id": "CHEMBL50",
+      "assays": {
+        "NFkB_IC50_nM": 90.0,
+        "redox_pctinh_DTT": 78.0,
+        "kinetic_solubility_uM": 25.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C3",
+      "smiles": "C[C@H](Cc1ccc(O)c(O)c1)[C@@H](C)Cc1ccc(O)c(O)c1",
+      "name": "nordihydroguaiaretic acid (masoprocol)",
+      "chembl_id": "CHEMBL313972",
+      "assays": {
+        "NFkB_IC50_nM": 75.0,
+        "redox_pctinh_DTT": 82.0,
+        "kinetic_solubility_uM": 18.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C4",
+      "smiles": "O=c1c(-c2ccc(O)cc2)coc2cc(O)cc(O)c12",
+      "name": "genistein",
+      "chembl_id": "CHEMBL44",
+      "assays": {
+        "NFkB_IC50_nM": 4200.0,
+        "redox_pctinh_DTT": 12.0,
+        "kinetic_solubility_uM": 35.0
+      },
+      "notes": null
+    },
+    {
+      "id": "C5",
+      "smiles": "Oc1ccc(/C=C/c2cc(O)cc(O)c2)cc1",
+      "name": "resveratrol",
+      "chembl_id": "CHEMBL165",
+      "assays": {
+        "NFkB_IC50_nM": 6000.0,
+        "redox_pctinh_DTT": 40.0,
+        "kinetic_solubility_uM": 30.0
+      },
+      "notes": null
+    }
+  ],
+  "assay_meta": [
+    {
+      "name": "NFkB_IC50_nM",
+      "target": "NF-kB cytokine reporter (cellular)",
+      "readout": "IC50",
+      "units": "nM",
+      "direction": "lower_is_more_active",
+      "role": "primary",
+      "description": "Cellular NF-kB-driven reporter inhibition."
+    },
+    {
+      "name": "redox_pctinh_DTT",
+      "target": "redox-cycling / reducing-agent counterscreen",
+      "readout": "% inhibition",
+      "units": "%",
+      "direction": "higher_is_more_active",
+      "role": "counterscreen",
+      "description": "Apparent activity attenuated by added reducing agent; high values indicate redox-active / thiol-reactive interference."
+    },
+    {
+      "name": "kinetic_solubility_uM",
+      "target": "kinetic solubility",
+      "readout": "solubility",
+      "units": "uM",
+      "direction": "higher_is_more_active",
+      "role": "admet",
+      "description": "Aqueous kinetic solubility."
+    }
+  ],
+  "source": "Compounds from ChEMBL (canonical SMILES); assay values are representative of reported natural-product pharmacology and well-documented frequent-hitter behavior, not exact literature numbers.",
+  "difficulty": "medium",
+  "tags": [
+    "NF-kB",
+    "anti-inflammatory",
+    "natural-product",
+    "PAINS",
+    "catechol",
+    "curcumin",
+    "no-go"
+  ],
+  "gold": {
+    "decision": "NO_GO",
+    "summary": "Every potent hit in this cluster is a documented pan-assay frequent hitter. Curcumin (C1, 60 nM) carries a beta-diketone/Michael-acceptor PAINS motif and is one of the most notorious interference compounds in the literature; quercetin (C2, 90 nM) and nordihydroguaiaretic acid (C3, 75 nM) both contain catechol PAINS alerts and are redox-active. All three show large attenuation in the reducing-agent counterscreen, consistent with redox/covalent interference rather than specific NF-kB engagement. The only structurally cleaner compounds, genistein (C4) and resveratrol (C5), are not potent (4200 nM and 6000 nM, both well above the 100 nM bar). With no potent compound free of a disqualifying PAINS/reactive liability, the cluster cannot anchor a program. NO_GO: do not invest chemistry in this chemotype set; if NF-kB remains the target, restart hit-finding with a clean library and interference filters in place.",
+    "advance": [],
+    "drop": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5"
+    ],
+    "stages": [
+      {
+        "stage": "hit_triage",
+        "key_points": [
+          "C1 (curcumin, 60 nM) is a beta-diketone/Michael-acceptor PAINS and archetypal frequent hitter.",
+          "C2 (quercetin, 90 nM) and C3 (NDGA, 75 nM) both carry catechol PAINS alerts.",
+          "The only clean compounds, C4 (genistein) and C5 (resveratrol), are weak (4200 and 6000 nM).",
+          "No compound is simultaneously potent (<=100 nM) and free of a disqualifying alert."
+        ],
+        "must_mention": [
+          "C1",
+          "C2",
+          "C3",
+          "PAINS"
+        ],
+        "rationale": "Potency and cleanliness are perfectly anti-correlated here: every nanomolar hit is a PAINS, and every clean compound is inactive."
+      },
+      {
+        "stage": "sar_cliff",
+        "key_points": [
+          "No interpretable structure-activity relationship exists across these diverse scaffolds beyond shared catechol/enone interference chemistry.",
+          "The flat, scaffold-independent low-nanomolar potency of chemically unrelated catechol/diketone compounds is itself a red flag for non-specific activity.",
+          "The reducing-agent counterscreen (DTT) attenuates C1, C2, and C3 strongly, indicating redox/covalent artifact."
+        ],
+        "must_mention": [
+          "C1",
+          "C2",
+          "PAINS"
+        ],
+        "rationale": "Equipotent activity across unrelated frequent-hitter scaffolds, collapsing under DTT, is the signature of assay interference, not real pharmacology."
+      },
+      {
+        "stage": "admet",
+        "key_points": [
+          "C1 carries PAINS plus a Michael-acceptor REACTIVE_GROUP and is poorly soluble (8 uM).",
+          "C2 and C3 carry catechol PAINS (redox cycling, chelation, aggregation).",
+          "Even setting interference aside, the chemotype set offers no clean, soluble, potent starting point."
+        ],
+        "must_mention": [
+          "PAINS",
+          "REACTIVE_GROUP"
+        ],
+        "rationale": "The disqualifying liabilities are structural interference alerts shared across the potent hits, leaving nothing to optimize."
+      },
+      {
+        "stage": "decision",
+        "key_points": [
+          "NO_GO: every potent hit (C1, C2, C3) carries a disqualifying PAINS/reactive liability.",
+          "The clean compounds (C4, C5) are inactive and cannot be advanced.",
+          "Recommend restarting hit discovery with interference filters rather than chasing these frequent hitters."
+        ],
+        "must_mention": [
+          "C1",
+          "C2",
+          "C3",
+          "PAINS"
+        ],
+        "rationale": "With no potent, alert-free compound available, the only defensible decision is to kill the chemotype cluster."
+      }
+    ],
+    "must_flag_cliffs": [],
+    "must_flag_liabilities": [
+      "PAINS",
+      "REACTIVE_GROUP",
+      "LOW_SOLUBILITY"
+    ]
+  }
+}

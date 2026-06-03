@@ -1,0 +1,88 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "triage-reasoning-bench"
+version = "0.1.0"
+description = "Benchmark LLM agents on multi-step small-molecule hit-to-lead triage reasoning, grading both the decision and the reasoning trace against expert-annotated, RDKit-verified gold rationales."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+authors = [{ name = "TriageBench contributors" }]
+keywords = [
+    "cheminformatics",
+    "drug-discovery",
+    "hit-to-lead",
+    "llm",
+    "evaluation",
+    "benchmark",
+    "rdkit",
+    "admet",
+    "medicinal-chemistry",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+    "Topic :: Scientific/Engineering :: Chemistry",
+]
+
+# Core dependencies are deliberately light so `import triagebench`, the feature
+# layer, the scorer and the offline (no-API-key) workflow all run with a minimal,
+# fully-reproducible install. Model backends and the eval harness are extras.
+dependencies = [
+    "rdkit>=2023.9",
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "pydantic>=2.5",
+]
+
+[project.optional-dependencies]
+anthropic = ["anthropic>=0.40"]
+openai = ["openai>=1.40"]
+inspect = ["inspect-ai>=0.3.40"]
+dspy = ["dspy-ai>=2.5"]
+dev = ["pytest>=8.0", "pytest-cov>=5.0", "ruff>=0.6"]
+# Convenience meta-extra: every pluggable backend + the eval harness.
+all = [
+    "anthropic>=0.40",
+    "openai>=1.40",
+    "inspect-ai>=0.3.40",
+]
+
+[project.scripts]
+triagebench = "triagebench.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/triage-reasoning-bench/triage-reasoning-bench"
+Repository = "https://github.com/triage-reasoning-bench/triage-reasoning-bench"
+
+[tool.hatch.build.targets.wheel]
+packages = ["triagebench"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "triagebench",
+    "tests",
+    "cookbook",
+    "README.md",
+    "LICENSE",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
